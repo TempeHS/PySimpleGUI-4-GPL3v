@@ -17,8 +17,8 @@ new_start   = True
 size        = (30,30)
 # 0: 0, 1: hidden card, 2: bomb card, 3: flag card, 4: shown card
 im          = ['', blank, bomb,flag, '']
-color       = [('grey', 'grey'), ('black', 'green'),
-               ('black', 'green'), ('black', 'green'), ('black', 'grey')]
+color       = [('grey', 'grey'), ('black', '#22B14C'),
+               ('black', '#22B14C'), ('black', '#22B14C'), ('black', 'grey')]
 
 def binding_all():                  # Bind right button of mouse to cell object
 
