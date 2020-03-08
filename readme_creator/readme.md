@@ -2,7 +2,7 @@
 
 [![Downloads](http://pepy.tech/badge/pysimplegui)](http://pepy.tech/project/pysimplegui) tkinter
 
-[![Downloads ](https://pepy.tech/badge/pysimplegui27)](https://pepy.tech/project/pysimplegui27) tkinter 2.7 (WARNING - DISAPPEARING Entirely on 12/31/2019!!!)
+[![Downloads ](https://pepy.tech/badge/pysimplegui27)](https://pepy.tech/project/pysimplegui27) tkinter 2.7
 
 [![Downloads](https://pepy.tech/badge/pysimpleguiqt)](https://pepy.tech/project/pysimpleguiqt) Qt
 
@@ -14,8 +14,7 @@
 ![Awesome Meter](https://img.shields.io/badge/Awesome_meter-100-yellow.svg)
 ![Python Version](https://img.shields.io/badge/Python-2.7_3.x-yellow.svg)
 
-![Python Version](https://img.shields.io/badge/PySimpleGUI_For_Python_3.x_Version-4.13.1-red.svg?longCache=true&style=for-the-badge)
-![Python Version](https://img.shields.io/badge/PySimpleGUI_For_Python_2.7_Version-2.4.1-blue.svg?longCache=true&style=for-the-badge)
+![Python Version](https://img.shields.io/badge/PySimpleGUI_For_Python_3.x_Version-4.16.0-red.svg?longCache=true&style=for-the-badge)
 
 ![Python Version](https://img.shields.io/badge/PySimpleGUIQt_Version-0.30.0-orange.svg?longCache=true&style=for-the-badge)
 ![Python Version](https://img.shields.io/badge/PySimpleGUIWx_version-0.14.0-orange.svg?longCache=true&style=for-the-badge)
@@ -43,7 +42,7 @@ pip3 install pysimplegui
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('DarkAmber')	# Add a touch of color
+sg.theme('DarkAmber')	# Add a touch of color
 # All the stuff inside your window.
 layout = [  [sg.Text('Some text on Row 1')],
             [sg.Text('Enter something on Row 2'), sg.InputText()],
@@ -278,7 +277,7 @@ This makes the coding process extremely quick and the amount of code very small
 
 ```python
 import PySimpleGUI as sg
-sg.change_look_and_feel('DarkAmber')   # Add a little color to your windows
+sg.theme('DarkAmber')   # Add a little color to your windows
 # All the stuff inside your window. This is the PSG magic code compactor...
 layout = [  [sg.Text('Some text on Row 1')],
             [sg.Text('Enter something on Row 2'), sg.InputText()],
@@ -727,7 +726,7 @@ Creating and reading the user's inputs for the window occupy the last 2 lines of
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('Dark Blue 3')  # please make your creations colorful
+sg.theme('Dark Blue 3')  # please make your creations colorful
 
 layout = [	[sg.Text('Filename')],
           	[sg.Input(), sg.FileBrowse()], 
@@ -827,9 +826,9 @@ Your program have 2 or 3 windows and you're concerned?  Below you'll see 11 wind
 
 ![pyplot 1](https://user-images.githubusercontent.com/13696193/44683336-11d46480-aa14-11e8-9d6c-f656796fc915.jpg)
 
-Just because you can't match a pair of socks doesn't mean your windows have to all look the same gray color.  Choose from over 100 different "Themes".  Add 1 line call to `change_look_and_feel` to instantly transform your window from gray to something more visually pleasing to interact with.  If you mispell the theme name badly or specify a theme name is is missing from the table of allowed names, then a theme will be randomly assigned for you.  Who knows, maybe the theme chosen you'll like and want to use instead of your original plan.
+Just because you can't match a pair of socks doesn't mean your windows have to all look the same gray color.  Choose from over 100 different "Themes".  Add 1 line call to `theme` to instantly transform your window from gray to something more visually pleasing to interact with.  If you mispell the theme name badly or specify a theme name is is missing from the table of allowed names, then a theme will be randomly assigned for you.  Who knows, maybe the theme chosen you'll like and want to use instead of your original plan.
 
-In PySimpleGUI release 4.6 the number of themes was dramatically increased from a couple dozen to over 100.  To use the color schemes shown in the window below, add a call to `change_look_and_feel('Theme Name)` to your code, passing in the name of thd desired color theme. To see this window and the list of available themes on your releeae of softrware, call the function `preview_all_look_and_feel_themes()`.  This will create a window with the frames like those below.  It will shows you exactly what's available in your version of PySimpleGUI.
+In PySimpleGUI release 4.6 the number of themes was dramatically increased from a couple dozen to over 100.  To use the color schemes shown in the window below, add a call to `theme('Theme Name)` to your code, passing in the name of thd desired color theme. To see this window and the list of available themes on your releeae of softrware, call the function `theme_previewer()`.  This will create a window with the frames like those below.  It will shows you exactly what's available in your version of PySimpleGUI.
 
 In release 4.9 another 32 Color Themes were added... here are the current choices
 
@@ -1377,7 +1376,7 @@ Popup - Display a popup Window with as many parms as you wish to include.  This 
 "print" statement.  It's also great for "pausing" your program's flow until the user can read some error messages.
 
 ```
-Popup(args,
+Popup(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -1400,24 +1399,24 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|*args|(Any) Variable number of your arguments. Load up the call with stuff to see!|
-|title|(str) Optional title for the window. If none provided, the first arg will be used instead.|
-|button_color|Tuple[str, str] Color of the buttons shown (text color, button color)|
-|background_color|(str) Window's background color|
-|text_color|(str) text color|
-|button_type|(enum) NOT USER SET! Determines which pre-defined buttons will be shown (Default value = POPUP_BUTTONS_OK). There are many Popup functions and they call Popup, changing this parameter to get the desired effect.|
-|auto_close|(bool) If True the window will automatically close|
-|auto_close_duration|(int) time in seconds to keep window open before closing it automatically|
-|custom_text|Union[Tuple[str, str], str] A string or pair of strings that contain the text to display on the buttons|
-|non_blocking|(bool) If True then will immediately return from the function without waiting for the user's input.|
-|icon|Union[str, bytes] icon to display on the window. Same format as a Window call|
-|line_width|(int) Width of lines in characters. Defaults to MESSAGE_BOX_LINE_WIDTH|
-|font|Union[str, tuple(font name, size, modifiers) specifies the font family, size, etc|
-|no_titlebar|(bool) If True will not show the frame around the window and the titlebar across the top|
-|grab_anywhere|(bool) If True can grab anywhere to move the window. If no_titlebar is True, grab_anywhere should likely be enabled too|
-|location|Tuple[int, int] Location on screen to display the top left corner of window. Defaults to window centered on screen|
+|*args|Variable number of your arguments. Load up the call with stuff to see! :type *args: (Any)|
+|title|Optional title for the window. If none provided, the first arg will be used instead. :type title: (str)|
+|button_color|Color of the buttons shown (text color, button color) :type button_color: Tuple[str, str]|
+|background_color|Window's background color :type background_color: (str)|
+|text_color|text color :type text_color: (str)|
+|button_type|NOT USER SET! Determines which pre-defined buttons will be shown (Default value = POPUP_BUTTONS_OK). There are many Popup functions and they call Popup, changing this parameter to get the desired effect. :type button_type: (enum)|
+|auto_close|If True the window will automatically close :type auto_close: (bool)|
+|auto_close_duration|time in seconds to keep window open before closing it automatically :type auto_close_duration: (int)|
+|custom_text|A string or pair of strings that contain the text to display on the buttons :type custom_text: Union[Tuple[str, str], str]|
+|non_blocking|If True then will immediately return from the function without waiting for the user's input. :type non_blocking: (bool)|
+|icon|icon to display on the window. Same format as a Window call :type icon: Union[str, bytes]|
+|line_width|Width of lines in characters. Defaults to MESSAGE_BOX_LINE_WIDTH :type line_width: (int)|
+|font|specifies the font family, size, etc :type font: Union[str, tuple(font name, size, modifiers]|
+|no_titlebar|If True will not show the frame around the window and the titlebar across the top :type no_titlebar: (bool)|
+|grab_anywhere|If True can grab anywhere to move the window. If no_titlebar is True, grab_anywhere should likely be enabled too :type grab_anywhere: (bool)|
+|location|Location on screen to display the top left corner of window. Defaults to window centered on screen :type location: Tuple[int, int]|
 |||
-| **return** | Union[str, None] Returns text of the button that was pressed.  None will be returned if user closed window with X |
+| **return** | Returns text of the button that was pressed.  None will be returned if user closed window with X <br>     :rtype: Union[str, None] |
 
 The other output Popups are variations on parameters.  Usually the button_type parameter is the primary one changed.
 
@@ -1442,7 +1441,7 @@ Show a scrolled Popup window containing the user's text that was supplied.  Use 
 want, just like a print statement.
 
 ```
-PopupScrolled(args,
+PopupScrolled(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -1501,7 +1500,7 @@ If `non_blocking` parameter is set, then  the call will not blocking waiting for
 Show Popup window and immediately return (does not block)
 
 ```
-PopupNoWait(args,
+PopupNoWait(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -1576,22 +1575,22 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|message|(str) message displayed to user|
-|title|(str) Window title|
-|default_text|(str) default value to put into input area|
-|password_char|(str) character to be shown instead of actually typed characters|
-|size|Tuple[int, int] (width, height) of the InputText Element|
-|button_color|Tuple[str, str] Color of the button (text, background)|
-|background_color|(str) background color of the entire window|
-|text_color|(str) color of the message text|
-|icon|Union[bytes, str] filename or base64 string to be used for the window's icon|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|no_titlebar|(bool) If True no titlebar will be shown|
-|grab_anywhere|(bool) If True can click and drag anywhere in the window to move the window|
-|keep_on_top|(bool) If True the window will remain above all current windows|
-|location|Tuyple[int, int] (x,y) Location on screen to display the upper left corner of window|
+|message|(str) message displayed to user :type message: (str)|
+|title|(str) Window title :type title: (str)|
+|default_text|(str) default value to put into input area :type default_text: (str)|
+|password_char|(str) character to be shown instead of actually typed characters :type password_char: (str)|
+|size|(width, height) of the InputText Element :type size: Tuple[int, int]|
+|button_color|Color of the button (text, background) :type button_color: Tuple[str, str]|
+|background_color|(str) background color of the entire window :type background_color: (str)|
+|text_color|(str) color of the message text :type text_color: (str)|
+|icon|filename or base64 string to be used for the window's icon :type icon: Union[bytes, str]|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|no_titlebar|(bool) If True no titlebar will be shown :type no_titlebar: (bool)|
+|grab_anywhere|(bool) If True can click and drag anywhere in the window to move the window :type grab_anywhere: (bool)|
+|keep_on_top|(bool) If True the window will remain above all current windows :type keep_on_top: (bool)|
+|location|(x,y) Location on screen to display the upper left corner of window :type location: Tuple[int, int]|
 |||
-| **return** | Union[str, None] Text entered or None if window was closed or cancel button clicked |
+| **return** | Text entered or None if window was closed or cancel button clicked <br>     :rtype: Union[str, None] |
 
 ```python
 import PySimpleGUI as sg
@@ -1942,7 +1941,7 @@ Writing the code for this one is just as straightforward.  There is one tricky t
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('Dark Blue 3')  # please make your windows colorful
+sg.theme('Dark Blue 3')  # please make your windows colorful
 
 layout = [[sg.Text('Filename')],
 			[sg.Input(), sg.FileBrowse()],
@@ -1961,7 +1960,7 @@ Read on for detailed instructions on the calls that show the window and return y
 
 All of your PySimpleGUI programs will utilize one of these 2 design patterns depending on the type of window you're implementing.
 
-## Pattern 1 - "One-shot Window" - Read a window one time then close it
+## Pattern 1 A - "One-shot Window" - Read a window one time then close it
 
 This will be the most common pattern you'll follow if you are not using an "event loop" (not reading the window multiple times).  The window is read and closed.
 
@@ -1970,7 +1969,7 @@ The input fields in your window will be returned to you as a dictionary (syntact
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('Dark Blue 3')  # please make your windows colorful
+sg.theme('Dark Blue 3')  # please make your windows colorful
 
 layout = [[sg.Text('SHA-1 and SHA-256 Hashes for the file')],
 				 [sg.InputText(), sg.FileBrowse()],
@@ -1984,6 +1983,22 @@ window.close()
 source_filename = values[0]     # the first input element is values[0]
 ```
 
+## Pattern 1 B - "One-shot Window" - Read a window one time then close it (compact format)
+
+Same as Pattern 1, but done in a highly compact way.  This example uses the `close` parameter in `window.read` to automatically close the window as part of the read operation (new in version 4.16.0).  This enables you to write a single line of code that will create, display, gather input and close a window.  It's really powerful stuff!
+
+```python
+import PySimpleGUI as sg
+
+sg.theme('Dark Blue 3')  # please make your windows colorful
+
+event, values  = sg.Window('SHA-1 & 256 Hash', [[sg.Text('SHA-1 and SHA-256 Hashes for the file')],
+				        [sg.InputText(), sg.FileBrowse()],
+				        [sg.Submit(), sg.Cancel()]]).read(close=True)
+
+source_filename = values[0]     # the first input element is values[0]
+```
+
 ## Pattern 2 A - Persistent window (multiple reads using an event loop)
 
 Some of the more advanced programs operate with the window remaining visible on the screen.  Input values are collected, but rather than closing the window, it is kept visible acting as a way to both output information to the user and gather input data.
@@ -1993,7 +2008,7 @@ This code will present a window and will print values until the user clicks the 
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('Dark Blue 3')  # please make your windows colorful
+sg.theme('Dark Blue 3')  # please make your windows colorful
 
 layout = [[sg.Text('Persistent window')],
 		  [sg.Input()],
@@ -2018,15 +2033,15 @@ Do not worry yet what all of these statements mean.   Just copy it so you can be
 
 A final note... the parameter `do_not_clear` in the input call determines the action of the input field after a button event.  If this value is True, the input value remains visible following button clicks.  If False, then the input field is CLEARED of whatever was input.  If you are building a "Form" type of window with data entry, you likely want False. The default is to NOT clear the input element (`do_not_clear=True`).
 
-This example introduces the concept of "keys".  Keys are super important in PySimpleGUI as they enable you to identify and work with Elements using names you want to use.  Keys can be ANYTHING, except `None`.  To access an input element's data that is read in the example below, you will use `values['_IN_']` instead of `values[0]` like before.  
+This example introduces the concept of "keys".  Keys are super important in PySimpleGUI as they enable you to identify and work with Elements using names you want to use.  Keys can be ANYTHING, except `None`.  To access an input element's data that is read in the example below, you will use `values['-IN-']` instead of `values[0]` like before.  
 
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('Dark Blue 3')  # please make your windows colorful
+sg.theme('Dark Blue 3')  # please make your windows colorful
 
-layout = [[sg.Text('Your typed chars appear here:'), sg.Text(size=(12,1), key='_OUTPUT_')],
-          [sg.Input(key='_IN_')],
+layout = [[sg.Text('Your typed chars appear here:'), sg.Text(size=(12,1), key='-OUTPUT-')],
+          [sg.Input(key='-IN-')],
           [sg.Button('Show'), sg.Button('Exit')]]
 
 window = sg.Window('Window Title', layout)
@@ -2038,9 +2053,9 @@ while True:  # Event Loop
         break
     if event == 'Show':
         # change the "output" element to be the value of "input" element
-        window['_OUTPUT_'].update(values['_IN_'])
+        window['-OUTPUT-'].update(values['-IN-'])
         # above line can also be written without the update specified
-        window['_OUTPUT_'](values['_IN_'])
+        window['-OUTPUT-'](values['-IN-'])
 
 window.close()
 ```
@@ -2057,12 +2072,12 @@ While one goal was making it simple to create a GUI another just as important go
 
 The key to custom windows in PySimpleGUI is to view windows as ROWS of GUI  Elements.  Each row is specified as a list of these Elements.  Put the rows together and you've got a window.  This means the GUI is defined as a series of Lists, a Pythonic way of looking at things.
 
-Let's dissect this little program
+### Let's dissect this little program
 
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('Dark Blue 3')  # please make your windows colorful
+sg.theme('Dark Blue 3')  # please make your windows colorful
 
 layout = [[sg.Text('Rename files or folders')],
 			[sg.Text('Source for Folders', size=(15, 1)), sg.InputText(), sg.FolderBrowse()],
@@ -2077,15 +2092,15 @@ folder_path, file_path = values[0], values[1]       # get the data from the valu
 print(folder_path, file_path)
 ```
 
-#### Colors
+### Themes
 
 ![image](https://user-images.githubusercontent.com/46163555/70470775-cd01ff00-1a99-11ea-8b9c-8b33c8880c99.png)
 
-The first line of code after the import is a call to `change_look_and_feel`.  This single line of code make the window look like the window above instead of the window below.  It will also stop PySimpleGUI from nagging you to put one of these calls into your program.
+The first line of code after the import is a call to `theme`.  
 
-![snap0131](https://user-images.githubusercontent.com/13696193/43417007-df6d8408-9407-11e8-9986-30f0415f08a5.jpg)
+Until Dec 2019 the way a "theme" was specific in PySimpleGUI was to call `change_look_and_feel`.  That call has been replaced by the more simple function `theme`.  
 
-#### Window contents
+### Window contents (The Layout)
 
 Let's agree the window has 4 rows.
 
@@ -2110,7 +2125,7 @@ For return values the window is scanned from top to bottom, left to right.  Each
 
 In our example window, there are 2 fields, so the return values from this window will be a dictionary with 2 values in it.  Remember, if you do not specify a `key` when creating an element, one will be created for you.  They are ints starting with 0.  In this example, we have 2 input elements.  They will be addressable as values[0] and values[1]
 
-#### "Reading" the window's values (also displays the window)
+### "Reading" the window's values (also displays the window)
 
 ```python
 event, values = window.read()
@@ -2318,13 +2333,13 @@ Let's take a look at your first dictionary-based window.
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('Dark Blue 3')  # please make your windows colorful
+sg.theme('Dark Blue 3')  # please make your windows colorful
 
 layout = [
 			[sg.Text('Please enter your Name, Address, Phone')],
-			[sg.Text('Name', size=(15, 1)), sg.InputText('1', key='_NAME_')],
-			[sg.Text('Address', size=(15, 1)), sg.InputText('2', key='_ADDRESS_')],
-			[sg.Text('Phone', size=(15, 1)), sg.InputText('3', key='_PHONE_')],
+			[sg.Text('Name', size=(15, 1)), sg.InputText('1', key='-NAME-')],
+			[sg.Text('Address', size=(15, 1)), sg.InputText('2', key='-ADDRESS-')],
+			[sg.Text('Phone', size=(15, 1)), sg.InputText('3', key='-PHONE-')],
 			[sg.Submit(), sg.Cancel()]
 			]
 
@@ -2332,22 +2347,22 @@ window = sg.Window('Simple data entry window', layout)
 event, values = window.read()
 window.close()
 
-sg.Popup(event, values, values['_NAME_'], values['_ADDRESS_'], values['_PHONE_'])
+sg.Popup(event, values, values['-NAME-'], values['-ADDRESS-'], values['-PHONE-'])
 ```
 
 To get the value of an input field, you use whatever value used as the `key` value as the index value.  Thus to get the value of the name field, it is written as
 
-	values['_NAME_']
+	values['-NAME-']
 
-Think of the variable values in the same way as you would a list, however, instead of using 0,1,2, to reference each item in the list, use the values of the key.  The Name field in the window above is referenced by `values['_NAME_']`.
+Think of the variable values in the same way as you would a list, however, instead of using 0,1,2, to reference each item in the list, use the values of the key.  The Name field in the window above is referenced by `values['-NAME-']`.
 
 You will find the key field used quite heavily in most PySimpleGUI windows unless the window is very simple.
 
 One convention you'll see in many of the demo programs is keys being named in all caps with an underscores at the beginning and the end.  You don't HAVE to do this... your key value may look like this:
-`key = '_NAME__'`
+`key = '-NAME-'`
 
 The reason for this naming convention is that when you are scanning the code, these key values jump out at you.   You instantly know it's a key.  Try scanning the code above and see if those keys pop out.
-`key = '_NAME__'`
+`key = '-NAME-'`
 
 ## The Event Loop / Callback Functions
 
@@ -2503,6 +2518,76 @@ event, values = window.Read(timeout=100)
 ```
 
 You can learn more about these async / non-blocking windows toward the end of this document.
+
+# Themes - Automatic Coloring of Your Windows
+
+In Dec 2019 the function `change_look_and_feel` was replaced by `theme`.  The concept remains the same, but a new group of function alls makes it a lot easier to manage colors and other settings.
+
+By default the PySimpleGUI color theme is now `Dark Blue 3`.  Gone are the "system default" gray colors.  If you want your window to be devoid of all colors so that the system chooses the colors (gray) for you, then set the theme to 'SystemDefault1' or `Default1`.
+
+There are 130 themes available.  You can preview these themes by calling `theme_previewer()` which will create a LARGE window displaying all of the color themes available.
+
+As of this writing, these are your available themes.
+
+![SNAG-0620](https://user-images.githubusercontent.com/46163555/71361827-2a01b880-2562-11ea-9af8-2c264c02c3e8.jpg)
+
+## Default is `Dark Blue 3`
+
+![image](https://user-images.githubusercontent.com/46163555/71362356-cd070200-2563-11ea-9455-9315b9423d7e.png)
+
+In Dec 2019 the default for all PySimpleGUI windows changed from the system gray with blue buttons to a more complete theme using a grayish blue with white text.  Previouisly users were nagged into choosing  color theme other than gray.  Now it's done for you instead of nagging you.
+
+If you're struggling with this color theme, then add a call to `theme` to change it.
+
+## Theme Name Formula
+
+Themes names that you specify can be "fuzzy".  The text does not have to match exactly what you see printed.  For example "Dark Blue 3" and "DarkBlue3" and "dark blue 3" all work.
+
+One way to quickly determine the best setting for your window is to simply display your window using a lot of different themes.  Add the line of code to set the theme - `theme('Dark Green 1')`, run your code, see if you like it, if not, change the theme string to `'Dark Green 2'` and try again.  Repeat until you find something you like.
+
+The "Formula" for the string is:
+
+`Dark Color #`
+
+or
+
+`Light Color #`
+
+Color can be Blue, Green, Black, Gray, Purple, Brown, Teal, Red.   The # is optional or can be from 1 to XX.  Some colors have a lot of choices.  There are 13 "Light Brown" choices for example.
+
+### "System" Default - No Colors
+
+If you're bent on having no colors at all in your window, then choose `Default 1` or `System Default 1`.
+
+If you want the original PySimpleGUI color scheme of a blue button and everything else gray then you can get that with the theme `Default` or `System Default`.
+
+## Theme Functions
+
+The basic theme function call is `theme(theme_name)`.  This sets the theme.  Calling without a parameter, `theme()` will return the name of the current theme.
+
+If you want to get or modify any of the theme settings, you can do it with these functions that you will find detailed information about in the function definitions section at the bottom of the document.  Each will return the current value if no parameter is used.
+
+```python
+theme_background_color
+theme_border_width
+theme_button_color
+theme_element_background_color
+theme_element_text_color
+theme_input_background_color
+theme_input_text_color
+theme_progress_bar_border_width
+theme_progress_bar_color
+theme_slider_border_width
+theme_slider_color
+theme_text_color
+```
+
+These will help you get a list of available choices.
+
+```python
+theme_list
+theme_previewer
+```
 
 # Window Object - Beginning a window
 
@@ -2892,7 +2977,7 @@ Here is our final program that uses simple addition to add the headers onto the 
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('Dark Brown 1')
+sg.theme('Dark Brown 1')
 
 headings = ['HEADER 1', 'HEADER 2', 'HEADER 3','HEADER 4']
 header =  [[sg.Text('  ')] + [sg.Text(h, size=(14,1)) for h in headings]]
@@ -3055,11 +3140,73 @@ You will find information on Elements and all other classes and functions are lo
 - Stretch (Qt only)
 - Sizer (plain PySimpleGUI only)
 
+## Keys
+
+***Keys are a super important concept to understand in PySimpleGUI.*** 
+
+If you are going to do anything beyond the basic stuff with your GUI, then you need to understand keys.
+
+You can think of a "key" as a "name" for an element. Or an "identifier".  It's a way for you to identify and talk about an element with the PySimpleGUI library.  It's the exact same kind of key as a dictionary key.  They must be unique to a window.
+
+Keys are specified when the Element is created using the `key` parameter.
+
+Keys are used in these ways:
+* Specified when creating the element
+* Returned as events. If an element causes an event, its key will be used
+* In the `values` dictionary that is returned from `window.read()`
+* To make updates (changes), to an element that's in the window
+
+After you put a key in an element's definition, the values returned from `window.read` will use that key to tell you the value.  For example, if you have an input element in your layout:
+
+`Input(key='mykey')`
+
+And your read looks like this: `event, values = Read()`
+
+Then to get the input value from the read it would be: `values['mykey']`
+
+You also use the same key if you want to call Update on an element.  Please see the section Updating Elements to understand that usage.  To get find an element object given the element's key, you can call the window method `find_element` (also written `FindElement`, `element`), or you can use the more common lookup mechanism:
+
+```python
+window['key']
+```
+
+While you'll often see keys written as strings in examples in this document, know that keys can be ***ANYTHING***.  
+
+Let's say you have a window with a grid of input elements.  You could use their row and column location as a key (a tuple)
+
+`key=(row, col)`
+
+Then when you read the `values` variable that's returned to you from calling `Window.read()`, the key in the `values` variable will be whatever you used to create the element. In this case you would read the values as:
+`values[(row, col)]`
+
+Most of the time they are simple text strings.  In the Demo Programs, keys are written with this convention:
+`_KEY_NAME_` (underscore at beginning and end with all caps letters) or the most recent convention is to use a dash at the beginning and end (e.g. `'-KEY_NAME-'`).  You don't have to follow the convention, but it's not a bad one to follow as other users are used to seeing this format and it's easy to spot when element keys are being used.
+
+If you have an element object, to find its key, access the member variable `.Key` for the element.  This assumes you've got the element in a variable already. 
+
+```python
+text_elem = sg.Text('', key='-TEXT-')
+
+the_key = text_elem.Key
+```
+
+### Default Keys
+
+If you fail to place a key on an Element, then one will be created for you automatically.  
+
+For `Buttons`, the text on the button is that button's key. `Text` elements will default to the text's string (for when events are enabled and the text is clicked) 
+
+If the element is one of the input elements (one that will cause an generate an entry in the return values dictionary) and you fail to specify one, then a number will be assigned to it beginning with the number 0.  The effect will be as if the values are represented as a list even if a dictionary is used.
+
+### Menu Keys
+
+Menu items can have keys associated with them as well.  See the section on Menus for more information about these special keys. They aren't the same as Element keys.  Like all elements, Menu Element have one of these Element keys.  The individual menu item keys are different.
+
 ## Common Element Parameters
 
 Some parameters that you  will see on almost all Element creation calls include:
 
-- key   -  Used with window.FindElement and with return values
+- key   -  Used with window[key], events, and in return value dictionary
 - tooltip   - Hover your mouse over the elemnt and you'll get a popup with this text
 - size  - (width, height) - usually measured in characters-wide, rows-high.  Sometimes they mean pixels
 - font - specifies the font family, size, etc
@@ -3135,34 +3282,7 @@ To specify an underlined, Helvetica font with a size of 15 the values:
 
 #### Key
 
-If you are going to do anything beyond the basic stuff with your GUI, then you need to understand keys.
-Keys are a way for you to "tag" an Element with a value that will be used to identify that element.  After you put a key in an element's definition, the values returned from Read will use that key to tell you the value.  For example, if you have an input field:
-
-`Input(key='mykey')`
-
-And your read looks like this: `event, values = Read()`
-
-Then to get the input value from the read it would be: `values['mykey']`
-
-You also use the same key if you want to call Update on an element.  Please see the section below on Updates to understand that usage.
-
-Keys can be ANYTHING.  Let's say you have a window with a grid of input elements.  You could use their row and column location as a key (a tuple)
-
-`key=(row, col)`
-
-Then when you read the `values` variable that's returned to you from calling `Window.Read()`, the key in the `values` variable will be whatever you used to create the element. In this case you would read the values as:
-`values[(row, col)]`
-
-Most of the time they are simple text strings.  In the Demo Programs, keys are written with this convention:
-`_KEY_NAME_` (underscore at beginning and end with all caps letters) or '-KEY_NAME-.  You don't have to follow that convention.  It's used so that you can quickly spot when a key is being used.
-
-To find an element's key, access the member variable `.Key` for the element.  This assumes you've got the element in a variable already. 
-
-```python
-text_elem = sg.Text('', key='-TEXT-')
-
-the_key = text_elem.Key
-```
+See the section above that has full information about keys.
 
 #### Visible
 
@@ -3194,7 +3314,7 @@ In other words, I am lazy and don't like to type. The result is multiple ways to
 
 This enables you to code much quicker once you are used to using the SDK.  The Text Element, for example, has 3 different names `Text`, `Txt` or`T`.  InputText can also be written `Input` or `In` .  
 
-The shortcuts aren't limited to Elements.  The `Window` method `Window.FindElement` can be written as `Window.Element` because it's such a commonly used function.  BUT,even that has now been shortened.  
+The shortcuts aren't limited to Elements.  The `Window` method `Window.FindElement` can be written as `Window.Element` because it's such a commonly used function.  BUT, even that has now been shortened to `window[key]`
 
 It's an ongoing thing.  If you don't stay up to date and one of the newer shortcuts is used, you'll need to simply rename that shortcut in the code.  For examples Replace sg.T with sg.Text if your version doesn't have sg.T in it.
 
@@ -3216,26 +3336,26 @@ With proportional spaced fonts (normally the default) the pixel size of one set 
 
 ---
 
-## `Window.FindElement(key)` Shortcut `Window[key]`
+## `Window.FindElement(key)` shortened to `Window[key]`
 
 There's been a fantastic leap forward in making PySimpleGUI code more compact.  
 
 Instead of writing:
 ```python
-window.FindElement(key).Update(new_value)
+window.FindElement(key).update(new_value)
  ```
 
 You can now write it as:
 
 ```python
-window[key].Update(new_value)
+window[key].update(new_value)
  ```
 
 This change has been released to PyPI for PySimpleGUI
 
-MANY Thanks is owed to the person that suggested and showed me how to do this.  It's an incredible find.
+MANY Thanks is owed to the nngogol that suggested and showed me how to do this.  It's an incredible find as have been many of his suggestions.
 
-## `Element.Update()` ->  `Element()` shortcut
+## `Element.update()` ->  `Element()` shortcut
 
 This has to be one of the strangest syntactical contructs I've ever written.  
 
@@ -3286,7 +3406,7 @@ layout = [[graph_element]]
 .
 .
 .
-graph_element(background_color='blue')      # this calls Graph.Update for the previously defined element
+graph_element(background_color='blue')      # this calls Graph.update for the previously defined element
 ```
 
 Hopefully this isn't too confusing.  Note that the methods these shortcuts replace will not be removed.  You can continue to use the old constructs without changes.
@@ -3306,9 +3426,9 @@ Individual colors are specified using either the color names as defined in tkint
 ### `auto_size_text      `
 A `True` value for `auto_size_text`, when placed on Text Elements, indicates that the width of the Element should be shrunk do the width of the text.   The default setting is True.  You need to remember this when you create `Text` elements that you are using for output.  
 
-`Text('', key='_TXTOUT_)` will create a `Text` Element that has 0 length.  If you try to output a string that's 5 characters, it won't be shown in the window because there isn't enough room.  The remedy is to manually set the size to what you expect to output
+`Text(key='-TXTOUT-)` will create a `Text` Element that has 0 length.  Notice that for Text elements with an empty string, no string value needs to be indicated.  The default value for strings is `''` for Text Elements.  If you try to output a string that's 5 characters, it won't be shown in the window because there isn't enough room.  The remedy is to manually set the size to what you expect to output
 
-`Text('', size=(15,1), key='_TXTOUT_)` creates a `Text` Element that can hold 15 characters.
+`Text(size=(15,1), key='-TXTOUT-)` creates a `Text` Element that can hold 15 characters.
 
 ### Chortcut functions
 The shorthand functions for `Text` are `Txt` and `T`
@@ -3977,7 +4097,7 @@ The order of operations to obtain a tkinter Canvas Widget is:
     window = sg.Window('Demo Application - Embedding Matplotlib In PySimpleGUI', layout).Finalize()
 
     # add the plot to the window
-    fig_photo = draw_figure(window.FindElement('canvas').TKCanvas, fig)
+    fig_photo = draw_figure(window['canvas'].TKCanvas, fig)
 
     # show it all again and get buttons
     event, values = window.read()
@@ -4229,11 +4349,11 @@ to this... with one function call...
 
 ![snap0156](https://user-images.githubusercontent.com/13696193/43273880-aa1955e6-90cb-11e8-94b6-673ecdb2698c.jpg)
 
-While you can do it on an element by element or window level basis, the easiest way, by far, is a call to `SetOptions`.
+While you can do it on an element by element or window level basis, the easier way is to use either the `theme` calls or `set_options`.  These calls will set colors for all window that are created.
 
-Be aware that once you change these options they are changed for the rest of your program's execution.  All of your windows will have that look and feel, until you change it to something else (which could be the system default colors.
+Be aware that once you change these options they are changed for the rest of your program's execution.  All of your windows will have that Theme, until you change it to something else.
 
-This call sets all of the different color options.
+This call sets a number of the different color options.
 
 ```python
 SetOptions(background_color='#9FB8AD',
@@ -4247,21 +4367,31 @@ SetOptions(background_color='#9FB8AD',
 
 # SystemTray
 
-This is a PySimpleGUIQt and PySimpleGUIWx only feature.  Don't know of a way to do it using tkinter.  Your source code for SystemTray is identical for the Qt and Wx implementations.  You can switch frameworks by simply changing your import statement.
+In addition to running normal windows, it's now also possible to have an icon down in the system tray that you can read to get menu events.  There is a new SystemTray object that is used much like a Window object.  You first get one, then you perform Reads in order to get events.
 
-In addition to running normal windows, it's now also possible to have an icon down in the system tray that you can read to get menu events.  There is a new SystemTray object that is used much like a Window object.  You first get one, then  you perform Reads in order to get events.
+## Tkinter version
+
+While only PySimpleGUIQt and PySimpleGUIWx offer a true "system tray" feature, there is a simulated system tray feature that became available in 2020 for the tkinter version of PySimpleGUI.  All of the same objects and method calls are the same and the effect is very similar to what you see with the Wx and Qt versions.  The icon is placed in the bottom right corner of the window.  Setting the location of it has not yet been exposed, but you can drag it to another location on your screen.
+
+The idea of supporting Wx, Qt, and tkinter with the exact same source code is very appealing and is one of the reasons a tkinter version was developed.  You can switch frameworks by simply changing your import statement to any of those 3 ports.
+
+The balloons shown for the tkinter version is different than the message balloons shown by real system tray icons.  Instead a nice semi-transparent window is shown.  This window will fade in / out and is the same design as the one found in the [ptoaster package](https://github.com/PySimpleGUI/ptoaster).
+
+## SystemTray Object
 
 Here is the definition of the SystemTray object.
 
 ```python
-SystemTray(menu=None, filename=None, data=None, data_base64=None, tooltip=None):
+SystemTray(menu=None, filename=None, data=None, data_base64=None, tooltip=None,  metadata=None):
         '''
  SystemTray - create an icon in the system tray
  :param menu: Menu definition
  :param filename: filename for icon
  :param data: in-ram image for icon
  :param data_base64: basee-64 data for icon
- :param tooltip: tooltip string '''
+ :param tooltip: tooltip string 
+ :param metadata: (Any) User metadata that can be set to ANYTHING
+'''
 ```
 
 You'll notice that there are 3 different ways to specify the icon image.  The base-64 parameter allows you to define a variable in your .py code that is the encoded image so that you do not need any additional files.  Very handy feature.
@@ -4272,26 +4402,31 @@ Here is a design pattern you can use to get a jump-start.
 
 This program will create a system tray icon and perform a blocking Read.  If the item "Open" is chosen from the system tray, then a popup is shown.
 
+The same code can be executed on any of the Desktop versions of PySimpleGUI (tkinter, Qt, WxPython)
 ```python
 import PySimpleGUIQt as sg
+# import PySimpleGUIWx as sg
+# import PySimpleGUI as sg
 
 menu_def = ['BLANK', ['&Open', '---', '&Save', ['1', '2', ['a', 'b']], '&Properties', 'E&xit']]
 
 tray = sg.SystemTray(menu=menu_def, filename=r'default_icon.ico')
 
 while True:  # The event loop
-  menu_item = tray.Read()
+    menu_item = tray.read()
     print(menu_item)
     if menu_item == 'Exit':
         break
     elif menu_item == 'Open':
-        sg.Popup('Menu item chosen', menu_item)
+        sg.popup('Menu item chosen', menu_item)
 
 ```
 The design pattern creates an icon that will display this menu:
 ![snag-0293](https://user-images.githubusercontent.com/13696193/49057441-8bbfe980-f1cd-11e8-93e7-1aeda9ccd173.jpg)
 
-### Icons
+### Icons for System Trays
+
+System Tray Icons are in PNG & GIF format when running on PySimpleGUI (tkinter version).  PNG, GIF, and ICO formats will work for the Wx and Qt ports.
 
 When specifying "icons", you can use 3 different formats.
 * `filename`- filename
@@ -4299,6 +4434,12 @@ When specifying "icons", you can use 3 different formats.
 * '`data` - in-ram bitmap or other "raw" image
 
 You will find 3 parameters used to specify these 3 options on both the initialize statement and on the Update method.
+
+For testing you may find using the built-in PySimpleGUI icon is a good place to start to make sure you've got everything coded correctly before bringing in outside image assets. It'll tell you quickly if you've got a problem with your icon file.  To run using the default icon, use something like this to create the System Tray:
+
+```python
+tray = sg.SystemTray(menu=menu_def, data_base64=sg.DEFAULT_BASE64_ICON)
+```
 
 ## Menu Definition
 ```python
@@ -4419,6 +4560,24 @@ You can update any of these items within a SystemTray object
 
  Change them all or just 1.
 
+### Notify Class Method
+
+In addition to being able to show messages via the system tray, the tkinter port has the added capability of being able to display the system tray messages without having a system tray object defined.  You can simply show a notification window.  This perhaps removes the need for using the ptoaster package?
+
+The method is a "class method" which means you can call it directly without first creating an instanciation of the object.  To show a notification window, call `SystemTray.notify`.
+
+This line of code
+
+```python
+sg.SystemTray.notify('Notification Title', 'This is the notification message')
+```
+
+Will show this window, fading it in and out:
+
+![image](https://user-images.githubusercontent.com/46163555/74970862-2321e580-53ed-11ea-99ba-1581a05575f0.png)
+
+This is a blocking call so expect it to take a few seconds if you're fading the window in and out.  There are options to control the fade, how long things are displayed, the alpha channel, etc.  See the call signature at the end of this document.
+
 # Global Settings
 
 There are multiple ways to customize PySimpleGUI.  The call with the most granularity (allows access to specific and precise settings).  The `ChangeLookAndFeel` call is in reality a single call to `SetOptions` where it changes 13 different settings.  
@@ -4437,15 +4596,14 @@ Each lower level overrides the settings of the higher level.  Once settings have
 
 # Persistent windows (Window stays open after button click)
 
-Apologies that the next few pages are perhaps confusing.  There have been a number of changes recently in PySimpleGUI's Read calls that added some really cool stuff, but at the expense of being not so simple.  Part of the issue is an attempt to make sure existing code doesn't break.  These changes are all in the area of non-blocking reads and reads with timeouts.
+Early versions of PySimpleGUI did not have a concept of "persisent window". Once a user clicked a button, the window would close.  After some time, the functionality was expanded so that windows remained open by default.
 
-There are 2 ways to keep a window open after the user has clicked a button.  One way is to use non-blocking windows (see the next section).  The other way is to use buttons that 'read' the window instead of 'close' the window when clicked.  The typical buttons you find in windows, including the shortcut buttons, close the window.  These include OK, Cancel, Submit, etc.  The Button Element also closes the window.
-
-The `RButton` Element creates a button that when clicked will return control to the user, but will leave the window open and visible.  This button is also used in Non-Blocking windows.  The difference is in which call is made to read the window.  The normal `Read` call with no parameters will block, a call with a `timeout` value of zero will not block.
-
-Note that `InputText` and `MultiLine` Elements will be **cleared**   when performing a `Read`.  If you do not want your input field to be cleared after a `Read` then you can set the `do_not_clear` parameter to True when creating those elements. The clear is turned on and off on an element by element basis.
+## Input Fields that Auto-clear
+Note that `InputText` and `MultiLine` Elements can be **cleared** when performing a `read`.  If you want your input field to be cleared after a `window.read` then you can set the `do_not_clear` parameter to False when creating those elements. The clear is turned on and off on an element by element basis.
 
 The reasoning behind this is that Persistent Windows are often "forms".  When "submitting" a form you want to have all of the fields left blank so the next entry of data will start with a fresh window.  Also, when implementing a "Chat Window" type of interface, after each read / send of the chat data, you want the input field cleared.  Think of it as a Texting application.  Would you want to have to clear your previous text if you want to send a second text?
+
+## Basic Persistent Window Design Pattern
 
 The design pattern for Persistent Windows was already shown to you earlier in the document... here it is for your convenience.
 
@@ -4460,16 +4618,18 @@ window = sg.Window('Window that stays open', layout)
 
 while True:
     event, values = window.read()
-    if event is None or event == 'Exit':
-        break
     print(event, values)
+    if event in (None, 'Exit'):
+        break
 
-window.Close()
+window.close()
 ```
 
-## Read(timeout = t, timeout_key=TIMEOUT_KEY)
+## Read(timeout = t, timeout_key=TIMEOUT_KEY, close=False)
 
-Read with a timeout is a very good thing for your GUIs to use in a read non-blocking situation, you can use them.  If your device can wait for a little while, then use this kind of read.  The longer you're able to add to the timeout value, the less CPU time you'll be taking.
+Read with a timeout is a very good thing for your GUIs to use in a non-blocking read situation.  If your device can wait for a little while, then use this kind of read.  The longer you're able to add to the timeout value, the less CPU time you'll be taking.  
+
+The idea to wait for some number of milliseconds before returning.  It's a trivial way to make a window that runs on a periodic basis.
 
 One way of thinking of reads with timeouts:
 > During the timeout time, you are "yielding" the processor to do other tasks.
@@ -4483,47 +4643,31 @@ Let's say you had a device that you want to "poll" every 100ms.   The "easy way 
 while True:             # Event Loop
     event, values = window.ReadNonBlocking()   # DO NOT USE THIS CALL ANYMORE
     read_my_hardware() # process my device here
-    time.sleep(.1)     # sleep 1/10 second
+    time.sleep(.1)     # sleep 1/10 second  DO NOT PUT SLEEPS IN YOUR EVENT LOOP!
 ```
 
-This program will quickly test for user input, then deal with the hardware.  Then it'll sleep for 100ms, while your gui is non-responsive, then it'll check in with your GUI again.  I fully realize this is a crude way of doing things.  We're talking dirt simple stuff without trying to use threads, etc to 'get it right'.  It's for demonstration purposes.
+This program will quickly test for user input, then deal with the hardware.  Then it'll sleep for 100ms, while your gui is non-responsive, then it'll check in with your GUI again.  
 
-The new and better way....
-using the Read Timeout mechanism, the sleep goes away.
+The better way using PySimpleGUI... using the Read Timeout mechanism, the sleep goes away.
 
 ```python
 # This is the right way to poll for hardware
 while True:             # Event Loop
-    event, values = window.Read(timeout = 100)
+    event, values = window.read(timeout = 100)
     read_my_hardware() # process my device here
 ```
 
-This event loop will run every 100 ms.  You're making a Read call, so anything that the use does will return back to you immediately, and you're waiting up to 100ms for the user to do something.  If the user doesn't do anything, then the read will timeout and execution will return to the program.
-
-## Non-Blocking Windows   (Asynchronous reads, timeouts)
-
-You can easily spot a non-blocking call in PySimpleGUI.  If you see a call to `Window.Read()` with a timeout parameter set to a value other than `None`, then it is a non-blocking call.
-
-This call to read is asynchronous as it has a timeout value:
-
-```
-The new way
-```python
-event, values = sg.Read(timeout=20)
-```
-You should use the new way if you're reading this for the first time.
-
-The difference in the 2 calls is in the value of event.  For ReadNonBlocking, event will be `None` if there are no other events to report.  There is a "problem" with this however.  With normal Read calls, an event value of None signified the window was closed.  For ReadNonBlocking, the way a closed window is returned is via the values variable being set to None.
+This event loop will run every 100 ms.  You're making a `read` call, so anything that the use does will return back to you immediately, and you're waiting up to 100ms for the user to do something.  If the user doesn't do anything, then the read will timeout and execution will return to the program.
 
 ## sg.TIMEOUT_KEY
 
-If you're using the new, timeout=0 method, then an event value of None signifies that the window was closed, just like a normal Read.  That leaves the question of what it is set to when not other events are happening.  This value will be the value of `timeout_key`.  If you did not specify a timeout_key value in your call to read, then it will be set to a default value of:
+If you're using a read with a timeout value, then an event value of None signifies that the window was closed, just like a normal `window.read`.  That leaves the question of what it is set to when not other events are happening.  This value will be the value of `TIMEOUT_KEY`.  If you did not specify a timeout_key value in your call to read, then it will be set to a default value of:
 `TIMEOUT_KEY = __timeout__`
 
 If you wanted to test for "no event" in your loop, it would be written like this:
 ```python
 while True:
-    event, value = window.Read(timeout=0)
+    event, value = window.Read(timeout=10)
     if event is None:
         break # the use has closed the window
     if event == sg.TIMEOUT_KEY:
@@ -4532,7 +4676,15 @@ while True:
 
 Use async windows sparingly.  It's possible to have a window that appears to be async, but it is not.  **Please** try to find other methods before going to async windows.  The reason for this plea is that async windows poll tkinter over and over.  If you do not have a timeout in your Read and you've got nothing else your program will block on, then you will eat up 100% of the CPU time. It's important to be a good citizen.   Don't chew up CPU cycles needlessly.  Sometimes your mouse wants to move ya know?
 
-Non-blocking (timeout=0) is generally reserved as a "last resort".  Too many times people use non-blocking reads when a blocking read will do just fine.
+### `read(timeout=0)`
+
+You may find some PySimpleGUI programs that set the timeout value to zero.  This is a very dangerous thing to do.  If you do not pend on something else in your event loop, then your program will consume 100% of your CPU.  Remember that today's CPUs are multi-cored.  You may see only 7% of your CPU is busy when you're running with timeout of 0.  This is because task manager is reporting a system-wide CPU usage.  The single core your program is running on is likely at 100%.
+
+A true non-blocking (timeout=0) read is generally reserved as a "last resort".  Too many times people use non-blocking reads when a blocking read will do just fine or a read with a timeout would work.
+
+It's valid to use a timeout value of zero if you're in need of every bit of CPU horsepower in your application.  Maybe your loop is doing something super-CPU intensive and you can't afford for the GUI to use any CPU time. This is the kind of situation where a timeout of zero is appropriate.  
+
+Be a good computing citizen.  Run with a non-zero timeout so that other programs on your CPU will have time to run.
 
 ### Small Timeout Values (under 10ms)
 
@@ -4558,11 +4710,36 @@ There are 2 methods of interacting with non-blocking windows.
 
  ## Exiting (Closing) a Persistent Window
 
-If your window has a button that closes the window, then PySimpleGUI will automatically close the window for you.  If all of your buttons are ReadButtons, then it'll be up to you to close the window when done.
-To close a window, call the `Close` method.
+If your window has a special button that closes the window, then PySimpleGUI will automatically close the window for you.  If all of your buttons are normal `Button` elements, then it'll be up to you to close the window when done.
+
+To close a window, call the `close` method.
 ```python
-window.Close()
+window.close()
 ```
+
+Beginning in version 4.16.0 you can use a `close` parameter in the `window.read` call to indicate that the window should be closed before returning from the read.  This capability to an excellent way to make a single line Window to quickly get information.
+
+This single line of code will display a window, get the user's input, close the window, and return the values as an event and a values dictionary.
+
+```python
+event, values = sg.Window('Login Window',
+                  [[sg.T('Enter your Login ID'), sg.In(key='-ID-')],
+                  [sg.B('OK'), sg.B('Cancel') ]]).read(close=True)
+
+login_id = values['-ID-']
+```
+
+You can also make a custom popup quite easily:
+
+```python
+long_string = '123456789 '* 40
+
+event, values = sg.Window('This is my customn popup',
+                  [[sg.Text(long_string, size=(40,None))],
+                  [sg.B('OK'), sg.B('Cancel') ]]).read(close=True)
+```
+
+Notice the height parameter of size is `None` in this case.  For the tkinter port of PySimpleGUI this will cause the number of rows to "fit" the contents of the string to be displayed.
 
 ## Persistent Window Example - Running timer that updates
 
@@ -4593,7 +4770,7 @@ while (True):
     event, values = window.Read(timeout=10)
     current_time = int(round(time.time() * 100)) - start_time
     # --------- Display timer in window --------
-    window.FindElement('text').Update('{:02d}:{:02d}.{:02d}'.format((current_time // 100) // 60,
+    window['text'].update('{:02d}:{:02d}.{:02d}'.format((current_time // 100) // 60,
                                                                   (current_time // 100) % 60,
                                                                   current_time % 100))
 ```
@@ -4616,14 +4793,14 @@ One example is you have an input field that changes as you press buttons on an o
 
 If you want to change an Element's settings in your window after the window has been created, then you will call the Element's Update method.
 
-**NOTE** a window **must be Read or Finalized** before any Update calls can be made.  Also, not all settings available to you when you created the Element are available to you via its `Update` method.
+**NOTE** a window **must be Read or Finalized** before any Update calls can be made.  Also, not all settings available to you when you created the Element are available to you via its `update` method.
 
 Here is an example of updating a Text Element
 
 ```python
 import PySimpleGUI as sg
 
-layout = [ [sg.Text('My layout', key='_TEXT_')],
+layout = [ [sg.Text('My layout', key='-TEXT-')],
            [sg.Button('Read')]]
 
 window = sg.Window('My new window', layout)
@@ -4632,7 +4809,7 @@ while True:             # Event Loop
     event, values = window.read()
     if event is None:
         break
-    window.Element('_TEXT_').Update('My new text value')
+    window['-TEXT-'].update('My new text value')
 ```
 
 Notice the placement of the Update call.  If you wanted to Update the Text Element *prior* to the Read call, outside of the event loop, then you must call Finalize on the window first.
@@ -4641,13 +4818,12 @@ In this example, the Update is done prior the Read.  Because of this, the Finali
 ```python
 import PySimpleGUI as sg
 
-layout = [ [sg.Text('My layout', key='_TEXT_')],
-           [sg.Button('Read')]
-         ]
+layout = [ [sg.Text('My layout', key='-TEXT-')],
+           [sg.Button('Read')]]
 
-window = sg.Window('My new window', layout).Finalize()
+window = sg.Window('My new window', layout, finalize=True)
 
-window.Element('_TEXT_').Update('My new text value')
+window['-TEXT-'].update('My new text value')
 
 while True:             # Event Loop
   event, values = window.read()
@@ -4696,9 +4872,9 @@ while True:
     if sz != fontSize:
         fontSize = sz
         font = "Helvetica "  + str(fontSize)
-        window.FindElement('text').Update(font=font)
-        window.FindElement('slider').Update(sz)
-        window.FindElement('spin').Update(sz)
+        window['text'].update(font=font)
+        window['slider'].update(sz)
+        window['spin'].update(sz)
 
 print("Done.")
 ```
@@ -4709,21 +4885,21 @@ For example, `values['slider']` is the value of the Slider Element.
 This program changes all 3 elements if either the Slider or the Spinner changes.  This is done with these statements:
 
 ```python
-window.FindElement('text').Update(font=font)
-window.FindElement('slider').Update(sz)
-window.FindElement('spin').Update(sz)
+window['text'].update(font=font)
+window['slider'].update(sz)
+window['spin'].update(sz)
 ```
 
 Remember this design pattern because you will use it OFTEN if you use persistent windows.
 
-It works as follows.  The call to `window.FindElement` returns the Element object represented by they provided `key`.  This element is then updated by calling it's `Update` method.  This is another example of Python's "chaining" feature. We could write this code using the long-form:
+It works as follows.  The expresion `window[key]` returns the Element object represented by the provided `key`.  This element is then updated by calling it's `update` method.  This is another example of Python's "chaining" feature. We could write this code using the long-form:
 
-    text_element = window.FindElement('text')
-    text_element.Update(font=font)
+    text_element = window['text']
+    text_element.update(font=font)
 
-The takeaway from this exercise is that keys are key in PySimpleGUI's design.  They are used to both read the values of the window and also to identify elements.  As already mentioned, they are used as targets in  Button calls.
+The takeaway from this exercise is that keys are key in PySimpleGUI's design.  They are used to both read the values of the window and also to identify elements.  As already mentioned, they are used in a wide variety of places.
 
-### Locating Elements (FindElement == Element == Elem)
+### Locating Elements (FindElement == Element == Elem == [ ])
 
 The Window method call that's used to find an element is:
 `FindElement`
@@ -4732,11 +4908,14 @@ or the shortened version
 or even shorter (version 4.1+)
 `Elem`
 
-When you see a call to window.FindElement or window.Element, then you know an element is being addressed.  Normally this is done so you can call the element's Update method.
+And now it's finally shortened down to:
+window[key]
+
+You'll find the pattern - `window.Element(key)` in older code.  All of code after about 4.0 uses the shortened `window[key]` notation.
 
 ### ProgressBar / Progress Meters
 
-Note that to change a progress meter's progress, you call `UpdateBar`, not `Update`.
+Note that to change a progress meter's progress, you call `update_bar`, not `update`.  A change to this is being considered for a future release.
 
 # Keyboard & Mouse Capture
 
@@ -4775,7 +4954,7 @@ while True:
     if event == "OK" or event is None:
         print(event, "exiting")
         break
-    text_elem.Update(event)
+    text_elem.update(event)
 ```
 
 You want to turn off the default focus so that there no buttons that will be selected should you press the spacebar.
@@ -4919,7 +5098,7 @@ import PySimpleGUI as sg
 
 layout = [[ sg.Text('Window 1'),],
           [sg.Input(do_not_clear=True)],
-          [sg.Text(size=(15,1), key='_OUTPUT_')],
+          [sg.Text(size=(15,1), key='-OUTPUT-')],
           [sg.Button('Launch 2'), sg.Button('Exit')]]
 
 win1 = sg.Window('Window 1', layout)
@@ -4927,7 +5106,7 @@ win1 = sg.Window('Window 1', layout)
 win2_active = False
 while True:
     ev1, vals1 = win1.Read(timeout=100)
-    win1.FindElement('_OUTPUT_').Update(vals1[0])
+    win1['-OUTPUT-'].update(vals1[0])
     if ev1 is None or ev1 == 'Exit':
         break
 
@@ -4954,7 +5133,7 @@ import PySimpleGUIQt as sg
 
 layout = [[ sg.Text('Window 1'),],
           [sg.Input(do_not_clear=True)],
-          [sg.Text(size=(15,1),  key='_OUTPUT_')],
+          [sg.Text(size=(15,1),  key='-OUTPUT-')],
           [sg.Button('Launch 2')]]
 
 win1 = sg.Window('Window 1', layout)
@@ -4963,7 +5142,7 @@ while True:
     ev1, vals1 = win1.Read(timeout=100)
     if ev1 is None:
         break
-    win1.FindElement('_OUTPUT_').Update(vals1[0])
+    win1.FindElement('-OUTPUT-').update(vals1[0])
 
     if ev1 == 'Launch 2'  and not win2_active:
         win2_active = True
@@ -5368,7 +5547,7 @@ Three events are being bound.
 ```python
 import PySimpleGUI as sg
 
-sg.change_look_and_feel('Dark Green 2')
+sg.theme('Dark Green 2')
 
 layout = [  [sg.Text('My Window')],
             [sg.Input(key='-IN-'), sg.Text(size=(15,1), key='-OUT-')],
@@ -5446,32 +5625,32 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|button_text|(str) Text to be displayed on the button|
-|button_type|(int) You should NOT be setting this directly. ONLY the shortcut functions set this|
-|target|Union[str, Tuple[int, int]] key or (row,col) target for the button. Note that -1 for column means 1 element to the left of this one. The constant ThisRow is used to indicate the current row. The Button itself is a valid target for some types of button|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|file_types|Tuple[Tuple[str, str], ...] the filetypes that will be used to match files. To indicate all files: (("ALL Files", "*.*"),). Note - NOT SUPPORTED ON MAC|
-|initial_folder|(str) starting path for folders and files|
-|disabled|(bool) If True button will be created disabled|
-|click_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. If this button is a target, should it generate an event when filled in|
-|image_filename|(str) image filename if there is a button image. GIFs and PNGs only.|
-|image_data|Union[bytes, str] Raw or Base64 representation of the image to put on button. Choose either filename or data|
-|image_size|Tuple[int, int] Size of the image in pixels (width, height)|
-|image_subsample|(int) amount to reduce the size of the image. Divides the size by this number. 2=1/2, 3=1/3, 4=1/4, etc|
-|border_width|(int) width of border around button in pixels|
-|size|Tuple[int, int] (width, height) of the button in characters wide, rows high|
-|auto_size_button|(bool) if True the button size is sized to fit the text|
-|button_color|Tuple[str, str] (text color, background color) of button. Easy to remember which is which if you say "ON" between colors. "red" on "green".|
-|disabled_button_color|Tuple[str, str] colors to use when button is disabled (text, background). Use None for a color if don't want to change. Only ttk buttons support both text and background colors. tk buttons only support changing text color|
-|use_ttk_buttons|(bool) True = use ttk buttons. False = do not use ttk buttons. None (Default) = use ttk buttons only if on a Mac and not with button images|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|bind_return_key|(bool) If True the return key will cause this button to be pressed|
-|focus|(bool) if True, initial focus will be put on this button|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
+|button_text|Text to be displayed on the button :type button_text: (str)|
+|button_type|You should NOT be setting this directly. ONLY the shortcut functions set this :type button_type: (int)|
+|target|key or (row,col) target for the button. Note that -1 for column means 1 element to the left of this one. The constant ThisRow is used to indicate the current row. The Button itself is a valid target for some types of button :type target: Union[str, Tuple[int, int]]|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|file_types|the filetypes that will be used to match files. To indicate all files: (("ALL Files", "*.*"),). Note - NOT SUPPORTED ON MAC :type file_types: Tuple[Tuple[str, str], ...]|
+|initial_folder|starting path for folders and files :type initial_folder: (str)|
+|disabled|If True button will be created disabled :type disabled: (bool)|
+|click_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type click_submits: (bool)|
+|enable_events|Turns on the element specific events. If this button is a target, should it generate an event when filled in :type enable_events: (bool)|
+|image_filename|image filename if there is a button image. GIFs and PNGs only. :type image_filename: (str)|
+|image_data|Raw or Base64 representation of the image to put on button. Choose either filename or data :type image_data: Union[bytes, str]|
+|image_size|Size of the image in pixels (width, height) :type image_size: Tuple[int, int]|
+|image_subsample|amount to reduce the size of the image. Divides the size by this number. 2=1/2, 3=1/3, 4=1/4, etc :type image_subsample: (int)|
+|border_width|width of border around button in pixels :type border_width: (int)|
+|size|(width, height) of the button in characters wide, rows high :type size: Tuple[int, int]|
+|auto_size_button|if True the button size is sized to fit the text :type auto_size_button: (bool)|
+|button_color|(text color, background color) of button. Easy to remember which is which if you say "ON" between colors. "red" on "green". :type button_color: Tuple[str, str]|
+|disabled_button_color|colors to use when button is disabled (text, background). Use None for a color if don't want to change. Only ttk buttons support both text and background colors. tk buttons only support changing text color :type disabled_button_color: Tuple[str, str]|
+|use_ttk_buttons|True = use ttk buttons. False = do not use ttk buttons. None (Default) = use ttk buttons only if on a Mac and not with button images :type use_ttk_buttons: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|bind_return_key|If True the return key will cause this button to be pressed :type bind_return_key: (bool)|
+|focus|if True, initial focus will be put on this button :type focus: (bool)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Click
 
@@ -5490,7 +5669,7 @@ Returns the current text shown on a button
 
 |Name|Meaning|
 |---|---|
-| **return** | (str) The text currently displayed on the button |
+| **return** | The text currently displayed on the button <br>         :rtype: (str) |
 
 ### SetFocus
 
@@ -5504,7 +5683,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -5518,7 +5697,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -5540,15 +5719,15 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|text|(str) sets button text|
-|button_color|Tuple[str, str] (text color, background color) of button. Easy to remember which is which if you say "ON" between colors. "red" on "green"|
-|disabled|(bool) disable or enable state of the element|
-|image_data|Union[bytes, str] Raw or Base64 representation of the image to put on button. Choose either filename or data|
-|image_filename|(str) image filename if there is a button image. GIFs and PNGs only.|
-|disabled_button_color|Tuple[str, str] colors to use when button is disabled (text, background). Use None for a color if don't want to change. Only ttk buttons support both text and background colors. tk buttons only support changing text color|
-|visible|(bool) control visibility of element|
-|image_subsample|(int) amount to reduce the size of the image. Divides the size by this number. 2=1/2, 3=1/3, 4=1/4, etc|
-|image_size|Tuple[int, int] Size of the image in pixels (width, height)|
+|text|sets button text :type text: (str)|
+|button_color|(text color, background color) of button. Easy to remember which is which if you say "ON" between colors. "red" on "green" :type button_color: Tuple[str, str]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|image_data|Raw or Base64 representation of the image to put on button. Choose either filename or data :type image_data: Union[bytes, str]|
+|image_filename|image filename if there is a button image. GIFs and PNGs only. :type image_filename: (str)|
+|disabled_button_color|colors to use when button is disabled (text, background). Use None for a color if don't want to change. Only ttk buttons support both text and background colors. tk buttons only support changing text color :type disabled_button_color: Tuple[str, str]|
+|visible|control visibility of element :type visible: (bool)|
+|image_subsample|amount to reduce the size of the image. Divides the size by this number. 2=1/2, 3=1/3, 4=1/4, etc :type image_subsample: (int)|
+|image_size|Size of the image in pixels (width, height) :type image_size: Tuple[int, int]|
 
 ### bind
 
@@ -5565,21 +5744,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### click
 
@@ -5616,7 +5780,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### get_text
 
@@ -5626,7 +5790,7 @@ Returns the current text shown on a button
 
 |Name|Meaning|
 |---|---|
-| **return** | (str) The text currently displayed on the button |
+| **return** | The text currently displayed on the button <br>         :rtype: (str) |
 
 ### hide_row
 
@@ -5636,6 +5800,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -5649,7 +5827,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -5664,7 +5842,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -5678,7 +5856,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -5709,15 +5901,15 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|text|(str) sets button text|
-|button_color|Tuple[str, str] (text color, background color) of button. Easy to remember which is which if you say "ON" between colors. "red" on "green"|
-|disabled|(bool) disable or enable state of the element|
-|image_data|Union[bytes, str] Raw or Base64 representation of the image to put on button. Choose either filename or data|
-|image_filename|(str) image filename if there is a button image. GIFs and PNGs only.|
-|disabled_button_color|Tuple[str, str] colors to use when button is disabled (text, background). Use None for a color if don't want to change. Only ttk buttons support both text and background colors. tk buttons only support changing text color|
-|visible|(bool) control visibility of element|
-|image_subsample|(int) amount to reduce the size of the image. Divides the size by this number. 2=1/2, 3=1/3, 4=1/4, etc|
-|image_size|Tuple[int, int] Size of the image in pixels (width, height)|
+|text|sets button text :type text: (str)|
+|button_color|(text color, background color) of button. Easy to remember which is which if you say "ON" between colors. "red" on "green" :type button_color: Tuple[str, str]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|image_data|Raw or Base64 representation of the image to put on button. Choose either filename or data :type image_data: Union[bytes, str]|
+|image_filename|image filename if there is a button image. GIFs and PNGs only. :type image_filename: (str)|
+|disabled_button_color|colors to use when button is disabled (text, background). Use None for a color if don't want to change. Only ttk buttons support both text and background colors. tk buttons only support changing text color :type disabled_button_color: Tuple[str, str]|
+|visible|control visibility of element :type visible: (bool)|
+|image_subsample|amount to reduce the size of the image. Divides the size by this number. 2=1/2, 3=1/3, 4=1/4, etc :type image_subsample: (int)|
+|image_size|Size of the image in pixels (width, height) :type image_size: Tuple[int, int]|
 
 ## ButtonMenu Element
 
@@ -5748,39 +5940,24 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|button_text|(str) Text to be displayed on the button|
-|menu_def|List[List[str]] A list of lists of Menu items to show when this element is clicked. See docs for format as they are the same for all menu types|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|disabled|(bool) If True button will be created disabled|
-|image_filename|(str) image filename if there is a button image. GIFs and PNGs only.|
-|image_data|Union[bytes, str] Raw or Base64 representation of the image to put on button. Choose either filename or data|
-|image_size|Tuple[int, int] Size of the image in pixels (width, height)|
-|image_subsample|(int) amount to reduce the size of the image. Divides the size by this number. 2=1/2, 3=1/3, 4=1/4, etc|
-|border_width|(int) width of border around button in pixels|
-|size|Tuple[int, int] (width, height) of the button in characters wide, rows high|
-|auto_size_button|(bool) if True the button size is sized to fit the text|
-|button_color|Tuple[str, str] (text color, background color) of button. Easy to remember which is which if you say "ON" between colors. "red" on "green"|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|tearoff|(bool) Determines if menus should allow them to be torn off|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|button_text|Text to be displayed on the button :type button_text: (str)|
+|menu_def|A list of lists of Menu items to show when this element is clicked. See docs for format as they are the same for all menu types :type menu_def: List[List[str]]|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|disabled|If True button will be created disabled :type disabled: (bool)|
+|image_filename|image filename if there is a button image. GIFs and PNGs only. :type image_filename: (str)|
+|image_data|Raw or Base64 representation of the image to put on button. Choose either filename or data :type image_data: Union[bytes, str]|
+|image_size|Size of the image in pixels (width, height) :type image_size: Tuple[int, int]|
+|image_subsample|amount to reduce the size of the image. Divides the size by this number. 2=1/2, 3=1/3, 4=1/4, etc :type image_subsample: (int)|
+|border_width|width of border around button in pixels :type border_width: (int)|
+|size|(width, height) of the button in characters wide, rows high :type size: Tuple[int, int]|
+|auto_size_button|if True the button size is sized to fit the text :type auto_size_button: (bool)|
+|button_color|(text color, background color) of button. Easy to remember which is which if you say "ON" between colors. "red" on "green" :type button_color: Tuple[str, str]|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|tearoff|Determines if menus should allow them to be torn off :type tearoff: (bool)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Click
 
@@ -5803,7 +5980,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -5817,7 +5994,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -5831,8 +6008,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|menu_definition|(List[List]) New menu definition (in menu definition format)|
-|visible|(bool) control visibility of element|
+|menu_definition|(New menu definition (in menu definition format) :type menu_definition: List[List]|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -5849,21 +6026,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -5891,7 +6053,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -5901,6 +6063,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -5914,7 +6090,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -5929,7 +6105,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -5943,7 +6119,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -5966,8 +6156,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|menu_definition|(List[List]) New menu definition (in menu definition format)|
-|visible|(bool) control visibility of element|
+|menu_definition|(New menu definition (in menu definition format) :type menu_definition: List[List]|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Canvas Element
 
@@ -5987,30 +6177,15 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|canvas|(tk.Canvas) Your own tk.Canvas if you already created it. Leave blank to create a Canvas|
-|background_color|(str) color of background|
-|size|Tuple[int,int] (width in char, height in rows) size in pixels to make canvas|
-|pad|Amount of padding to put around element|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|canvas|Your own tk.Canvas if you already created it. Leave blank to create a Canvas :type canvas: (tk.Canvas)|
+|background_color|color of background :type background_color: (str)|
+|size|(width in char, height in rows) size in pixels to make canvas :type size: Tuple[int,int]|
+|pad|Amount of padding to put around element :type pad: int|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### SetFocus
 
@@ -6024,7 +6199,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -6038,7 +6213,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### TKCanvas
 
@@ -6059,21 +6234,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -6101,7 +6261,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -6111,6 +6271,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -6124,7 +6298,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -6139,7 +6313,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -6153,11 +6327,25 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### tk_canvas
 
 #### property: tk_canvas
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -6194,36 +6382,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|text|(str) Text to display next to checkbox|
-|default|(bool). Set to True if you want this checkbox initially checked|
-|size|Tuple[int, int] (width, height) width = characters-wide, height = rows-high|
-|auto_size_text|(bool) if True will size the element to match the length of the text|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|change_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. Checkbox events happen when an item changes|
-|disabled|(bool) set disable state|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|text|Text to display next to checkbox :type text: (str)|
+|default|Set to True if you want this checkbox initially checked :type default: (bool)|
+|size|(width, height) width = characters-wide, height = rows-high :type size: Tuple[int, int]|
+|auto_size_text|if True will size the element to match the length of the text :type auto_size_text: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|change_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type change_submits: (bool)|
+|enable_events|Turns on the element specific events. Checkbox events happen when an item changes :type enable_events: (bool)|
+|disabled|set disable state :type disabled: (bool)|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Get
 
@@ -6233,7 +6406,7 @@ Return the current state of this checkbox
 
 |Name|Meaning|
 |---|---|
-| **return** | (bool) Current state of checkbox |
+| **return** | Current state of checkbox <br>         :rtype: (bool) |
 
 ### SetFocus
 
@@ -6247,7 +6420,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -6261,7 +6434,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -6270,6 +6443,8 @@ Note that changing visibility may cause element to change locations when made vi
 
 ```
 Update(value=None,
+    background_color=None,
+    text_color=None,
     disabled=None,
     visible=None)
 ```
@@ -6278,9 +6453,11 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(bool) if True checks the checkbox, False clears it|
-|disabled|(bool) disable or enable element|
-|visible|(bool) control visibility of element|
+|value|if True checks the checkbox, False clears it :type value: (bool)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text. Note this also changes the color of the checkmark :type text_color: (str)|
+|disabled|disable or enable element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -6297,21 +6474,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -6339,7 +6501,7 @@ Return the current state of this checkbox
 
 |Name|Meaning|
 |---|---|
-| **return** | (bool) Current state of checkbox |
+| **return** | Current state of checkbox <br>         :rtype: (bool) |
 
 ### get_size
 
@@ -6349,7 +6511,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -6359,6 +6521,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -6372,7 +6548,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -6387,7 +6563,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -6401,7 +6577,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -6419,6 +6609,8 @@ Note that changing visibility may cause element to change locations when made vi
 
 ```
 update(value=None,
+    background_color=None,
+    text_color=None,
     disabled=None,
     visible=None)
 ```
@@ -6427,9 +6619,11 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(bool) if True checks the checkbox, False clears it|
-|disabled|(bool) disable or enable element|
-|visible|(bool) control visibility of element|
+|value|if True checks the checkbox, False clears it :type value: (bool)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text. Note this also changes the color of the checkmark :type text_color: (str)|
+|disabled|disable or enable element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Column Element
 
@@ -6454,33 +6648,48 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|layout|List[List[Element]] Layout that will be shown in the Column container|
-|background_color|(str) color of background of entire Column|
-|size|Tuple[int, int] (width, height) size in pixels (doesn't work quite right, sometimes only 1 dimension is set by tkinter|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|scrollable|(bool) if True then scrollbars will be added to the column|
-|vertical_scroll_only|(bool) if Truen then no horizontal scrollbar will be shown|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|key|(any) Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window|
-|visible|(bool) set visibility state of the element|
-|justification|(str) set justification for the Column itself. Note entire row containing the Column will be affected|
-|element_justification|(str) All elements inside the Column will have this justification 'left', 'right', 'center' are valid values|
-|metadata|(Any) User metadata that can be set to ANYTHING|
+|layout|Layout that will be shown in the Column container :type layout: List[List[Element]]|
+|background_color|color of background of entire Column :type background_color: (str)|
+|size|(width, height) size in pixels (doesn't work quite right, sometimes only 1 dimension is set by tkinter :type size: Tuple[int, int]|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|scrollable|if True then scrollbars will be added to the column :type scrollable: (bool)|
+|vertical_scroll_only|if Truen then no horizontal scrollbar will be shown :type vertical_scroll_only: (bool)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|key|Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window :type key: (any)|
+|visible|set visibility state of the element :type visible: (bool)|
+|justification|set justification for the Column itself. Note entire row containing the Column will be affected :type justification: (str)|
+|element_justification|All elements inside the Column will have this justification 'left', 'right', 'center' are valid values :type element_justification: (str)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
-### ButtonReboundCallback
+### AddRow
 
-*** DEPRICATED ***
-Use Element.bind instead
+Not recommended user call.  Used to add rows of Elements to the Column Element.
 
 ```
-ButtonReboundCallback(event)
+AddRow(args=*<1 or N object>)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|event|(unknown) Not used in this function.|
+|*args|The list of elements for this row :type *args: List[Element]|
+
+### Layout
+
+Can use like the Window.Layout method, but it's better to use the layout parameter when creating
+
+```
+Layout(rows)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|rows|The rows of Elements :type rows: List[List[Element]]|
+|||
+| **return** | Used for chaining <br>         :rtype: (Column) |
 
 ### SetFocus
 
@@ -6494,7 +6703,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -6508,7 +6717,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -6522,21 +6731,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|visible|(bool) control visibility of element|
+|visible|control visibility of element :type visible: (bool)|
 
 ### add_row
 
 Not recommended user call.  Used to add rows of Elements to the Column Element.
 
 ```
-add_row(args)
+add_row(args=*<1 or N object>)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|*args|List[Element] The list of elements for this row|
+|*args|The list of elements for this row :type *args: List[Element]|
 
 ### bind
 
@@ -6553,21 +6762,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -6595,7 +6789,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -6618,9 +6812,23 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|rows|List[List[Element]] The rows of Elements|
+|rows|The rows of Elements :type rows: List[List[Element]]|
 |||
-| **return** | (Column) Used for chaining |
+| **return** | Used for chaining <br>         :rtype: (Column) |
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -6634,7 +6842,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -6649,7 +6857,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -6663,7 +6871,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -6686,7 +6908,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|visible|(bool) control visibility of element|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Combo Element
 
@@ -6715,37 +6937,18 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[Any] values to choose. While displayed as text, the items returned are what the caller supplied, not text|
-|default_value|(Any) Choice to be displayed as initial value. Must match one of values variable contents|
-|size|Tuple[int, int] (width, height) width = characters-wide, height = rows-high|
-|auto_size_text|(bool) True if element should be the same size as the contents|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|change_submits|(bool) DEPRICATED DO NOT USE. Use `enable_events` instead|
-|enable_events|(bool) Turns on the element specific events. Combo event is when a choice is made|
-|disabled|(bool) set disable state for element|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|tooltip|(str) text that will appear when mouse hovers over this element|
-|readonly|(bool) make element readonly (user can't change). True means user cannot change|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|values|values to choose. While displayed as text, the items returned are what the caller supplied, not text :type values: List[Any]|
+|default_value|Choice to be displayed as initial value. Must match one of values variable contents :type default_value: (Any)|
+|size|width = characters-wide, height = rows-high :type size: Tuple[int, int] (width, height)|
+|auto_size_text|True if element should be the same size as the contents :type auto_size_text: (bool)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|change_submits|DEPRICATED DO NOT USE. Use `enable_events` instead :type change_submits: (bool)|
+|enable_events|Turns on the element specific events. Combo event is when a choice is made :type enable_events: (bool)|
+|disabled|set disable state for element :type disabled: (bool) :para key: Used with window.FindElement and with return values to uniquely identify this element :type key: (Any) :param: Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int)) :para tooltip: text that will appear when mouse hovers over this element :type tooltip: (str) :par readonly: make element readonly (user can't change). True means user cannot change :type readonly: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Get
 
@@ -6756,7 +6959,7 @@ You should be using values from your call to window.Read instead.  Know what you
 
 |Name|Meaning|
 |---|---|
-| **return** | Union[Any, None] Returns the value of what is currently chosen |
+| **return** | Returns the value of what is currently chosen <br>         :rtype: Union[Any, None] |
 
 ### SetFocus
 
@@ -6770,7 +6973,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -6784,7 +6987,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -6804,13 +7007,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(Any) change which value is current selected hased on new list of previous list of choices|
-|values|List[Any] change list of choices|
-|set_to_index|(int) change selection to a particular choice starting with index = 0|
-|disabled|(bool) disable or enable state of the element|
-|readonly|(bool) if True make element readonly (user cannot change any choices)|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|visible|(bool) control visibility of element|
+|value|change which value is current selected hased on new list of previous list of choices :type value: (Any)|
+|values|change list of choices :type values: List[Any]|
+|set_to_index|change selection to a particular choice starting with index = 0 :type set_to_index: (int)|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|readonly|if True make element readonly (user cannot change any choices) :type readonly: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -6827,21 +7030,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -6870,7 +7058,7 @@ You should be using values from your call to window.Read instead.  Know what you
 
 |Name|Meaning|
 |---|---|
-| **return** | Union[Any, None] Returns the value of what is currently chosen |
+| **return** | Returns the value of what is currently chosen <br>         :rtype: Union[Any, None] |
 
 ### get_size
 
@@ -6880,7 +7068,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -6890,6 +7078,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -6903,7 +7105,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -6918,7 +7120,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -6932,7 +7134,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -6961,13 +7177,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(Any) change which value is current selected hased on new list of previous list of choices|
-|values|List[Any] change list of choices|
-|set_to_index|(int) change selection to a particular choice starting with index = 0|
-|disabled|(bool) disable or enable state of the element|
-|readonly|(bool) if True make element readonly (user cannot change any choices)|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|visible|(bool) control visibility of element|
+|value|change which value is current selected hased on new list of previous list of choices :type value: (Any)|
+|values|change list of choices :type values: List[Any]|
+|set_to_index|change selection to a particular choice starting with index = 0 :type set_to_index: (int)|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|readonly|if True make element readonly (user cannot change any choices) :type readonly: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Frame Element
 
@@ -6996,37 +7212,52 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|title|(str) text that is displayed as the Frame's "label" or title|
-|layout|List[List[Elements]] The layout to put inside the Frame|
-|title_color|(str) color of the title text|
-|background_color|(str) background color of the Frame|
-|title_location|(enum) location to place the text title. Choices include: TITLE_LOCATION_TOP TITLE_LOCATION_BOTTOM TITLE_LOCATION_LEFT TITLE_LOCATION_RIGHT TITLE_LOCATION_TOP_LEFT TITLE_LOCATION_TOP_RIGHT TITLE_LOCATION_BOTTOM_LEFT TITLE_LOCATION_BOTTOM_RIGHT|
-|relief|(enum) relief style. Values are same as other elements with reliefs. Choices include RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID|
-|size|Tuple[int, int] (width in characters, height in rows) (note this parameter may not always work)|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|border_width|(int) width of border around element in pixels|
-|key|(any) Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element|
-|element_justification|(str) All elements inside the Frame will have this justification 'left', 'right', 'center' are valid values|
-|metadata|(Any) User metadata that can be set to ANYTHING|
+|title|text that is displayed as the Frame's "label" or title :type title: (str)|
+|layout|The layout to put inside the Frame :type layout: List[List[Elements]]|
+|title_color|color of the title text :type title_color: (str)|
+|background_color|background color of the Frame :type background_color: (str)|
+|title_location|location to place the text title. Choices include: TITLE_LOCATION_TOP TITLE_LOCATION_BOTTOM TITLE_LOCATION_LEFT TITLE_LOCATION_RIGHT TITLE_LOCATION_TOP_LEFT TITLE_LOCATION_TOP_RIGHT TITLE_LOCATION_BOTTOM_LEFT TITLE_LOCATION_BOTTOM_RIGHT :type title_location: (enum)|
+|relief|relief style. Values are same as other elements with reliefs. Choices include RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID :type relief: (enum)|
+|size|(width, height) (note this parameter may not always work) :type size: Tuple[int, int]|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|border_width|width of border around element in pixels :type border_width: (int)|
+|key|Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window :type key: (any)|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element :type visible: (bool)|
+|element_justification|All elements inside the Frame will have this justification 'left', 'right', 'center' are valid values :type element_justification: (str)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
-### ButtonReboundCallback
+### AddRow
 
-*** DEPRICATED ***
-Use Element.bind instead
+Not recommended user call.  Used to add rows of Elements to the Frame Element.
 
 ```
-ButtonReboundCallback(event)
+AddRow(args=*<1 or N object>)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|event|(unknown) Not used in this function.|
+|*args|The list of elements for this row :type *args: List[Element]|
+
+### Layout
+
+Can use like the Window.Layout method, but it's better to use the layout parameter when creating
+
+```
+Layout(rows)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|rows|The rows of Elements :type rows: List[List[Element]]|
+|||
+| **return** | Used for chaining <br>         :rtype: (Frame) |
 
 ### SetFocus
 
@@ -7040,7 +7271,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -7054,7 +7285,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -7068,8 +7299,22 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(Any) New text value to show on frame|
-|visible|(bool) control visibility of element|
+|value|New text value to show on frame :type value: (Any)|
+|visible|control visibility of element :type visible: (bool)|
+
+### add_row
+
+Not recommended user call.  Used to add rows of Elements to the Frame Element.
+
+```
+add_row(args=*<1 or N object>)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|*args|The list of elements for this row :type *args: List[Element]|
 
 ### bind
 
@@ -7086,21 +7331,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -7128,7 +7358,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -7138,6 +7368,36 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### layout
+
+Can use like the Window.Layout method, but it's better to use the layout parameter when creating
+
+```
+layout(rows)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|rows|The rows of Elements :type rows: List[List[Element]]|
+|||
+| **return** | Used for chaining <br>         :rtype: (Frame) |
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -7151,7 +7411,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -7166,7 +7426,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -7180,7 +7440,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -7203,8 +7477,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(Any) New text value to show on frame|
-|visible|(bool) control visibility of element|
+|value|New text value to show on frame :type value: (Any)|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Graph Element
 
@@ -7239,20 +7513,20 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|canvas_size|Tuple[int, int] (width, height) size of the canvas area in pixels|
-|graph_bottom_left|Tuple[int, int] (x,y) The bottoms left corner of your coordinate system|
-|graph_top_right|Tuple[int, int] (x,y) The top right corner of your coordinate system|
-|background_color|(str) background color of the drawing area|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|change_submits|(bool) * DEPRICATED DO NOT USE! Same as enable_events|
-|drag_submits|(bool) if True and Events are enabled for the Graph, will report Events any time the mouse moves while button down|
-|enable_events|(bool) If True then clicks on the Graph are immediately reported as an event. Use this instead of change_submits|
-|key|(any) Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element (Default = True)|
-|float_values|(bool) If True x,y coordinates are returned as floats, not ints|
-|metadata|(Any) User metadata that can be set to ANYTHING|
+|canvas_size|(width, height) size of the canvas area in pixels :type canvas_size: Tuple[int, int]|
+|graph_bottom_left|(x,y) The bottoms left corner of your coordinate system :type graph_bottom_left: Tuple[int, int]|
+|graph_top_right|(x,y) The top right corner of your coordinate system :type graph_top_right: Tuple[int, int]|
+|background_color|background color of the drawing area :type background_color: (str)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|change_submits|* DEPRICATED DO NOT USE! Same as enable_events :type change_submits: (bool)|
+|drag_submits|if True and Events are enabled for the Graph, will report Events any time the mouse moves while button down :type drag_submits: (bool)|
+|enable_events|If True then clicks on the Graph are immediately reported as an event. Use this instead of change_submits :type enable_events: (bool)|
+|key|Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window :type key: (any)|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element (Default = True) :type visible: (bool)|
+|float_values|If True x,y coordinates are returned as floats, not ints :type float_values: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### BringFigureToFront
 
@@ -7266,7 +7540,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|(int) value returned by tkinter when creating the figure / drawing|
+|figure|value returned by tkinter when creating the figure / drawing :type figure: (int)|
 
 ### ButtonPressCallBack
 
@@ -7282,21 +7556,6 @@ Parameter Descriptions:
 |---|---|
 |event|(event) event info from tkinter. Contains the x and y coordinates of a click|
 
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
-
 ### DeleteFigure
 
 Remove from the Graph the figure represented by id. The id is given to you anytime you call a drawing primitive
@@ -7309,7 +7568,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|id|(int) the id returned to you when calling one of the drawing methods|
+|id|the id returned to you when calling one of the drawing methods :type id: (int)|
 
 ### DrawArc
 
@@ -7321,21 +7580,22 @@ DrawArc(top_left,
     extent,
     start_angle,
     style=None,
-    arc_color="black")
+    arc_color="black",
+    line_width=1)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|top_left|Union[Tuple[int, int], Tuple[float, float]] the top left point of bounding rectangle|
-|bottom_right|Union[Tuple[int, int], Tuple[float, float]] the bottom right point of bounding rectangle|
-|extent|(float) Andle to end drawing. Used in conjunction with start_angle|
-|start_angle|(float) Angle to begin drawing. Used in conjunction with extent|
-|style|(str) Valid choices are One of these Style strings- 'pieslice', 'chord', 'arc', 'first', 'last', 'butt', 'projecting', 'round', 'bevel', 'miter'|
-|arc_color|(str) color to draw arc with|
+|top_left|the top left point of bounding rectangle :type top_left: Union[Tuple[int, int], Tuple[float, float]]|
+|bottom_right|the bottom right point of bounding rectangle :type bottom_right: Union[Tuple[int, int], Tuple[float, float]]|
+|extent|Andle to end drawing. Used in conjunction with start_angle :type extent: (float)|
+|start_angle|Angle to begin drawing. Used in conjunction with extent :type start_angle: (float)|
+|style|Valid choices are One of these Style strings- 'pieslice', 'chord', 'arc', 'first', 'last', 'butt', 'projecting', 'round', 'bevel', 'miter' :type style: (str)|
+|arc_color|color to draw arc with :type arc_color: (str)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the arc |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the arc <br>         :rtype: Union[int, None] |
 
 ### DrawCircle
 
@@ -7353,13 +7613,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|center_location|Union [Tuple[int, int], Tuple[float, float]] Center location using USER'S coordinate system|
-|radius|Union[int, float] Radius in user's coordinate values.|
-|fill_color|(str) color of the point to draw|
-|line_color|(str) color of the outer line that goes around the circle (sorry, can't set thickness)|
-|line_width|(int) width of the line around the circle, the outline, in pixels|
+|center_location|Center location using USER'S coordinate system :type center_location: Union [Tuple[int, int], Tuple[float, float]]|
+|radius|Radius in user's coordinate values. :type radius: Union[int, float]|
+|fill_color|color of the point to draw :type fill_color: (str)|
+|line_color|color of the outer line that goes around the circle (sorry, can't set thickness) :type line_color: (str)|
+|line_width|width of the line around the circle, the outline, in pixels :type line_width: (int)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the circle |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the circle <br>         :rtype: Union[int, None] |
 
 ### DrawImage
 
@@ -7378,14 +7638,14 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|filename|(str) if image is in a file, path and filename for the image. (GIF and PNG only!)|
-|data|Union[str, bytes] if image is in Base64 format or raw? format then use instead of filename|
-|location|Union[Tuple[int, int], Tuple[float, float]] the (x,y) location to place image's top left corner|
-|color|(str) text color|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|angle|(float) Angle 0 to 360 to draw the text. Zero represents horizontal text|
+|filename|if image is in a file, path and filename for the image. (GIF and PNG only!) :type filename: (str)|
+|data|if image is in Base64 format or raw? format then use instead of filename :type data: Union[str, bytes]|
+|location|the (x,y) location to place image's top left corner :type location: Union[Tuple[int, int], Tuple[float, float]]|
+|color|text color :type color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|angle|Angle 0 to 360 to draw the text. Zero represents horizontal text :type angle: (float)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the image |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the image <br>         :rtype: Union[int, None] |
 
 ### DrawLine
 
@@ -7402,12 +7662,12 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|point_from|Union[Tuple[int, int], Tuple[float, float]] Starting point for line|
-|point_to|Union[Tuple[int, int], Tuple[float, float]] Ending point for line|
-|color|(str) Color of the line|
-|width|(int) width of line in pixels|
+|point_from|Starting point for line :type point_from: Union[Tuple[int, int], Tuple[float, float]]|
+|point_to|Ending point for line :type point_to: Union[Tuple[int, int], Tuple[float, float]]|
+|color|Color of the line :type color: (str)|
+|width|width of line in pixels :type width: (int)|
 |||
-| **return** | Union[int, None] id returned from tktiner or None if user closed the window. id is used when you <br> want to manipulate the line |
+| **return** | id returned from tktiner or None if user closed the window. id is used when you <br>         :rtype: Union[int, None] |
 
 ### DrawOval
 
@@ -7425,13 +7685,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|top_left|Union[Tuple[int, int], Tuple[float, float]] the top left point of bounding rectangle|
-|bottom_right|Union[Tuple[int, int], Tuple[float, float]] the bottom right point of bounding rectangle|
-|fill_color|(str) color of the interrior|
-|line_color|(str) color of outline of oval|
-|line_width|(int) width of the line around the oval, the outline, in pixels|
+|top_left|the top left point of bounding rectangle :type top_left: Union[Tuple[int, int], Tuple[float, float]]|
+|bottom_right|the bottom right point of bounding rectangle :type bottom_right: Union[Tuple[int, int], Tuple[float, float]]|
+|fill_color|color of the interrior :type fill_color: (str)|
+|line_color|color of outline of oval :type line_color: (str)|
+|line_width|width of the line around the oval, the outline, in pixels :type line_width: (int)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the oval |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the oval <br>         :rtype: Union[int, None] |
 
 ### DrawPoint
 
@@ -7447,11 +7707,33 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|point|Union [Tuple[int, int], Tuple[float, float]] Center location using USER'S coordinate system|
-|size|Union[int, float] Radius? (Or is it the diameter?) in user's coordinate values.|
-|color|(str) color of the point to draw|
+|point|Center location using USER'S coordinate system :type point: Union [Tuple[int, int], Tuple[float, float]]|
+|size|Radius? (Or is it the diameter?) in user's coordinate values. :type size: Union[int, float]|
+|color|color of the point to draw :type color: (str)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the point |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the point <br>         :rtype: Union[int, None] |
+
+### DrawPolygon
+
+Draw a rectangle given 2 points. Can control the line and fill colors
+
+```
+DrawPolygon(points,
+    fill_color=None,
+    line_color=None,
+    line_width=None)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|points|list of points that define the polygon :type points: List[Union[Tuple[int, int], Tuple[float, float]]]|
+|fill_color|color of the interior :type fill_color: (str)|
+|line_color|color of outline :type line_color: (str)|
+|line_width|width of the line in pixels :type line_width: (int)|
+|||
+| **return** | id returned from tkinter that you'll need if you want to manipulate the rectangle <br>         :rtype: Union[int, None] |
 
 ### DrawRectangle
 
@@ -7469,12 +7751,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|top_left|Union[Tuple[int, int], Tuple[float, float]] the top left point of rectangle|
-|bottom_right|Union[Tuple[int, int], Tuple[float, float]] the bottom right point of rectangle|
-|fill_color|(str) color of the interior|
-|line_color|(str) color of outline|
+|top_left|the top left point of rectangle :type top_left: Union[Tuple[int, int], Tuple[float, float]]|
+|bottom_right|the bottom right point of rectangle :type bottom_right: Union[Tuple[int, int], Tuple[float, float]]|
+|fill_color|color of the interior :type fill_color: (str)|
+|line_color|color of outline :type line_color: (str)|
+|line_width|width of the line in pixels :type line_width: (int)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the rectangle |
+| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the rectangle <br>         :rtype: Union[int, None] |
 
 ### DrawText
 
@@ -7493,14 +7776,14 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|text|(str) text to display|
-|location|Union[Tuple[int, int], Tuple[float, float]] location to place first letter|
-|color|(str) text color|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|angle|(float) Angle 0 to 360 to draw the text. Zero represents horizontal text|
-|text_location|(enum) "anchor" location for the text. Values start with TEXT_LOCATION_|
+|text|text to display :type text: (str)|
+|location|location to place first letter :type location: Union[Tuple[int, int], Tuple[float, float]]|
+|color|text color :type color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|angle|Angle 0 to 360 to draw the text. Zero represents horizontal text :type angle: (float)|
+|text_location|"anchor" location for the text. Values start with TEXT_LOCATION_ :type text_location: (enum)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the text |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the text <br>         :rtype: Union[int, None] |
 
 ### Erase
 
@@ -7522,9 +7805,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|a previously drawing figure|
+|figure|a previously drawing figure :type figure: object|
 |||
-| **return** | Union[Tuple[int, int, int, int], Tuple[float, float, float, float]] (upper left x, upper left y, lower right x, lower right y |
+| **return** | upper left x, upper left y, lower right x, lower right y <br>         :rtype: Union[Tuple[int, int, int, int], Tuple[float, float, float, float]] |
 
 ### GetFiguresAtLocation
 
@@ -7538,9 +7821,23 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|location|Union[Tuple[int, int], Tuple[float, float]] point to check|
+|location|point to check :type location: Union[Tuple[int, int], Tuple[float, float]]|
 |||
-| **return** | List[int] a list of previously drawn "Figures" (returned from the drawing primitives) |
+| **return** | a list of previously drawn "Figures" (returned from the drawing primitives) <br>         :rtype: List[int] |
+
+### MotionCallBack
+
+Not a user callable method.  Used to get Graph mouse motion events. Called by tkinter when mouse moved
+
+```
+MotionCallBack(event)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|event|(event) event info from tkinter. Contains the x and y coordinates of a mouse|
 
 ### Move
 
@@ -7554,8 +7851,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|x_direction|Union[int, float] how far to move in the "X" direction in your coordinates|
-|y_direction|Union[int, float] how far to move in the "Y" direction in your coordinates|
+|x_direction|how far to move in the "X" direction in your coordinates :type x_direction: Union[int, float]|
+|y_direction|how far to move in the "Y" direction in your coordinates :type y_direction: Union[int, float]|
 
 ### MoveFigure
 
@@ -7571,9 +7868,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|(id) Previously obtained figure-id. These are returned from all Draw methods|
-|x_direction|Union[int, float] delta to apply to position in the X direction|
-|y_direction|Union[int, float] delta to apply to position in the Y direction|
+|figure|Previously obtained figure-id. These are returned from all Draw methods :type figure: (id)|
+|x_direction|delta to apply to position in the X direction :type x_direction: Union[int, float]|
+|y_direction|delta to apply to position in the Y direction :type y_direction: Union[int, float]|
 
 ### RelocateFigure
 
@@ -7590,9 +7887,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|(id) Previously obtained figure-id. These are returned from all Draw methods|
-|x|Union[int, float] location on X axis (in user coords) to move the upper left corner of the figure|
-|y|Union[int, float] location on Y axis (in user coords) to move the upper left corner of the figure|
+|figure|Previously obtained figure-id. These are returned from all Draw methods :type figure: (id)|
+|x|location on X axis (in user coords) to move the upper left corner of the figure :type x: Union[int, float]|
+|y|location on Y axis (in user coords) to move the upper left corner of the figure :type y: Union[int, float]|
 
 ### SendFigureToBack
 
@@ -7606,7 +7903,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|(int) value returned by tkinter when creating the figure / drawing|
+|figure|value returned by tkinter when creating the figure / drawing :type figure: (int)|
 
 ### SetFocus
 
@@ -7620,7 +7917,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -7634,7 +7931,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### TKCanvas
 
@@ -7652,8 +7949,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|background_color|color of background|
-|visible|(bool) control visibility of element|
+|background_color|color of background :type background_color: ???|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -7683,7 +7980,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|(int) value returned by tkinter when creating the figure / drawing|
+|figure|value returned by tkinter when creating the figure / drawing :type figure: (int)|
 
 ### button_press_call_back
 
@@ -7699,20 +7996,21 @@ Parameter Descriptions:
 |---|---|
 |event|(event) event info from tkinter. Contains the x and y coordinates of a click|
 
-### button_rebound_callback
+### change_coordinates
 
-*** DEPRICATED ***
-Use Element.bind instead
+Changes the corrdinate system to a new one.  The same 2 points in space are used to define the coorinate
+system - the bottom left and the top right values of your graph.
 
 ```
-button_rebound_callback(event)
+change_coordinates(graph_bottom_left, graph_top_right)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|event|(unknown) Not used in this function.|
+|graph_bottom_left|The bottoms left corner of your coordinate system :type graph_bottom_left: Tuple[int, int] (x,y)|
+|graph_top_right|The top right corner of your coordinate system :type graph_top_right: Tuple[int, int] (x,y)|
 
 ### delete_figure
 
@@ -7726,7 +8024,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|id|(int) the id returned to you when calling one of the drawing methods|
+|id|the id returned to you when calling one of the drawing methods :type id: (int)|
 
 ### draw_arc
 
@@ -7738,21 +8036,22 @@ draw_arc(top_left,
     extent,
     start_angle,
     style=None,
-    arc_color="black")
+    arc_color="black",
+    line_width=1)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|top_left|Union[Tuple[int, int], Tuple[float, float]] the top left point of bounding rectangle|
-|bottom_right|Union[Tuple[int, int], Tuple[float, float]] the bottom right point of bounding rectangle|
-|extent|(float) Andle to end drawing. Used in conjunction with start_angle|
-|start_angle|(float) Angle to begin drawing. Used in conjunction with extent|
-|style|(str) Valid choices are One of these Style strings- 'pieslice', 'chord', 'arc', 'first', 'last', 'butt', 'projecting', 'round', 'bevel', 'miter'|
-|arc_color|(str) color to draw arc with|
+|top_left|the top left point of bounding rectangle :type top_left: Union[Tuple[int, int], Tuple[float, float]]|
+|bottom_right|the bottom right point of bounding rectangle :type bottom_right: Union[Tuple[int, int], Tuple[float, float]]|
+|extent|Andle to end drawing. Used in conjunction with start_angle :type extent: (float)|
+|start_angle|Angle to begin drawing. Used in conjunction with extent :type start_angle: (float)|
+|style|Valid choices are One of these Style strings- 'pieslice', 'chord', 'arc', 'first', 'last', 'butt', 'projecting', 'round', 'bevel', 'miter' :type style: (str)|
+|arc_color|color to draw arc with :type arc_color: (str)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the arc |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the arc <br>         :rtype: Union[int, None] |
 
 ### draw_circle
 
@@ -7770,13 +8069,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|center_location|Union [Tuple[int, int], Tuple[float, float]] Center location using USER'S coordinate system|
-|radius|Union[int, float] Radius in user's coordinate values.|
-|fill_color|(str) color of the point to draw|
-|line_color|(str) color of the outer line that goes around the circle (sorry, can't set thickness)|
-|line_width|(int) width of the line around the circle, the outline, in pixels|
+|center_location|Center location using USER'S coordinate system :type center_location: Union [Tuple[int, int], Tuple[float, float]]|
+|radius|Radius in user's coordinate values. :type radius: Union[int, float]|
+|fill_color|color of the point to draw :type fill_color: (str)|
+|line_color|color of the outer line that goes around the circle (sorry, can't set thickness) :type line_color: (str)|
+|line_width|width of the line around the circle, the outline, in pixels :type line_width: (int)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the circle |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the circle <br>         :rtype: Union[int, None] |
 
 ### draw_image
 
@@ -7795,14 +8094,14 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|filename|(str) if image is in a file, path and filename for the image. (GIF and PNG only!)|
-|data|Union[str, bytes] if image is in Base64 format or raw? format then use instead of filename|
-|location|Union[Tuple[int, int], Tuple[float, float]] the (x,y) location to place image's top left corner|
-|color|(str) text color|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|angle|(float) Angle 0 to 360 to draw the text. Zero represents horizontal text|
+|filename|if image is in a file, path and filename for the image. (GIF and PNG only!) :type filename: (str)|
+|data|if image is in Base64 format or raw? format then use instead of filename :type data: Union[str, bytes]|
+|location|the (x,y) location to place image's top left corner :type location: Union[Tuple[int, int], Tuple[float, float]]|
+|color|text color :type color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|angle|Angle 0 to 360 to draw the text. Zero represents horizontal text :type angle: (float)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the image |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the image <br>         :rtype: Union[int, None] |
 
 ### draw_line
 
@@ -7819,12 +8118,12 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|point_from|Union[Tuple[int, int], Tuple[float, float]] Starting point for line|
-|point_to|Union[Tuple[int, int], Tuple[float, float]] Ending point for line|
-|color|(str) Color of the line|
-|width|(int) width of line in pixels|
+|point_from|Starting point for line :type point_from: Union[Tuple[int, int], Tuple[float, float]]|
+|point_to|Ending point for line :type point_to: Union[Tuple[int, int], Tuple[float, float]]|
+|color|Color of the line :type color: (str)|
+|width|width of line in pixels :type width: (int)|
 |||
-| **return** | Union[int, None] id returned from tktiner or None if user closed the window. id is used when you <br> want to manipulate the line |
+| **return** | id returned from tktiner or None if user closed the window. id is used when you <br>         :rtype: Union[int, None] |
 
 ### draw_oval
 
@@ -7842,13 +8141,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|top_left|Union[Tuple[int, int], Tuple[float, float]] the top left point of bounding rectangle|
-|bottom_right|Union[Tuple[int, int], Tuple[float, float]] the bottom right point of bounding rectangle|
-|fill_color|(str) color of the interrior|
-|line_color|(str) color of outline of oval|
-|line_width|(int) width of the line around the oval, the outline, in pixels|
+|top_left|the top left point of bounding rectangle :type top_left: Union[Tuple[int, int], Tuple[float, float]]|
+|bottom_right|the bottom right point of bounding rectangle :type bottom_right: Union[Tuple[int, int], Tuple[float, float]]|
+|fill_color|color of the interrior :type fill_color: (str)|
+|line_color|color of outline of oval :type line_color: (str)|
+|line_width|width of the line around the oval, the outline, in pixels :type line_width: (int)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the oval |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the oval <br>         :rtype: Union[int, None] |
 
 ### draw_point
 
@@ -7864,11 +8163,33 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|point|Union [Tuple[int, int], Tuple[float, float]] Center location using USER'S coordinate system|
-|size|Union[int, float] Radius? (Or is it the diameter?) in user's coordinate values.|
-|color|(str) color of the point to draw|
+|point|Center location using USER'S coordinate system :type point: Union [Tuple[int, int], Tuple[float, float]]|
+|size|Radius? (Or is it the diameter?) in user's coordinate values. :type size: Union[int, float]|
+|color|color of the point to draw :type color: (str)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the point |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the point <br>         :rtype: Union[int, None] |
+
+### draw_polygon
+
+Draw a rectangle given 2 points. Can control the line and fill colors
+
+```
+draw_polygon(points,
+    fill_color=None,
+    line_color=None,
+    line_width=None)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|points|list of points that define the polygon :type points: List[Union[Tuple[int, int], Tuple[float, float]]]|
+|fill_color|color of the interior :type fill_color: (str)|
+|line_color|color of outline :type line_color: (str)|
+|line_width|width of the line in pixels :type line_width: (int)|
+|||
+| **return** | id returned from tkinter that you'll need if you want to manipulate the rectangle <br>         :rtype: Union[int, None] |
 
 ### draw_rectangle
 
@@ -7886,12 +8207,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|top_left|Union[Tuple[int, int], Tuple[float, float]] the top left point of rectangle|
-|bottom_right|Union[Tuple[int, int], Tuple[float, float]] the bottom right point of rectangle|
-|fill_color|(str) color of the interior|
-|line_color|(str) color of outline|
+|top_left|the top left point of rectangle :type top_left: Union[Tuple[int, int], Tuple[float, float]]|
+|bottom_right|the bottom right point of rectangle :type bottom_right: Union[Tuple[int, int], Tuple[float, float]]|
+|fill_color|color of the interior :type fill_color: (str)|
+|line_color|color of outline :type line_color: (str)|
+|line_width|width of the line in pixels :type line_width: (int)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the rectangle |
+| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the rectangle <br>         :rtype: Union[int, None] |
 
 ### draw_text
 
@@ -7910,14 +8232,14 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|text|(str) text to display|
-|location|Union[Tuple[int, int], Tuple[float, float]] location to place first letter|
-|color|(str) text color|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|angle|(float) Angle 0 to 360 to draw the text. Zero represents horizontal text|
-|text_location|(enum) "anchor" location for the text. Values start with TEXT_LOCATION_|
+|text|text to display :type text: (str)|
+|location|location to place first letter :type location: Union[Tuple[int, int], Tuple[float, float]]|
+|color|text color :type color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|angle|Angle 0 to 360 to draw the text. Zero represents horizontal text :type angle: (float)|
+|text_location|"anchor" location for the text. Values start with TEXT_LOCATION_ :type text_location: (enum)|
 |||
-| **return** | Union[int, None] id returned from tkinter that you'll need if you want to manipulate the text |
+| **return** | id returned from tkinter that you'll need if you want to manipulate the text <br>         :rtype: Union[int, None] |
 
 ### erase
 
@@ -7957,9 +8279,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|a previously drawing figure|
+|figure|a previously drawing figure :type figure: object|
 |||
-| **return** | Union[Tuple[int, int, int, int], Tuple[float, float, float, float]] (upper left x, upper left y, lower right x, lower right y |
+| **return** | upper left x, upper left y, lower right x, lower right y <br>         :rtype: Union[Tuple[int, int, int, int], Tuple[float, float, float, float]] |
 
 ### get_figures_at_location
 
@@ -7973,9 +8295,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|location|Union[Tuple[int, int], Tuple[float, float]] point to check|
+|location|point to check :type location: Union[Tuple[int, int], Tuple[float, float]]|
 |||
-| **return** | List[int] a list of previously drawn "Figures" (returned from the drawing primitives) |
+| **return** | a list of previously drawn "Figures" (returned from the drawing primitives) <br>         :rtype: List[int] |
 
 ### get_size
 
@@ -7985,7 +8307,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -8008,8 +8330,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|x_direction|Union[int, float] how far to move in the "X" direction in your coordinates|
-|y_direction|Union[int, float] how far to move in the "Y" direction in your coordinates|
+|x_direction|how far to move in the "X" direction in your coordinates :type x_direction: Union[int, float]|
+|y_direction|how far to move in the "Y" direction in your coordinates :type y_direction: Union[int, float]|
 
 ### move_figure
 
@@ -8025,9 +8347,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|(id) Previously obtained figure-id. These are returned from all Draw methods|
-|x_direction|Union[int, float] delta to apply to position in the X direction|
-|y_direction|Union[int, float] delta to apply to position in the Y direction|
+|figure|Previously obtained figure-id. These are returned from all Draw methods :type figure: (id)|
+|x_direction|delta to apply to position in the X direction :type x_direction: Union[int, float]|
+|y_direction|delta to apply to position in the Y direction :type y_direction: Union[int, float]|
 
 ### relocate_figure
 
@@ -8044,9 +8366,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|(id) Previously obtained figure-id. These are returned from all Draw methods|
-|x|Union[int, float] location on X axis (in user coords) to move the upper left corner of the figure|
-|y|Union[int, float] location on Y axis (in user coords) to move the upper left corner of the figure|
+|figure|Previously obtained figure-id. These are returned from all Draw methods :type figure: (id)|
+|x|location on X axis (in user coords) to move the upper left corner of the figure :type x: Union[int, float]|
+|y|location on Y axis (in user coords) to move the upper left corner of the figure :type y: Union[int, float]|
 
 ### send_figure_to_back
 
@@ -8060,7 +8382,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|figure|(int) value returned by tkinter when creating the figure / drawing|
+|figure|value returned by tkinter when creating the figure / drawing :type figure: (int)|
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -8074,7 +8410,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -8089,7 +8425,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -8103,11 +8439,25 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### tk_canvas
 
 #### property: tk_canvas
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -8130,8 +8480,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|background_color|color of background|
-|visible|(bool) control visibility of element|
+|background_color|color of background :type background_color: ???|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Image Element
 
@@ -8155,32 +8505,17 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|filename|(str) image filename if there is a button image. GIFs and PNGs only.|
-|data|Union[bytes, str] Raw or Base64 representation of the image to put on button. Choose either filename or data|
-|background_color|color of background|
-|size|Tuple[int, int] (width, height) size of image in pixels|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element|
-|enable_events|(bool) Turns on the element specific events. For an Image element, the event is "image clicked"|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|filename|image filename if there is a button image. GIFs and PNGs only. :type filename: (str)|
+|data|Raw or Base64 representation of the image to put on button. Choose either filename or data :type data: Union[bytes, str]|
+|background_color|color of background :type background_color:|
+|size|(width, height) size of image in pixels :type size: Tuple[int, int]|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element :type visible: (bool)|
+|enable_events|Turns on the element specific events. For an Image element, the event is "image clicked" :type enable_events: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### SetFocus
 
@@ -8194,7 +8529,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -8208,7 +8543,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -8225,10 +8560,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|filename|(str) filename to the new image to display.|
-|data|Union[str, tkPhotoImage] Base64 encoded string OR a tk.PhotoImage object|
-|size|Tuple[int,int] size of a image (w,h) w=characters-wide, h=rows-high|
-|visible|(bool) control visibility of element|
+|filename|filename to the new image to display. :type filename: (str)|
+|data|Base64 encoded string OR a tk.PhotoImage object :type data: Union[str, tkPhotoImage]|
+|size|size of a image (w,h) w=characters-wide, h=rows-high :type size: Tuple[int,int]|
+|visible|control visibility of element :type visible: (bool)|
 
 ### UpdateAnimation
 
@@ -8243,8 +8578,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|source|Union[str,bytes] Filename or Base64 encoded string containing Animated GIF|
-|time_between_frames|(int) Number of milliseconds to wait between showing frames|
+|source|Filename or Base64 encoded string containing Animated GIF :type source: Union[str,bytes]|
+|time_between_frames|Number of milliseconds to wait between showing frames :type time_between_frames: (int)|
 
 ### bind
 
@@ -8261,21 +8596,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -8303,7 +8623,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -8313,6 +8633,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -8326,7 +8660,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -8341,7 +8675,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -8355,7 +8689,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -8381,10 +8729,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|filename|(str) filename to the new image to display.|
-|data|Union[str, tkPhotoImage] Base64 encoded string OR a tk.PhotoImage object|
-|size|Tuple[int,int] size of a image (w,h) w=characters-wide, h=rows-high|
-|visible|(bool) control visibility of element|
+|filename|filename to the new image to display. :type filename: (str)|
+|data|Base64 encoded string OR a tk.PhotoImage object :type data: Union[str, tkPhotoImage]|
+|size|size of a image (w,h) w=characters-wide, h=rows-high :type size: Tuple[int,int]|
+|visible|control visibility of element :type visible: (bool)|
 
 ### update_animation
 
@@ -8399,8 +8747,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|source|Union[str,bytes] Filename or Base64 encoded string containing Animated GIF|
-|time_between_frames|(int) Number of milliseconds to wait between showing frames|
+|source|Filename or Base64 encoded string containing Animated GIF :type source: Union[str,bytes]|
+|time_between_frames|Number of milliseconds to wait between showing frames :type time_between_frames: (int)|
 
 ## InputText Element
 
@@ -8432,40 +8780,25 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|default_text|(str) Text initially shown in the input box as a default value(Default value = '')|
-|size|Tuple[int, int] (width, height) w=characters-wide, h=rows-high|
-|disabled|(bool) set disable state for element (Default = False)|
-|password_char|(char) Password character if this is a password field (Default value = '')|
-|justification|(str) justification for data display. Valid choices - left, right, center|
-|background_color|(str) color of background in one of the color formats|
-|text_color|(str) color of the text|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|change_submits|(bool) * DEPRICATED DO NOT USE! Same as enable_events|
-|enable_events|(bool) If True then changes to this element are immediately reported as an event. Use this instead of change_submits (Default = False)|
-|do_not_clear|(bool) If False then the field will be set to blank after ANY event (button, any event) (Default = True)|
-|key|(any) Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window|
-|focus|(bool) Determines if initial focus should go to this element.|
-|pad|(int, int) or ((int, int), (int, int)) Tuple(s). Amount of padding to put around element. Normally (horizontal pixels, vertical pixels) but can be split apart further into ((horizontal left, horizontal right), (vertical above, vertical below))|
-|use_readonly_for_disable|(bool) If True (the default) tkinter state set to 'readonly'. Otherwise state set to 'disabled'|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element (Default = True)|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|default_text|Text initially shown in the input box as a default value(Default value = '') :type default_text: (str)|
+|size|w=characters-wide, h=rows-high :type size: Tuple[int, int] (width, height)|
+|disabled|set disable state for element (Default = False) :type disabled: (bool)|
+|password_char|Password character if this is a password field (Default value = '') :type password_char: (char)|
+|justification|justification for data display. Valid choices - left, right, center :type justification: (str)|
+|background_color|color of background in one of the color formats :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|change_submits|* DEPRICATED DO NOT USE! Same as enable_events :type change_submits: (bool)|
+|enable_events|If True then changes to this element are immediately reported as an event. Use this instead of change_submits (Default = False) :type enable_events: (bool)|
+|do_not_clear|If False then the field will be set to blank after ANY event (button, any event) (Default = True) :type do_not_clear: (bool)|
+|key|Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window :type key: (any)|
+|focus|Determines if initial focus should go to this element. :type focus: (bool)|
+|pad|. Amount of padding to put around element. Normally (horizontal pixels, vertical pixels) but can be split apart further into ((horizontal left, horizontal right), (vertical above, vertical below)) :type pad: (int, int) or ((int, int), (int, int)) Tuple(s)|
+|use_readonly_for_disable|If True (the default) tkinter state set to 'readonly'. Otherwise state set to 'disabled' :type use_readonly_for_disable: (bool)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element (Default = True) :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Get
 
@@ -8475,7 +8808,7 @@ Read and return the current value of the input element. Must call `Window.Read` 
 
 |Name|Meaning|
 |---|---|
-| **return** | (str) current value of Input field or '' if error encountered |
+| **return** | current value of Input field or '' if error encountered <br>         :rtype: (str) |
 
 ### SetFocus
 
@@ -8489,7 +8822,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -8503,7 +8836,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -8523,13 +8856,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) new text to display as default text in Input field|
-|disabled|(bool) disable or enable state of the element (sets Entry Widget to readonly or normal)|
-|select|(bool) if True, then the text will be selected|
-|visible|(bool) change visibility of element|
-|text_color|(str) change color of text being typed|
-|background_color|(str) change color of the background|
-|move_cursor_to|Union[int, str] Moves the cursor to a particular offset. Defaults to 'end'|
+|value|new text to display as default text in Input field :type value: (str)|
+|disabled|disable or enable state of the element (sets Entry Widget to readonly or normal) :type disabled: (bool)|
+|select|if True, then the text will be selected :type select: (bool)|
+|visible|change visibility of element :type visible: (bool)|
+|text_color|change color of text being typed :type text_color: (str)|
+|background_color|change color of the background :type background_color: (str)|
+|move_cursor_to|Moves the cursor to a particular offset. Defaults to 'end' :type move_cursor_to: Union[int, str]|
 
 ### bind
 
@@ -8546,21 +8879,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -8588,7 +8906,7 @@ Read and return the current value of the input element. Must call `Window.Read` 
 
 |Name|Meaning|
 |---|---|
-| **return** | (str) current value of Input field or '' if error encountered |
+| **return** | current value of Input field or '' if error encountered <br>         :rtype: (str) |
 
 ### get_size
 
@@ -8598,7 +8916,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -8608,6 +8926,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -8621,7 +8953,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -8636,7 +8968,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -8650,7 +8982,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -8679,13 +9025,13 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) new text to display as default text in Input field|
-|disabled|(bool) disable or enable state of the element (sets Entry Widget to readonly or normal)|
-|select|(bool) if True, then the text will be selected|
-|visible|(bool) change visibility of element|
-|text_color|(str) change color of text being typed|
-|background_color|(str) change color of the background|
-|move_cursor_to|Union[int, str] Moves the cursor to a particular offset. Defaults to 'end'|
+|value|new text to display as default text in Input field :type value: (str)|
+|disabled|disable or enable state of the element (sets Entry Widget to readonly or normal) :type disabled: (bool)|
+|select|if True, then the text will be selected :type select: (bool)|
+|visible|change visibility of element :type visible: (bool)|
+|text_color|change color of text being typed :type text_color: (str)|
+|background_color|change color of the background :type background_color: (str)|
+|move_cursor_to|Moves the cursor to a particular offset. Defaults to 'end' :type move_cursor_to: Union[int, str]|
 
 ## Listbox Element
 
@@ -8718,39 +9064,24 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[Any] list of values to display. Can be any type including mixed types as long as they have __str__ method|
-|default_values|List[Any] which values should be initially selected|
-|select_mode|[enum] Select modes are used to determine if only 1 item can be selected or multiple and how they can be selected. Valid choices begin with "LISTBOX_SELECT_MODE_" and include: LISTBOX_SELECT_MODE_SINGLE LISTBOX_SELECT_MODE_MULTIPLE LISTBOX_SELECT_MODE_BROWSE LISTBOX_SELECT_MODE_EXTENDED|
-|change_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. Listbox generates events when an item is clicked|
-|bind_return_key|(bool) If True, then the return key will cause a the Listbox to generate an event|
-|size|Tuple(int, int) (width, height) width = characters-wide, height = rows-high|
-|disabled|(bool) set disable state for element|
-|auto_size_text|(bool) True if element should be the same size as the contents|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|values|list of values to display. Can be any type including mixed types as long as they have __str__ method :type values: List[Any]|
+|default_values|which values should be initially selected :type default_values: List[Any]|
+|select_mode|Select modes are used to determine if only 1 item can be selected or multiple and how they can be selected. Valid choices begin with "LISTBOX_SELECT_MODE_" and include: LISTBOX_SELECT_MODE_SINGLE LISTBOX_SELECT_MODE_MULTIPLE LISTBOX_SELECT_MODE_BROWSE LISTBOX_SELECT_MODE_EXTENDED :type select_mode: [enum]|
+|change_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type change_submits: (bool)|
+|enable_events|Turns on the element specific events. Listbox generates events when an item is clicked :type enable_events: (bool)|
+|bind_return_key|If True, then the return key will cause a the Listbox to generate an event :type bind_return_key: (bool)|
+|size|width = characters-wide, height = rows-high :type size: Tuple(int, int) (width, height)|
+|disabled|set disable state for element :type disabled: (bool)|
+|auto_size_text|True if element should be the same size as the contents :type auto_size_text: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### GetIndexes
 
@@ -8760,7 +9091,7 @@ Returns the items currently selected as a list of indexes
 
 |Name|Meaning|
 |---|---|
-| **return** | List[int] A list of offsets into values that is currently selected |
+| **return** | A list of offsets into values that is currently selected <br>         :rtype: List[int] |
 
 ### GetListValues
 
@@ -8770,7 +9101,7 @@ Returns list of Values provided by the user in the user's format
 
 |Name|Meaning|
 |---|---|
-| **return** | List[Any]. List of values. Can be any / mixed types -> [] |
+| **return** | List of values. Can be any / mixed types -> [] <br>         :rtype: List[Any] |
 
 ### SetFocus
 
@@ -8784,7 +9115,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -8798,7 +9129,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### SetValue
 
@@ -8812,7 +9143,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[Any] new values to choose based on previously set values|
+|values|new values to choose based on previously set values :type values: List[Any]|
 
 ### Update
 
@@ -8823,6 +9154,7 @@ Update(values=None,
     disabled=None,
     set_to_index=None,
     scroll_to_index=None,
+    select_mode=None,
     visible=None)
 ```
 
@@ -8830,11 +9162,12 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[Any] new list of choices to be shown to user|
-|disabled|(bool) disable or enable state of the element|
-|set_to_index|Union[int, list, tuple] highlights the item(s) indicated. If parm is an int one entry will be set. If is a list, then each entry in list is highlighted|
-|scroll_to_index|(int) scroll the listbox so that this index is the first shown|
-|visible|(bool) control visibility of element|
+|values|new list of choices to be shown to user :type values: List[Any]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|set_to_index|highlights the item(s) indicated. If parm is an int one entry will be set. If is a list, then each entry in list is highlighted :type set_to_index: Union[int, list, tuple]|
+|scroll_to_index|scroll the listbox so that this index is the first shown :type scroll_to_index: (int)|
+|mode|changes the select mode according to tkinter's listbox widget :type mode: (str)|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -8851,21 +9184,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -8885,6 +9203,17 @@ Parameter Descriptions:
 |expand_y|(Bool) If True Element will expand in the Vertical directions|
 |expand_row|(Bool) If True the row containing the element will also expand. Without this your element is "trapped" within the row|
 
+### get
+
+Returns the list of items currently selected in this listbox.  It should be identical
+to the value you would receive when performing a window.read() call.
+
+`get()`
+
+|Name|Meaning|
+|---|---|
+| **return** | The list of currently selected items. The actual items are returned, not the indexes <br>         :rtype: List[Any] |
+
 ### get_indexes
 
 Returns the items currently selected as a list of indexes
@@ -8893,7 +9222,7 @@ Returns the items currently selected as a list of indexes
 
 |Name|Meaning|
 |---|---|
-| **return** | List[int] A list of offsets into values that is currently selected |
+| **return** | A list of offsets into values that is currently selected <br>         :rtype: List[int] |
 
 ### get_list_values
 
@@ -8903,7 +9232,7 @@ Returns list of Values provided by the user in the user's format
 
 |Name|Meaning|
 |---|---|
-| **return** | List[Any]. List of values. Can be any / mixed types -> [] |
+| **return** | List of values. Can be any / mixed types -> [] <br>         :rtype: List[Any] |
 
 ### get_size
 
@@ -8913,7 +9242,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -8923,6 +9252,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -8936,7 +9279,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -8951,7 +9294,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -8965,7 +9308,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### set_value
 
@@ -8979,7 +9322,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[Any] new values to choose based on previously set values|
+|values|new values to choose based on previously set values :type values: List[Any]|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -8999,6 +9356,7 @@ update(values=None,
     disabled=None,
     set_to_index=None,
     scroll_to_index=None,
+    select_mode=None,
     visible=None)
 ```
 
@@ -9006,11 +9364,12 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[Any] new list of choices to be shown to user|
-|disabled|(bool) disable or enable state of the element|
-|set_to_index|Union[int, list, tuple] highlights the item(s) indicated. If parm is an int one entry will be set. If is a list, then each entry in list is highlighted|
-|scroll_to_index|(int) scroll the listbox so that this index is the first shown|
-|visible|(bool) control visibility of element|
+|values|new list of choices to be shown to user :type values: List[Any]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|set_to_index|highlights the item(s) indicated. If parm is an int one entry will be set. If is a list, then each entry in list is highlighted :type set_to_index: Union[int, list, tuple]|
+|scroll_to_index|scroll the listbox so that this index is the first shown :type scroll_to_index: (int)|
+|mode|changes the select mode according to tkinter's listbox widget :type mode: (str)|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Menu Element
 
@@ -9034,6 +9393,7 @@ Menu(menu_definition,
     background_color=None,
     size=(None, None),
     tearoff=False,
+    font=None,
     pad=None,
     key=None,
     visible=True,
@@ -9044,29 +9404,14 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|menu_definition|List[List[Tuple[str, List[str]]]|
-|background_color|(str) color of the background|
-|size|Tuple[int, int] Not used in the tkinter port|
-|tearoff|(bool) if True, then can tear the menu off from the window ans use as a floating window. Very cool effect|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|key|(any) Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|menu_definition|??? :type menu_definition: List[List[Tuple[str, List[str]]]|
+|background_color|color of the background :type background_color: (str)|
+|size|Not used in the tkinter port :type size: Tuple[int, int]|
+|tearoff|if True, then can tear the menu off from the window ans use as a floating window. Very cool effect :type tearoff: (bool)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|key|Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window :type key: (any)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### SetFocus
 
@@ -9080,7 +9425,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -9094,7 +9439,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -9108,8 +9453,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|menu_definition|List[List[Tuple[str, List[str]]]|
-|visible|(bool) control visibility of element|
+|menu_definition|??? :type menu_definition: List[List[Tuple[str, List[str]]]|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -9126,21 +9471,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -9168,7 +9498,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -9178,6 +9508,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -9191,7 +9535,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -9206,7 +9550,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -9220,7 +9564,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -9243,8 +9601,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|menu_definition|List[List[Tuple[str, List[str]]]|
-|visible|(bool) control visibility of element|
+|menu_definition|??? :type menu_definition: List[List[Tuple[str, List[str]]]|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Multiline Element
 
@@ -9279,41 +9637,26 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|default_text|(str) Initial text to show|
-|enter_submits|(bool) if True, the Window.Read call will return is enter key is pressed in this element|
-|disabled|(bool) set disable state|
-|autoscroll|(bool) If True the contents of the element will automatically scroll as more data added to the end|
-|border_width|(int) width of border around element in pixels|
-|size|Tuple[int, int] (width, height) width = characters-wide, height = rows-high|
-|auto_size_text|(bool) if True will size the element to match the length of the text|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|change_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. Spin events happen when an item changes|
-|do_not_clear|if False the element will be cleared any time the Window.Read call returns|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|focus|(bool) if True initial focus will go to this element|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|default_text|Initial text to show :type default_text: (str)|
+|enter_submits|if True, the Window.Read call will return is enter key is pressed in this element :type enter_submits: (bool)|
+|disabled|set disable state :type disabled: (bool)|
+|autoscroll|If True the contents of the element will automatically scroll as more data added to the end :type autoscroll: (bool)|
+|border_width|width of border around element in pixels :type border_width: (int)|
+|size|int] (width, height) width = characters-wide, height = rows-high :type size: Tuple[int,|
+|auto_size_text|if True will size the element to match the length of the text :type auto_size_text: (bool)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|chfange_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type chfange_submits: (bool)|
+|enable_events|Turns on the element specific events. Spin events happen when an item changes :type enable_events: (bool)|
+|do_not_clear|if False the element will be cleared any time the Window.Read call returns :type do_not_clear: bool|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|focus|if True initial focus will go to this element :type focus: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Get
 
@@ -9323,7 +9666,7 @@ Return current contents of the Multiline Element
 
 |Name|Meaning|
 |---|---|
-| **return** | (str) current contents of the Multiline Element (used as an input type of Multiline |
+| **return** | current contents of the Multiline Element (used as an input type of Multiline <br>         :rtype: (str) |
 
 ### SetFocus
 
@@ -9337,7 +9680,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -9351,7 +9694,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -9374,14 +9717,14 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) new text to display|
-|disabled|(bool) disable or enable state of the element|
-|append|(bool) if True then new value will be added onto the end of the current value. if False then contents will be replaced.|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|text_color|(str) color of the text|
-|background_color|(str) color of background|
-|visible|(bool) set visibility state of the element|
-|autoscroll|(bool) if True then contents of element are scrolled down when new text is added to the end|
+|value|new text to display :type value: (str)|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|append|if True then new value will be added onto the end of the current value. if False then contents will be replaced. :type append: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|text_color|color of the text :type text_color: (str)|
+|background_color|color of background :type background_color: (str)|
+|visible|set visibility state of the element :type visible: (bool)|
+|autoscroll|if True then contents of element are scrolled down when new text is added to the end :type autoscroll: (bool)|
 
 ### bind
 
@@ -9398,21 +9741,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -9440,7 +9768,7 @@ Return current contents of the Multiline Element
 
 |Name|Meaning|
 |---|---|
-| **return** | (str) current contents of the Multiline Element (used as an input type of Multiline |
+| **return** | current contents of the Multiline Element (used as an input type of Multiline <br>         :rtype: (str) |
 
 ### get_size
 
@@ -9450,7 +9778,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -9460,6 +9788,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -9473,7 +9815,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -9488,7 +9830,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -9502,7 +9844,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -9534,14 +9890,14 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) new text to display|
-|disabled|(bool) disable or enable state of the element|
-|append|(bool) if True then new value will be added onto the end of the current value. if False then contents will be replaced.|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|text_color|(str) color of the text|
-|background_color|(str) color of background|
-|visible|(bool) set visibility state of the element|
-|autoscroll|(bool) if True then contents of element are scrolled down when new text is added to the end|
+|value|new text to display :type value: (str)|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|append|if True then new value will be added onto the end of the current value. if False then contents will be replaced. :type append: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|text_color|color of the text :type text_color: (str)|
+|background_color|color of background :type background_color: (str)|
+|visible|set visibility state of the element :type visible: (bool)|
+|autoscroll|if True then contents of element are scrolled down when new text is added to the end :type autoscroll: (bool)|
 
 ## OptionMenu Element
 
@@ -9569,33 +9925,18 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[Any] Values to be displayed|
-|default_value|(Any) the value to choose by default|
-|size|Tuple[int, int] (width, height) size in characters (wide) and rows (high)|
-|disabled|(bool) control enabled / disabled|
-|auto_size_text|(bool) True if size of Element should match the contents of the items|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|tooltip|(str) text that will appear when mouse hovers over this element|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|values|Values to be displayed :type values: List[Any]|
+|default_value|the value to choose by default :type default_value: (Any)|
+|size|size in characters (wide) and rows (high) :type size: Tuple[int, int] (width, height)|
+|disabled|control enabled / disabled :type disabled: (bool)|
+|auto_size_text|True if size of Element should match the contents of the items :type auto_size_text: (bool)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|tooltip|(str) text that will appear when mouse hovers over this element :type tooltip: (str)|
+|visible|(bool) set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING|
 
 ### SetFocus
 
@@ -9609,7 +9950,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -9623,7 +9964,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -9640,10 +9981,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(Any) the value to choose by default|
-|values|List[Any] Values to be displayed|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|value|the value to choose by default :type value: (Any)|
+|values|Values to be displayed :type values: List[Any]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -9660,21 +10001,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -9702,7 +10028,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -9712,6 +10038,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -9725,7 +10065,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -9740,7 +10080,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -9754,7 +10094,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -9780,10 +10134,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(Any) the value to choose by default|
-|values|List[Any] Values to be displayed|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|value|the value to choose by default :type value: (Any)|
+|values|Values to be displayed :type values: List[Any]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Output Element
 
@@ -9806,31 +10160,16 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] (w,h) w=characters-wide, h=rows-high|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|size|(width, height) w=characters-wide, h=rows-high :type size: Tuple[int, int]|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Get
 
@@ -9840,7 +10179,7 @@ Returns the current contents of the output.  Similar to Get method other Element
 
 |Name|Meaning|
 |---|---|
-| **return** | (str) the current value of the output |
+| **return** | the current value of the output <br>         :rtype: (str) |
 
 ### SetFocus
 
@@ -9854,7 +10193,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -9868,7 +10207,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### TKOut
 
@@ -9886,8 +10225,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) string that will replace current contents of the output area|
-|visible|(bool) control visibility of element|
+|value|string that will replace current contents of the output area :type value: (str)|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -9905,21 +10244,6 @@ Parameter Descriptions:
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
 
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
-
 ### expand
 
 Causes the Element to expand to fill available space in the X and Y directions.  Can specify which or both directions
@@ -9932,8 +10256,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|expand_x|(Bool) If True Element will expand in the Horizontal directions|
-|expand_y|(Bool) If True Element will expand in the Vertical directions|
+|expand_x|If True Element will expand in the Horizontal directions :type expand_x: (Bool)|
+|expand_y|If True Element will expand in the Vertical directions :type expand_y: (Bool)|
 
 ### get_size
 
@@ -9943,7 +10267,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -9953,6 +10277,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -9966,7 +10304,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -9981,7 +10319,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -9995,11 +10333,25 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### tk_out
 
 #### property: tk_out
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -10022,8 +10374,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) string that will replace current contents of the output area|
-|visible|(bool) control visibility of element|
+|value|string that will replace current contents of the output area :type value: (str)|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Pane Element
 
@@ -10048,33 +10400,18 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|pane_list|List[Column] Must be a list of Column Elements. Each Column supplied becomes one pane that's shown|
-|background_color|(str) color of background|
-|size|Tuple[int, int] (w,h) w=characters-wide, h=rows-high How much room to reserve for the Pane|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|orientation|(str) 'horizontal' or 'vertical' or ('h' or 'v'). Direction the Pane should slide|
-|show_handle|(bool) if True, the handle is drawn that makes it easier to grab and slide|
-|relief|(enum) relief style. Values are same as other elements that use relief values. RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID|
-|handle_size|(int) Size of the handle in pixels|
-|border_width|(int) width of border around element in pixels|
-|key|(any) Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|pane_list|Must be a list of Column Elements. Each Column supplied becomes one pane that's shown :type pane_list: List[Column]|
+|background_color|color of background :type background_color: (str)|
+|size|(width, height) w=characters-wide, h=rows-high How much room to reserve for the Pane :type size: Tuple[int, int]|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|orientation|'horizontal' or 'vertical' or ('h' or 'v'). Direction the Pane should slide :type orientation: (str)|
+|show_handle|if True, the handle is drawn that makes it easier to grab and slide :type show_handle: (bool)|
+|relief|relief style. Values are same as other elements that use relief values. RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID :type relief: (enum)|
+|handle_size|Size of the handle in pixels :type handle_size: (int)|
+|border_width|width of border around element in pixels :type border_width: (int)|
+|key|Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window :type key: (any)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### SetFocus
 
@@ -10088,7 +10425,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -10102,7 +10439,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -10116,7 +10453,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|visible|(bool) control visibility of element|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -10133,21 +10470,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -10175,7 +10497,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -10185,6 +10507,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -10198,7 +10534,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -10213,7 +10549,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -10227,7 +10563,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -10250,7 +10600,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|visible|(bool) control visibility of element|
+|visible|control visibility of element :type visible: (bool)|
 
 ## ProgressBar Element
 
@@ -10275,33 +10625,18 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|max_value|(int) max value of progressbar|
-|orientation|(str) 'horizontal' or 'vertical'|
-|size|Tuple[int, int] Size of the bar. If horizontal (chars wide, pixels high), vert (pixels wide, rows high)|
-|auto_size_text|(bool) Not sure why this is here|
-|bar_color|Tuple[str, str] The 2 colors that make up a progress bar. One is the background, the other is the bar|
-|style|(str) Progress bar style defined as one of these 'default', 'winnative', 'clam', 'alt', 'classic', 'vista', 'xpnative'|
-|border_width|(int) The amount of pixels that go around the outside of the bar|
-|relief|(str) relief style. Values are same as progress meter relief values. Can be a constant or a string: `RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID` (Default value = DEFAULT_PROGRESS_BAR_RELIEF)|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|max_value|max value of progressbar :type max_value: (int)|
+|orientation|'horizontal' or 'vertical' :type orientation: (str)|
+|size|Size of the bar. If horizontal (chars wide, pixels high), vert (pixels wide, rows high) :type size: Tuple[int, int]|
+|auto_size_text|Not sure why this is here :type auto_size_text: (bool)|
+|bar_color|The 2 colors that make up a progress bar. One is the background, the other is the bar :type bar_color: Tuple[str, str]|
+|style|Progress bar style defined as one of these 'default', 'winnative', 'clam', 'alt', 'classic', 'vista', 'xpnative' :type style: (str)|
+|border_width|The amount of pixels that go around the outside of the bar :type border_width: (int)|
+|relief|relief style. Values are same as progress meter relief values. Can be a constant or a string: `RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID` (Default value = DEFAULT_PROGRESS_BAR_RELIEF) :type relief: (str)|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### SetFocus
 
@@ -10315,7 +10650,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -10329,7 +10664,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -10343,7 +10678,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|visible|(bool) control visibility of element|
+|visible|control visibility of element :type visible: (bool)|
 
 ### UpdateBar
 
@@ -10357,8 +10692,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|current_count|(int) sets the current value|
-|max|(int) changes the max value|
+|current_count|sets the current value :type current_count: (int)|
+|max|changes the max value :type max: (int)|
 
 ### bind
 
@@ -10375,21 +10710,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -10417,7 +10737,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -10427,6 +10747,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -10440,7 +10774,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -10455,7 +10789,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -10469,7 +10803,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -10492,7 +10840,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|visible|(bool) control visibility of element|
+|visible|control visibility of element :type visible: (bool)|
 
 ### update_bar
 
@@ -10506,8 +10854,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|current_count|(int) sets the current value|
-|max|(int) changes the max value|
+|current_count|sets the current value :type current_count: (int)|
+|max|changes the max value :type max: (int)|
 
 ## Radio Element
 
@@ -10537,37 +10885,22 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|text|(str) Text to display next to button|
-|group_id|(Any) Groups together multiple Radio Buttons. Any type works|
-|default|(bool). Set to True for the one element of the group you want initially selected|
-|disabled|(bool) set disable state|
-|size|Tuple[int, int] (width, height) width = characters-wide, height = rows-high|
-|auto_size_text|(bool) if True will size the element to match the length of the text|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|change_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. Radio Button events happen when an item is selected|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|text|Text to display next to button :type text: (str)|
+|group_id|Groups together multiple Radio Buttons. Any type works :type group_id: (Any)|
+|default|Set to True for the one element of the group you want initially selected :type default: (bool)|
+|disabled|set disable state :type disabled: (bool)|
+|size|int] (width, height) width = characters-wide, height = rows-high :type size: Tuple[int,|
+|auto_size_text|if True will size the element to match the length of the text :type auto_size_text: (bool)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|change_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type change_submits: (bool)|
+|enable_events|Turns on the element specific events. Radio Button events happen when an item is selected :type enable_events: (bool)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Get
 
@@ -10577,7 +10910,7 @@ A snapshot of the value of Radio Button -> (bool)
 
 |Name|Meaning|
 |---|---|
-| **return** | (bool) True if this radio button is selected |
+| **return** | True if this radio button is selected <br>         :rtype: (bool) |
 
 ### ResetGroup
 
@@ -10599,7 +10932,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -10613,7 +10946,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -10629,9 +10962,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(bool) if True change to selected and set others in group to unselected|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|value|if True change to selected and set others in group to unselected :type value: (bool)|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -10648,21 +10981,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -10690,7 +11008,7 @@ A snapshot of the value of Radio Button -> (bool)
 
 |Name|Meaning|
 |---|---|
-| **return** | (bool) True if this radio button is selected |
+| **return** | True if this radio button is selected <br>         :rtype: (bool) |
 
 ### get_size
 
@@ -10700,7 +11018,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -10719,6 +11037,20 @@ Sets all Radio Buttons in the group to not selected
 reset_group()
 ```
 
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
+
 ### set_focus
 
 Sets the current focus to be on this element
@@ -10731,7 +11063,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -10746,7 +11078,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -10760,7 +11092,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -10785,9 +11131,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(bool) if True change to selected and set others in group to unselected|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|value|if True change to selected and set others in group to unselected :type value: (bool)|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Slider Element
 
@@ -10820,41 +11166,26 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|range|Union[Tuple[int, int], Tuple[float, float]] slider's range (min value, max value)|
-|default_value|Union[int, float] starting value for the slider|
-|resolution|Union[int, float] the smallest amount the slider can be moved|
-|tick_interval|Union[int, float] how often a visible tick should be shown next to slider|
-|orientation|(str) 'horizontal' or 'vertical' ('h' or 'v' also work)|
-|disable_number_display|(bool) if True no number will be displayed by the Slider Element|
-|border_width|(int) width of border around element in pixels|
-|relief|(enum) relief style. RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID|
-|change_submits|(bool) * DEPRICATED DO NOT USE! Same as enable_events|
-|enable_events|(bool) If True then moving the slider will generate an Event|
-|disabled|(bool) set disable state for element|
-|size|Tuple[int, int] (width in characters, height in rows)|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|background_color|(str) color of slider's background|
-|text_color|(str) color of the slider's text|
-|key|(any) Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|range|slider's range (min value, max value) :type range: Union[Tuple[int, int], Tuple[float, float]]|
+|default_value|starting value for the slider :type default_value: Union[int, float]|
+|resolution|the smallest amount the slider can be moved :type resolution: Union[int, float]|
+|tick_interval|how often a visible tick should be shown next to slider :type tick_interval: Union[int, float]|
+|orientation|'horizontal' or 'vertical' ('h' or 'v' also work) :type orientation: (str)|
+|disable_number_display|if True no number will be displayed by the Slider Element :type disable_number_display: (bool)|
+|border_width|width of border around element in pixels :type border_width: (int)|
+|relief|relief style. RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID :type relief: (enum)|
+|change_submits|* DEPRICATED DO NOT USE! Same as enable_events :type change_submits: (bool)|
+|enable_events|If True then moving the slider will generate an Event :type enable_events: (bool)|
+|disabled|set disable state for element :type disabled: (bool)|
+|size|(w=characters-wide, h=rows-high) :type size: Tuple[int, int]|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|background_color|color of slider's background :type background_color: (str)|
+|text_color|color of the slider's text :type text_color: (str)|
+|key|Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window :type key: (any)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### SetFocus
 
@@ -10868,7 +11199,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -10882,7 +11213,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -10899,10 +11230,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|Union[int, float] sets current slider value|
-|range|Union[Tuple[int, int], Tuple[float, float] Sets a new range for slider|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|value|sets current slider value :type value: Union[int, float]|
+|range|Sets a new range for slider :type range: Union[Tuple[int, int], Tuple[float, float]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -10919,21 +11250,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -10961,7 +11277,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -10971,6 +11287,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -10984,7 +11314,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -10999,7 +11329,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -11013,7 +11343,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -11039,10 +11383,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|Union[int, float] sets current slider value|
-|range|Union[Tuple[int, int], Tuple[float, float] Sets a new range for slider|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|value|sets current slider value :type value: Union[int, float]|
+|range|Sets a new range for slider :type range: Union[Tuple[int, int], Tuple[float, float]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ## Spin Element
 
@@ -11070,36 +11414,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[Any] List of valid values|
-|initial_value|(Any) Initial item to show in window. Choose from list of values supplied|
-|disabled|(bool) set disable state|
-|change_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. Spin events happen when an item changes|
-|size|Tuple[int, int] (width, height) width = characters-wide, height = rows-high|
-|auto_size_text|(bool) if True will size the element to match the length of the text|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|values|List of valid values :type values: List[Any]|
+|initial_value|Initial item to show in window. Choose from list of values supplied :type initial_value: (Any)|
+|disabled|set disable state :type disabled: (bool)|
+|change_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type change_submits: (bool)|
+|enable_events|Turns on the element specific events. Spin events happen when an item changes :type enable_events: (bool)|
+|size|(width, height) width = characters-wide, height = rows-high :type size: Tuple[int, int]|
+|auto_size_text|if True will size the element to match the length of the text :type auto_size_text: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Get
 
@@ -11111,7 +11440,7 @@ item returned will be an int (not a string)
 
 |Name|Meaning|
 |---|---|
-| **return** | (Any) The currently visible entry |
+| **return** | The currently visible entry <br>         :rtype: (Any) |
 
 ### SetFocus
 
@@ -11125,7 +11454,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -11139,7 +11468,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -11156,10 +11485,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(Any) set the current value from list of choices|
-|values|List[Any] set available choices|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|value|set the current value from list of choices :type value: (Any)|
+|values|set available choices :type values: List[Any]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ### bind
 
@@ -11176,21 +11505,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -11220,7 +11534,7 @@ item returned will be an int (not a string)
 
 |Name|Meaning|
 |---|---|
-| **return** | (Any) The currently visible entry |
+| **return** | The currently visible entry <br>         :rtype: (Any) |
 
 ### get_size
 
@@ -11230,7 +11544,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -11240,6 +11554,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -11253,7 +11581,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -11268,7 +11596,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -11282,7 +11610,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -11308,10 +11650,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(Any) set the current value from list of choices|
-|values|List[Any] set available choices|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|value|set the current value from list of choices :type value: (Any)|
+|values|set available choices :type values: List[Any]|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ## StatusBar Element
 
@@ -11339,36 +11681,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|text|(str) Text that is to be displayed in the widget|
-|size|Tuple[(int), (int)] (w,h) w=characters-wide, h=rows-high|
-|auto_size_text|(bool) True if size should fit the text length|
-|click_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. StatusBar events occur when the bar is clicked|
-|relief|(enum) relief style. Values are same as progress meter relief values. Can be a constant or a string: `RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID`|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|text_color|(str) color of the text|
-|background_color|(str) color of background|
-|justification|(str) how string should be aligned within space provided by size. Valid choices = `left`, `right`, `center`|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|text|Text that is to be displayed in the widget :type text: (str)|
+|size|(w,h) w=characters-wide, h=rows-high :type size: Tuple[(int), (int)]|
+|auto_size_text|True if size should fit the text length :type auto_size_text: (bool)|
+|click_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type click_submits: (bool)|
+|enable_events|Turns on the element specific events. StatusBar events occur when the bar is clicked :type enable_events: (bool)|
+|relief|relief style. Values are same as progress meter relief values. Can be a constant or a string: `RELIEF_RAISED RELIEF_SUNKEN RELIEF_FLAT RELIEF_RIDGE RELIEF_GROOVE RELIEF_SOLID` :type relief: (enum)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|text_color|color of the text :type text_color: (str)|
+|background_color|color of background :type background_color: (str)|
+|justification|how string should be aligned within space provided by size. Valid choices = `left`, `right`, `center` :type justification: (str)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### SetFocus
 
@@ -11382,7 +11709,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -11396,7 +11723,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -11414,11 +11741,11 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) new text to show|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|visible|(bool) set visibility state of the element|
+|value|new text to show :type value: (str)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|visible|set visibility state of the element :type visible: (bool)|
 
 ### bind
 
@@ -11435,21 +11762,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -11477,7 +11789,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -11487,6 +11799,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -11500,7 +11826,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -11515,7 +11841,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -11529,7 +11855,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -11556,11 +11896,242 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) new text to show|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|visible|(bool) set visibility state of the element|
+|value|new text to show :type value: (str)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|visible|set visibility state of the element :type visible: (bool)|
+
+## SystemTray Element
+
+    A "Simulated System Tray" that duplicates the API calls available to PySimpleGUIWx and PySimpleGUIQt users.
+
+    All of the functionality works. The icon is displayed ABOVE the system tray rather than inside of it.
+
+SystemTray - create an icon in the system tray
+
+```
+SystemTray(menu=None,
+    filename=None,
+    data=None,
+    data_base64=None,
+    tooltip=None,
+    metadata=None)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|menu|Menu definition :type menu: ???|
+|filename|filename for icon :type filename: ????|
+|data|in-ram image for icon :type data: ???|
+|data_base64|basee-64 data for icon :type data_base64: ???|
+|tooltip|tooltip string :type tooltip: (str)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
+
+### Close
+
+Close the system tray window
+
+```python
+Close()
+```
+
+### Hide
+
+Hides the icon
+
+```python
+Hide()
+```
+
+### Read
+
+Reads the context menu
+
+```
+Read(timeout=None)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|timeout|Optional. Any value other than None indicates a non-blocking read|
+
+### ShowMessage
+
+Shows a balloon above icon in system tray
+
+```
+ShowMessage(title,
+    message,
+    filename=None,
+    data=None,
+    data_base64=None,
+    messageicon=None,
+    time=(1000, 3000))
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|title|Title shown in balloon :type title:|
+|message|Message to be displayed :type message:|
+|filename|Optional icon filename :type filename:|
+|data|Optional in-ram icon :type data:|
+|data_base64|Optional base64 icon :type data_base64:|
+|time|Amount of time to display message in milliseconds. If tuple, first item is fade in/out duration :type time: Union[int, Tuple[int, int]]|
+|||
+| **return** | The event that happened during the display such as user clicked on message <br>         :rtype:  (Any) |
+
+### UnHide
+
+Restores a previously hidden icon
+
+```python
+UnHide()
+```
+
+### Update
+
+Updates the menu, tooltip or icon
+
+```
+Update(menu=None,
+    tooltip=None,
+    filename=None,
+    data=None,
+    data_base64=None)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|menu|menu defintion :type menu: ???|
+|tooltip|string representing tooltip :type tooltip: ???|
+|filename|icon filename :type filename: ???|
+|data|icon raw image :type data: ???|
+|data_base64|icon base 64 image :type data_base64: ???|
+
+### close
+
+Close the system tray window
+
+```python
+close()
+```
+
+### hide
+
+Hides the icon
+
+```python
+hide()
+```
+
+### notify
+
+Displays a "notification window", usually in the bottom right corner of your display.  Has an icon, a title, and a message
+The window will slowly fade in and out if desired.  Clicking on the window will cause it to move through the end the current "phase". For example, if the window was fading in and it was clicked, then it would immediately stop fading in and instead be fully visible.  It's a way for the user to quickly dismiss the window.
+
+```
+notify(title,
+    message,
+    icon=...,
+    display_duration_in_ms=3000,
+    fade_in_duration=1000,
+    alpha=0.9,
+    location=None)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|title|Text to be shown at the top of the window in a larger font :type title: (str)|
+|message|Text message that makes up the majority of the window :type message: (str)|
+|icon|A base64 encoded PNG/GIF image or PNG/GIF filename that will be displayed in the window :type icon: Union[bytes, str]|
+|display_duration_in_ms|Number of milliseconds to show the window :type display_duration_in_ms: (int)|
+|fade_in_duration|Number of milliseconds to fade window in and out :type fade_in_duration: (int)|
+|alpha|Alpha channel. 0 - invisible 1 - fully visible :type alpha: (float)|
+|location|Location on the screen to display the window :type location: Tuple[int, int]|
+|||
+| **return** | (int) reason for returning <br>         :rtype: (int) |
+
+### read
+
+Reads the context menu
+
+```
+read(timeout=None)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|timeout|Optional. Any value other than None indicates a non-blocking read|
+
+### show_message
+
+Shows a balloon above icon in system tray
+
+```
+show_message(title,
+    message,
+    filename=None,
+    data=None,
+    data_base64=None,
+    messageicon=None,
+    time=(1000, 3000))
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|title|Title shown in balloon :type title:|
+|message|Message to be displayed :type message:|
+|filename|Optional icon filename :type filename:|
+|data|Optional in-ram icon :type data:|
+|data_base64|Optional base64 icon :type data_base64:|
+|time|Amount of time to display message in milliseconds. If tuple, first item is fade in/out duration :type time: Union[int, Tuple[int, int]]|
+|||
+| **return** | The event that happened during the display such as user clicked on message <br>         :rtype:  (Any) |
+
+### un_hide
+
+Restores a previously hidden icon
+
+```python
+un_hide()
+```
+
+### update
+
+Updates the menu, tooltip or icon
+
+```
+update(menu=None,
+    tooltip=None,
+    filename=None,
+    data=None,
+    data_base64=None)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|menu|menu defintion :type menu: ???|
+|tooltip|string representing tooltip :type tooltip: ???|
+|filename|icon filename :type filename: ???|
+|data|icon raw image :type data: ???|
+|data_base64|icon base 64 image :type data_base64: ???|
 
 ## Tab Element
 
@@ -11588,35 +12159,50 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|title|(str) text to show on the tab|
-|layout|List[List[Element]] The element layout that will be shown in the tab|
-|title_color|(str) color of the tab text (note not currently working on tkinter)|
-|background_color|(str) color of background of the entire layout|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|disabled|(bool) If True button will be created disabled|
-|border_width|(int) width of border around element in pixels|
-|key|(any) Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element|
-|element_justification|(str) All elements inside the Tab will have this justification 'left', 'right', 'center' are valid values|
-|metadata|(Any) User metadata that can be set to ANYTHING|
+|title|text to show on the tab :type title: (str)|
+|layout|The element layout that will be shown in the tab :type layout: List[List[Element]]|
+|title_color|color of the tab text (note not currently working on tkinter) :type title_color: (str)|
+|background_color|color of background of the entire layout :type background_color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|disabled|If True button will be created disabled :type disabled: (bool)|
+|border_width|width of border around element in pixels :type border_width: (int)|
+|key|Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window :type key: (any)|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element :type visible: (bool)|
+|element_justification|All elements inside the Tab will have this justification 'left', 'right', 'center' are valid values :type element_justification: (str)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
-### ButtonReboundCallback
+### AddRow
 
-*** DEPRICATED ***
-Use Element.bind instead
+Not recommended use call.  Used to add rows of Elements to the Frame Element.
 
 ```
-ButtonReboundCallback(event)
+AddRow(args=*<1 or N object>)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|event|(unknown) Not used in this function.|
+|*args|The list of elements for this row :type *args: List[Element]|
+
+### Layout
+
+Not user callable.  Use layout parameter instead. Creates the layout using the supplied rows of Elements
+
+```
+Layout(rows)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|rows|List[List[Element]] The list of rows|
+|||
+| **return** | (Tab) used for chaining |
 
 ### Select
 
@@ -11638,7 +12224,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -11652,7 +12238,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -11666,8 +12252,22 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
+
+### add_row
+
+Not recommended use call.  Used to add rows of Elements to the Frame Element.
+
+```
+add_row(args=*<1 or N object>)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|*args|The list of elements for this row :type *args: List[Element]|
 
 ### bind
 
@@ -11684,21 +12284,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -11726,7 +12311,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -11737,6 +12322,22 @@ Hide the entire row an Element is located on.
 hide_row()
 ```
 
+### layout
+
+Not user callable.  Use layout parameter instead. Creates the layout using the supplied rows of Elements
+
+```
+layout(rows)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|rows|List[List[Element]] The list of rows|
+|||
+| **return** | (Tab) used for chaining |
+
 ### select
 
 Create a tkinter event that mimics user clicking on a tab. Must have called window.Finalize / Read first!
@@ -11744,6 +12345,20 @@ Create a tkinter event that mimics user clicking on a tab. Must have called wind
 ```python
 select()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -11757,7 +12372,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -11772,7 +12387,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -11786,7 +12401,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -11809,8 +12438,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|disabled|(bool) disable or enable state of the element|
-|visible|(bool) control visibility of element|
+|disabled|disable or enable state of the element :type disabled: (bool)|
+|visible|control visibility of element :type visible: (bool)|
 
 ## TabGroup Element
 
@@ -11840,38 +12469,23 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|layout|List[List[Tab]] Layout of Tabs. Different than normal layouts. ALL Tabs should be on first row|
-|tab_location|(str) location that tabs will be displayed. Choices are left, right, top, bottom, lefttop, leftbottom, righttop, rightbottom, bottomleft, bottomright, topleft, topright|
-|title_color|(str) color of text on tabs|
-|tab_background_color|(str) color of all tabs that are not selected|
-|selected_title_color|(str) color of tab text when it is selected|
-|selected_background_color|(str) color of tab when it is selected|
-|background_color|(str) color of background area that tabs are located on|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|change_submits|(bool) * DEPRICATED DO NOT USE! Same as enable_events|
-|enable_events|(bool) If True then switching tabs will generate an Event|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|border_width|(int) width of border around element in pixels|
-|theme|(enum) DEPRICATED - You can only specify themes using set options or when window is created. It's not possible to do it on an element basis|
-|key|(any) Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|layout|Layout of Tabs. Different than normal layouts. ALL Tabs should be on first row :type layout: List[List[Tab]]|
+|tab_location|location that tabs will be displayed. Choices are left, right, top, bottom, lefttop, leftbottom, righttop, rightbottom, bottomleft, bottomright, topleft, topright :type tab_location: (str)|
+|title_color|color of text on tabs :type title_color: (str)|
+|tab_background_color|color of all tabs that are not selected :type tab_background_color: (str)|
+|selected_title_color|color of tab text when it is selected :type selected_title_color: (str)|
+|selected_background_color|color of tab when it is selected :type selected_background_color: (str)|
+|background_color|color of background area that tabs are located on :type background_color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|change_submits|* DEPRICATED DO NOT USE! Same as enable_events :type change_submits: (bool)|
+|enable_events|If True then switching tabs will generate an Event :type enable_events: (bool)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|border_width|width of border around element in pixels :type border_width: (int)|
+|theme|DEPRICATED - You can only specify themes using set options or when window is created. It's not possible to do it on an element basis :type theme: (enum)|
+|key|Value that uniquely identifies this element from all other elements. Used when Finding an element or in return values. Must be unique to the window :type key: (any)|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### FindKeyFromTabName
 
@@ -11885,9 +12499,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tab_name||
+|tab_name|name of a tab :type tab_name: str|
 |||
-| **return** | Union[key, None] Returns the key or None if no key found |
+| **return** | Returns the key or None if no key found <br>         :rtype: Union[key, None] |
 
 ### Get
 
@@ -11900,7 +12514,7 @@ are using this method correctly?
 
 |Name|Meaning|
 |---|---|
-| **return** | Union[Any, None] The key of the currently selected tab or the tab's text if it has no key |
+| **return** | The key of the currently selected tab or the tab's text if it has no key <br>         :rtype: Union[Any, None] |
 
 ### SetFocus
 
@@ -11914,7 +12528,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -11928,7 +12542,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### bind
 
@@ -11945,21 +12559,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -11991,9 +12590,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tab_name||
+|tab_name|name of a tab :type tab_name: str|
 |||
-| **return** | Union[key, None] Returns the key or None if no key found |
+| **return** | Returns the key or None if no key found <br>         :rtype: Union[key, None] |
 
 ### get
 
@@ -12006,7 +12605,7 @@ are using this method correctly?
 
 |Name|Meaning|
 |---|---|
-| **return** | Union[Any, None] The key of the currently selected tab or the tab's text if it has no key |
+| **return** | The key of the currently selected tab or the tab's text if it has no key <br>         :rtype: Union[Any, None] |
 
 ### get_size
 
@@ -12016,7 +12615,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -12027,21 +12626,19 @@ Hide the entire row an Element is located on.
 hide_row()
 ```
 
-### layout
+### set_cursor
 
-Can use like the Window.Layout method, but it's better to use the layout parameter when creating
+Sets the cursor for the current Element.
 
 ```
-layout(rows)
+set_cursor(cursor)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|rows|List[List[Element]] The rows of Elements|
-|||
-| **return** | (Frame) Used for chaining |
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -12055,7 +12652,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -12070,7 +12667,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -12084,7 +12681,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -12136,53 +12747,38 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[List[Union[str, int, float]]]|
-|headings|List[str] The headings to show on the top line|
-|visible_column_map|List[bool] One entry for each column. False indicates the column is not shown|
-|col_widths|List[int] Number of characters that each column will occupy|
-|def_col_width|(int) Default column width in characters|
-|auto_size_columns|(bool) if True columns will be sized automatically|
-|max_col_width|(int) Maximum width for all columns in characters|
-|select_mode|(enum) Select Mode. Valid values start with "TABLE_SELECT_MODE_". Valid values are: TABLE_SELECT_MODE_NONE TABLE_SELECT_MODE_BROWSE TABLE_SELECT_MODE_EXTENDED|
-|display_row_numbers|(bool) if True, the first column of the table will be the row #|
-|num_rows|(int) The number of rows of the table to display at a time|
-|row_height|(int) height of a single row in pixels|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|justification|(str) 'left', 'right', 'center' are valid choices|
-|text_color|(str) color of the text|
-|background_color|(str) color of background|
-|alternating_row_color|(str) if set then every other row will have this color in the background.|
-|header_text_color|(str) sets the text color for the header|
-|header_background_color|(str) sets the background color for the header|
-|header_font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|row_colors|List[Union[Tuple[int, str], Tuple[Int, str, str]] list of tuples of (row, background color) OR (row, foreground color, background color). Sets the colors of listed rows to the color(s) provided (note the optional foreground color)|
-|vertical_scroll_only|(bool) if True only the vertical scrollbar will be visible|
-|hide_vertical_scroll|(bool) if True vertical scrollbar will be hidden|
-|size|Tuple[int, int] DO NOT USE! Use num_rows instead|
-|change_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. Table events happen when row is clicked|
-|bind_return_key|(bool) if True, pressing return key will cause event coming from Table, ALSO a left button double click will generate an event if this parameter is True|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|values|??? :type values: List[List[Union[str, int, float]]]|
+|headings|The headings to show on the top line :type headings: List[str]|
+|visible_column_map|One entry for each column. False indicates the column is not shown :type visible_column_map: List[bool]|
+|col_widths|Number of characters that each column will occupy :type col_widths: List[int]|
+|def_col_width|Default column width in characters :type def_col_width: (int)|
+|auto_size_columns|if True columns will be sized automatically :type auto_size_columns: (bool)|
+|max_col_width|Maximum width for all columns in characters :type max_col_width: (int)|
+|select_mode|Select Mode. Valid values start with "TABLE_SELECT_MODE_". Valid values are: TABLE_SELECT_MODE_NONE TABLE_SELECT_MODE_BROWSE TABLE_SELECT_MODE_EXTENDED :type select_mode: (enum)|
+|display_row_numbers|if True, the first column of the table will be the row # :type display_row_numbers: (bool)|
+|num_rows|The number of rows of the table to display at a time :type num_rows: (int)|
+|row_height|height of a single row in pixels :type row_height: (int)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|justification|'left', 'right', 'center' are valid choices :type justification: (str)|
+|text_color|color of the text :type text_color: (str)|
+|background_color|color of background :type background_color: (str)|
+|alternating_row_color|if set then every other row will have this color in the background. :type alternating_row_color: (str)|
+|header_text_color|sets the text color for the header :type header_text_color: (str)|
+|header_background_color|sets the background color for the header :type header_background_color: (str)|
+|header_font|specifies the font family, size, etc :type header_font: Union[str, Tuple[str, int]]|
+|row_colors|list of tuples of (row, background color) OR (row, foreground color, background color). Sets the colors of listed rows to the color(s) provided (note the optional foreground color) :type row_colors: List[Union[Tuple[int, str], Tuple[Int, str, str]]|
+|vertical_scroll_only|if True only the vertical scrollbar will be visible :type vertical_scroll_only: (bool)|
+|hide_vertical_scroll|if True vertical scrollbar will be hidden :type hide_vertical_scroll: (bool)|
+|size|DO NOT USE! Use num_rows instead :type size: Tuple[int, int]|
+|change_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type change_submits: (bool)|
+|enable_events|Turns on the element specific events. Table events happen when row is clicked :type enable_events: (bool)|
+|bind_return_key|if True, pressing return key will cause event coming from Table, ALSO a left button double click will generate an event if this parameter is True :type bind_return_key: (bool)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### Get
 
@@ -12194,7 +12790,7 @@ user when Table was created or Updated.
 
 |Name|Meaning|
 |---|---|
-| **return** | List[List[Any]] the current table values (for now what was originally provided up updated) |
+| **return** | the current table values (for now what was originally provided up updated) <br>         :rtype: List[List[Any]] |
 
 ### SetFocus
 
@@ -12208,7 +12804,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -12222,7 +12818,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -12241,12 +12837,12 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[List[Union[str, int, float]]] A new 2-dimensional table to show|
-|num_rows|(int) How many rows to display at a time|
-|visible|(bool) if True then will be visible|
-|select_rows|List[int] List of rows to select as if user did|
-|alternating_row_color|(str) the color to make every other row|
-|row_colors|List[Union[Tuple[int, str], Tuple[Int, str, str]] list of tuples of (row, background color) OR (row, foreground color, background color). Changes the colors of listed rows to the color(s) provided (note the optional foreground color)|
+|values|A new 2-dimensional table to show :type values: List[List[Union[str, int, float]]]|
+|num_rows|How many rows to display at a time :type num_rows: (int)|
+|visible|if True then will be visible :type visible: (bool)|
+|select_rows|List of rows to select as if user did :type select_rows: List[int]|
+|alternating_row_color|the color to make every other row :type alternating_row_color: (str)|
+|row_colors|list of tuples of (row, background color) OR (row, foreground color, background color). Changes the colors of listed rows to the color(s) provided (note the optional foreground color) :type row_colors: List[Union[Tuple[int, str], Tuple[Int, str, str]]|
 
 ### bind
 
@@ -12263,21 +12859,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -12307,7 +12888,7 @@ user when Table was created or Updated.
 
 |Name|Meaning|
 |---|---|
-| **return** | List[List[Any]] the current table values (for now what was originally provided up updated) |
+| **return** | the current table values (for now what was originally provided up updated) <br>         :rtype: List[List[Any]] |
 
 ### get_size
 
@@ -12317,7 +12898,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -12327,6 +12908,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -12340,7 +12935,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -12355,7 +12950,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -12369,7 +12964,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -12397,12 +13006,12 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|List[List[Union[str, int, float]]] A new 2-dimensional table to show|
-|num_rows|(int) How many rows to display at a time|
-|visible|(bool) if True then will be visible|
-|select_rows|List[int] List of rows to select as if user did|
-|alternating_row_color|(str) the color to make every other row|
-|row_colors|List[Union[Tuple[int, str], Tuple[Int, str, str]] list of tuples of (row, background color) OR (row, foreground color, background color). Changes the colors of listed rows to the color(s) provided (note the optional foreground color)|
+|values|A new 2-dimensional table to show :type values: List[List[Union[str, int, float]]]|
+|num_rows|How many rows to display at a time :type num_rows: (int)|
+|visible|if True then will be visible :type visible: (bool)|
+|select_rows|List of rows to select as if user did :type select_rows: List[int]|
+|alternating_row_color|the color to make every other row :type alternating_row_color: (str)|
+|row_colors|list of tuples of (row, background color) OR (row, foreground color, background color). Changes the colors of listed rows to the color(s) provided (note the optional foreground color) :type row_colors: List[Union[Tuple[int, str], Tuple[Int, str, str]]|
 
 ## Text Element
 
@@ -12432,38 +13041,23 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|text|(str) The text to display. Can include /n to achieve multiple lines|
-|size|Tuple[int, int] (width, height) width = characters-wide, height = rows-high|
-|auto_size_text|(bool) if True size of the Text Element will be sized to fit the string provided in 'text' parm|
-|click_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. Text events happen when the text is clicked|
-|relief|(str/enum) relief style around the text. Values are same as progress meter relief values. Should be a constant that is defined at starting with "RELIEF_" - `RELIEF_RAISED, RELIEF_SUNKEN, RELIEF_FLAT, RELIEF_RIDGE, RELIEF_GROOVE, RELIEF_SOLID`|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|text_color|(str) color of the text|
-|background_color|(str) color of background|
-|border_width|(int) number of pixels for the border (if using a relief)|
-|justification|(str) how string should be aligned within space provided by size. Valid choices = `left`, `right`, `center`|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|text|The text to display. Can include /n to achieve multiple lines :type text: (str)|
+|size|(width, height) width = characters-wide, height = rows-high :type size: Tuple[int, int]|
+|auto_size_text|if True size of the Text Element will be sized to fit the string provided in 'text' parm :type auto_size_text: (bool)|
+|click_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type click_submits: (bool)|
+|enable_events|Turns on the element specific events. Text events happen when the text is clicked :type enable_events: (bool)|
+|relief|relief style around the text. Values are same as progress meter relief values. Should be a constant that is defined at starting with "RELIEF_" - `RELIEF_RAISED, RELIEF_SUNKEN, RELIEF_FLAT, RELIEF_RIDGE, RELIEF_GROOVE, RELIEF_SOLID` :type relief: (str/enum)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|text_color|color of the text :type text_color: (str)|
+|background_color|color of background :type background_color: (str)|
+|border_width|number of pixels for the border (if using a relief) :type border_width: (int)|
+|justification|how string should be aligned within space provided by size. Valid choices = `left`, `right`, `center` :type justification: (str)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### SetFocus
 
@@ -12477,7 +13071,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -12491,7 +13085,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -12509,11 +13103,11 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) new text to show|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|visible|(bool) set visibility state of the element|
+|value|new text to show :type value: (str)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|visible|set visibility state of the element :type visible: (bool)|
 
 ### bind
 
@@ -12530,21 +13124,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -12572,7 +13151,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -12582,6 +13161,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -12595,7 +13188,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -12610,7 +13203,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -12624,7 +13217,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -12651,91 +13258,11 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|value|(str) new text to show|
-|background_color|(str) color of background|
-|text_color|(str) color of the text|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|visible|(bool) set visibility state of the element|
-
-## ToolTip Element
-
-    Create a tooltip for a given widget
-    (inspired by https://stackoverflow.com/a/36221216)
-    This is an INTERNALLY USED only class.  Users should not refer to this class at all.
-
-```
-ToolTip(widget,
-    text,
-    timeout=400)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|widget|(widget type varies) The tkinter widget|
-|text|(str) text for the tooltip. It can inslude|
-|timeout|(int) Time in milliseconds that mouse must remain still before tip is shown|
-
-### enter
-
-Called by tkinter when mouse enters a widget
-
-```
-enter(event=None)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|from tkinter. Has x,y coordinates of mouse|
-
-### hidetip
-
-Destroy the tooltip window
-
-```python
-hidetip()
-```
-
-### leave
-
-Called by tktiner when mouse exits a widget
-
-```
-leave(event=None)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|from tkinter. Event info that's not used by function.|
-
-### schedule
-
-Schedule a timer to time how long mouse is hovering
-
-```python
-schedule()
-```
-
-### showtip
-
-Creates a topoltip window with the tooltip text inside of it
-
-```python
-showtip()
-```
-
-### unschedule
-
-Cancel timer used to time mouse hover
-
-```python
-unschedule()
-```
+|value|new text to show :type value: (str)|
+|background_color|color of background :type background_color: (str)|
+|text_color|color of the text :type text_color: (str)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|visible|set visibility state of the element :type visible: (bool)|
 
 ## Tree Element
 
@@ -12776,48 +13303,33 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|data|(TreeData) The data represented using a PySimpleGUI provided TreeData class|
-|headings|List[str] List of individual headings for each column|
-|visible_column_map|List[bool] Determines if a column should be visible. If left empty, all columns will be shown|
-|col_widths|List[int] List of column widths so that individual column widths can be controlled|
-|col0_width|(int) Size of Column 0 which is where the row numbers will be optionally shown|
-|def_col_width|(int) default column width|
-|auto_size_columns|(bool) if True, the size of a column is determined using the contents of the column|
-|max_col_width|(int) the maximum size a column can be|
-|select_mode|(enum) Use same values as found on Table Element. Valid values include: TABLE_SELECT_MODE_NONE TABLE_SELECT_MODE_BROWSE TABLE_SELECT_MODE_EXTENDED|
-|show_expanded|(bool) if True then the tree will be initially shown with all nodes completely expanded|
-|change_submits|(bool) DO NOT USE. Only listed for backwards compat - Use enable_events instead|
-|enable_events|(bool) Turns on the element specific events. Tree events happen when row is clicked|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|justification|(str) 'left', 'right', 'center' are valid choices|
-|text_color|(str) color of the text|
-|background_color|(str) color of background|
-|header_text_color|(str) sets the text color for the header|
-|header_background_color|(str) sets the background color for the header|
-|header_font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|num_rows|(int) The number of rows of the table to display at a time|
-|row_height|(int) height of a single row in pixels|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element|
-|tooltip|(str) text, that will appear when mouse hovers over the element|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|visible|(bool) set visibility state of the element|
-|metadata|(Any) User metadata that can be set to ANYTHING|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|data|The data represented using a PySimpleGUI provided TreeData class :type data: (TreeData)|
+|headings|List of individual headings for each column :type headings: List[str]|
+|visible_column_map|Determines if a column should be visible. If left empty, all columns will be shown :type visible_column_map: List[bool]|
+|col_widths|List of column widths so that individual column widths can be controlled :type col_widths: List[int]|
+|col0_width|Size of Column 0 which is where the row numbers will be optionally shown :type col0_width: (int)|
+|def_col_width|default column width :type def_col_width: (int)|
+|auto_size_columns|if True, the size of a column is determined using the contents of the column :type auto_size_columns: (bool)|
+|max_col_width|the maximum size a column can be :type max_col_width: (int)|
+|select_mode|Use same values as found on Table Element. Valid values include: TABLE_SELECT_MODE_NONE TABLE_SELECT_MODE_BROWSE TABLE_SELECT_MODE_EXTENDED :type select_mode: (enum)|
+|show_expanded|if True then the tree will be initially shown with all nodes completely expanded :type show_expanded: (bool)|
+|change_submits|DO NOT USE. Only listed for backwards compat - Use enable_events instead :type change_submits: (bool)|
+|enable_events|Turns on the element specific events. Tree events happen when row is clicked :type enable_events: (bool)|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|justification|'left', 'right', 'center' are valid choices :type justification: (str)|
+|text_color|color of the text :type text_color: (str)|
+|background_color|color of background :type background_color: (str)|
+|header_text_color|sets the text color for the header :type header_text_color: (str)|
+|header_background_color|sets the background color for the header :type header_background_color: (str)|
+|header_font|specifies the font family, size, etc :type header_font: Union[str, Tuple[str, int]]|
+|num_rows|The number of rows of the table to display at a time :type num_rows: (int)|
+|row_height|height of a single row in pixels :type row_height: (int)|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
+|key|Used with window.FindElement and with return values to uniquely identify this element to uniquely identify this element :type key: (Any)|
+|tooltip|text, that will appear when mouse hovers over the element :type tooltip: (str)|
+|right_click_menu|[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List|
+|visible|set visibility state of the element :type visible: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### SetFocus
 
@@ -12831,7 +13343,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -12845,7 +13357,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### Update
 
@@ -12864,12 +13376,12 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|(TreeData) Representation of the tree|
-|key|(Any) identifies a particular item in tree to update|
-|value|(Any) sets the node identified by key to a particular value|
-|text|(str) sets the node identified by ket to this string|
-|icon|Union[bytes, str] can be either a base64 icon or a filename for the icon|
-|visible|(bool) control visibility of element|
+|values|Representation of the tree :type values: (TreeData)|
+|key|identifies a particular item in tree to update :type key: (Any)|
+|value|sets the node identified by key to a particular value :type value: (Any)|
+|text|sets the node identified by ket to this string :type text: (str)|
+|icon|can be either a base64 icon or a filename for the icon :type icon: Union[bytes, str]|
+|visible|control visibility of element :type visible: (bool)|
 
 ### add_treeview_data
 
@@ -12883,7 +13395,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|node|(TreeData) The node to insert. Will insert all nodes from starting point downward, recursively|
+|node|The node to insert. Will insert all nodes from starting point downward, recursively :type node: (TreeData)|
 
 ### bind
 
@@ -12900,21 +13412,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -12942,7 +13439,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -12952,6 +13449,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -12965,7 +13476,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -12980,7 +13491,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -12994,22 +13505,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
-### treeview_selected
+### unbind
 
-Not a user function.  Callback function that happens when an item is selected from the tree.  In this
-method, it saves away the reported selections so they can be properly returned.
+Removes a previously bound tkinter event from an Element.
 
 ```
-treeview_selected(event)
+unbind(bind_string)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|event|(Any) An event parameter passed in by tkinter. Not used|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -13037,12 +13547,12 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values|(TreeData) Representation of the tree|
-|key|(Any) identifies a particular item in tree to update|
-|value|(Any) sets the node identified by key to a particular value|
-|text|(str) sets the node identified by ket to this string|
-|icon|Union[bytes, str] can be either a base64 icon or a filename for the icon|
-|visible|(bool) control visibility of element|
+|values|Representation of the tree :type values: (TreeData)|
+|key|identifies a particular item in tree to update :type key: (Any)|
+|value|sets the node identified by key to a particular value :type value: (Any)|
+|text|sets the node identified by ket to this string :type text: (str)|
+|icon|can be either a base64 icon or a filename for the icon :type icon: Union[bytes, str]|
+|visible|control visibility of element :type visible: (bool)|
 
 ## TreeData Element
 
@@ -13073,11 +13583,11 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|parent|(Node) the parent Node|
-|key|(Any) Used to uniquely identify this node|
-|text|(str) The text that is displayed at this node's location|
-|values|List[Any] The list of values that are displayed at this node|
-|icon|Union[str, bytes]|
+|parent|the parent Node :type parent: (Node)|
+|key|Used to uniquely identify this node :type key: (Any)|
+|text|The text that is displayed at this node's location :type text: (str)|
+|values|The list of values that are displayed at this node :type values: List[Any]|
+|icon|icon :type icon: Union[str, bytes]|
 
 ### Node
 
@@ -13108,11 +13618,11 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|parent|(Node) the parent Node|
-|key|(Any) Used to uniquely identify this node|
-|text|(str) The text that is displayed at this node's location|
-|values|List[Any] The list of values that are displayed at this node|
-|icon|Union[str, bytes]|
+|parent|the parent Node :type parent: (Node)|
+|key|Used to uniquely identify this node :type key: (Any)|
+|text|The text that is displayed at this node's location :type text: (str)|
+|values|The list of values that are displayed at this node :type values: List[Any]|
+|icon|icon :type icon: Union[str, bytes]|
 
 ## VerticalSeparator Element
 
@@ -13127,22 +13637,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|pad|(int, int) or ((int, int),(int,int)) Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom))|
-
-### ButtonReboundCallback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-ButtonReboundCallback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
+|pad|Amount of padding to put around element (left/right, top/bottom) or ((left, right), (top, bottom)) :type pad: (int, int) or ((int, int),(int,int))|
 
 ### SetFocus
 
@@ -13156,7 +13651,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### SetTooltip
 
@@ -13170,7 +13665,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
 
 ### bind
 
@@ -13187,21 +13682,6 @@ Parameter Descriptions:
 |---|---|
 |bind_string|The string tkinter expected in its bind function|
 |key_modifier|Additional data to be added to the element's key when event is returned|
-
-### button_rebound_callback
-
-*** DEPRICATED ***
-Use Element.bind instead
-
-```
-button_rebound_callback(event)
-```
-
-Parameter Descriptions:
-
-|Name|Meaning|
-|---|---|
-|event|(unknown) Not used in this function.|
 
 ### expand
 
@@ -13229,7 +13709,7 @@ Return the size of an element in Pixels.  Care must be taken as some elements us
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[int, int] - Width, Height of the element |
+| **return** | width and height of the element <br>         :rtype: Tuple[int, int] |
 
 ### hide_row
 
@@ -13239,6 +13719,20 @@ Hide the entire row an Element is located on.
 ```python
 hide_row()
 ```
+
+### set_cursor
+
+Sets the cursor for the current Element.
+
+```
+set_cursor(cursor)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|cursor|(str) The tkinter cursor name|
 
 ### set_focus
 
@@ -13252,7 +13746,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|force|(bool) if True will call focus_force otherwise calls focus_set|
+|force|if True will call focus_force otherwise calls focus_set :type force: bool|
 
 ### set_size
 
@@ -13267,7 +13761,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|size|Tuple[int, int] The size in characters, rows typically. In some cases they are pixels|
+|size|The size in characters, rows typically. In some cases they are pixels :type size: Tuple[int, int]|
 
 ### set_tooltip
 
@@ -13281,7 +13775,21 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|tooltip_text|(str) the text to show in tooltip.|
+|tooltip_text|the text to show in tooltip. :type tooltip_text: str|
+
+### unbind
+
+Removes a previously bound tkinter event from an Element.
+
+```
+unbind(bind_string)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|bind_string|The string tkinter expected in its bind function|
 
 ### unhide_row
 
@@ -13292,7 +13800,7 @@ Unhides (makes visible again) the row container that the Element is located on.
 unhide_row()
 ```
 
-## Window Element
+## Window
 
     Represents a single Window
 
@@ -13340,43 +13848,43 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|title|(str) The title that will be displayed in the Titlebar and on the Taskbar|
-|layout|List[List[Elements]] The layout for the window. Can also be specified in the Layout method|
-|default_element_size|Tuple[int, int] (width, height) size in characters (wide) and rows (high) for all elements in this window|
-|default_button_element_size|Tuple[int, int] (width, height) size in characters (wide) and rows (high) for all Button elements in this window|
-|auto_size_text|(bool) True if Elements in Window should be sized to exactly fir the length of text|
-|auto_size_buttons|(bool) True if Buttons in this Window should be sized to exactly fit the text on this.|
-|location|Tuple[int, int] (x,y) location, in pixels, to locate the upper left corner of the window on the screen. Default is to center on screen.|
-|size|Tuple[int, int] (width, height) size in pixels for this window. Normally the window is autosized to fit contents, not set to an absolute size by the user|
-|element_padding|Tuple[int, int] or ((int, int),(int,int)) Default amount of padding to put around elements in window (left/right, top/bottom) or ((left, right), (top, bottom))|
-|margins|Tuple[int, int] (left/right, top/bottom) Amount of pixels to leave inside the window's frame around the edges before your elements are shown.|
-|button_color|Tuple[str, str] (text color, button color) Default button colors for all buttons in the window|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|progress_bar_color|Tuple[str, str] (bar color, background color) Sets the default colors for all progress bars in the window|
-|background_color|(str) color of background|
-|border_depth|(int) Default border depth (width) for all elements in the window|
-|auto_close|(bool) If True, the window will automatically close itself|
-|auto_close_duration|(int) Number of seconds to wait before closing the window|
-|icon|Union[str, str] Can be either a filename or Base64 value.|
-|force_toplevel|(bool) If True will cause this window to skip the normal use of a hidden master window|
-|alpha_channel|(float) Sets the opacity of the window. 0 = invisible 1 = completely visible. Values bewteen 0 & 1 will produce semi-transparent windows in SOME environments (The Raspberry Pi always has this value at 1 and cannot change.|
-|return_keyboard_events|(bool) if True key presses on the keyboard will be returned as Events from Read calls|
-|use_default_focus|(bool) If True will use the default focus algorithm to set the focus to the "Correct" element|
-|text_justification|(str) Union ['left', 'right', 'center'] Default text justification for all Text Elements in window|
-|no_titlebar|(bool) If true, no titlebar nor frame will be shown on window. This means you cannot minimize the window and it will not show up on the taskbar|
-|grab_anywhere|(bool) If True can use mouse to click and drag to move the window. Almost every location of the window will work except input fields on some systems|
-|keep_on_top|(bool) If True, window will be created on top of all other windows on screen. It can be bumped down if another window created with this parm|
-|resizable|(bool) If True, allows the user to resize the window. Note the not all Elements will change size or location when resizing.|
-|disable_close|(bool) If True, the X button in the top right corner of the window will no work. Use with caution and always give a way out toyour users|
-|disable_minimize|(bool) if True the user won't be able to minimize window. Good for taking over entire screen and staying that way.|
-|right_click_menu|List[List[Union[List[str],str]]] A list of lists of Menu items to show when this element is right clicked. See user docs for exact format.|
-|transparent_color|(str) Any portion of the window that has this color will be completely transparent. You can even click through these spots to the window under this window.|
-|debugger_enabled|(bool) If True then the internal debugger will be enabled|
-|finalize|(bool) If True then the Finalize method will be called. Use this rather than chaining .Finalize for cleaner code|
-|element_justification|(str) All elements in the Window itself will have this justification 'left', 'right', 'center' are valid values|
-|ttk_theme|(str) Set the tkinter ttk "theme" of the window. Default = DEFAULT_TTK_THEME. Sets all ttk widgets to this theme as their default|
-|use_ttk_buttons|(bool) Affects all buttons in window. True = use ttk buttons. False = do not use ttk buttons. None = use ttk buttons only if on a Mac|
-|metadata|(Any) User metadata that can be set to ANYTHING|
+|title|The title that will be displayed in the Titlebar and on the Taskbar :type title: (str)|
+|layout|The layout for the window. Can also be specified in the Layout method :type layout: List[List[Elements]]|
+|default_element_size|(width, height) size in characters (wide) and rows (high) for all elements in this window :type default_element_size: Tuple[int, int]|
+|default_button_element_size|(width, height) size in characters (wide) and rows (high) for all Button elements in this window :type default_button_element_size: Tuple[int, int]|
+|auto_size_text|True if Elements in Window should be sized to exactly fir the length of text :type auto_size_text: (bool)|
+|auto_size_buttons|True if Buttons in this Window should be sized to exactly fit the text on this. :type auto_size_buttons: (bool)|
+|location|(x,y) location, in pixels, to locate the upper left corner of the window on the screen. Default is to center on screen. :type location: Tuple[int, int]|
+|size|(width, height) size in pixels for this window. Normally the window is autosized to fit contents, not set to an absolute size by the user :type size: Tuple[int, int]|
+|element_padding|Default amount of padding to put around elements in window (left/right, top/bottom) or ((left, right), (top, bottom)) :type element_padding: Tuple[int, int] or ((int, int),(int,int))|
+|margins|(left/right, top/bottom) Amount of pixels to leave inside the window's frame around the edges before your elements are shown. :type margins: Tuple[int, int]|
+|button_color|(text color, button color) Default button colors for all buttons in the window :type button_color: Tuple[str, str]|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|progress_bar_color|(bar color, background color) Sets the default colors for all progress bars in the window :type progress_bar_color: Tuple[str, str]|
+|background_color|color of background :type background_color: (str)|
+|border_depth|Default border depth (width) for all elements in the window :type border_depth: (int)|
+|auto_close|If True, the window will automatically close itself :type auto_close: (bool)|
+|auto_close_duration|Number of seconds to wait before closing the window :type auto_close_duration: (int)|
+|icon|Can be either a filename or Base64 value. For Windows if filename, it MUST be ICO format. For Linux, must NOT be ICO :type icon: Union[str, str]|
+|force_toplevel|If True will cause this window to skip the normal use of a hidden master window :type force_toplevel: (bool)|
+|alpha_channel|Sets the opacity of the window. 0 = invisible 1 = completely visible. Values bewteen 0 & 1 will produce semi-transparent windows in SOME environments (The Raspberry Pi always has this value at 1 and cannot change. :type alpha_channel: (float)|
+|return_keyboard_events|if True key presses on the keyboard will be returned as Events from Read calls :type return_keyboard_events: (bool)|
+|use_default_focus|If True will use the default focus algorithm to set the focus to the "Correct" element :type use_default_focus: (bool)|
+|text_justification|Union ['left', 'right', 'center'] Default text justification for all Text Elements in window :type text_justification: (str)|
+|no_titlebar|If true, no titlebar nor frame will be shown on window. This means you cannot minimize the window and it will not show up on the taskbar :type no_titlebar: (bool)|
+|grab_anywhere|If True can use mouse to click and drag to move the window. Almost every location of the window will work except input fields on some systems :type grab_anywhere: (bool)|
+|keep_on_top|If True, window will be created on top of all other windows on screen. It can be bumped down if another window created with this parm :type keep_on_top: (bool)|
+|resizable|If True, allows the user to resize the window. Note the not all Elements will change size or location when resizing. :type resizable: (bool)|
+|disable_close|If True, the X button in the top right corner of the window will no work. Use with caution and always give a way out toyour users :type disable_close: (bool)|
+|disable_minimize|if True the user won't be able to minimize window. Good for taking over entire screen and staying that way. :type disable_minimize: (bool)|
+|right_click_menu|A list of lists of Menu items to show when this element is right clicked. See user docs for exact format. :type right_click_menu: List[List[Union[List[str],str]]]|
+|transparent_color|Any portion of the window that has this color will be completely transparent. You can even click through these spots to the window under this window. :type transparent_color: (str)|
+|debugger_enabled|If True then the internal debugger will be enabled :type debugger_enabled: (bool)|
+|finalize|If True then the Finalize method will be called. Use this rather than chaining .Finalize for cleaner code :type finalize: (bool)|
+|element_justification|All elements in the Window itself will have this justification 'left', 'right', 'center' are valid values :type element_justification: (str)|
+|ttk_theme|Set the tkinter ttk "theme" of the window. Default = DEFAULT_TTK_THEME. Sets all ttk widgets to this theme as their default :type ttk_theme: (str)|
+|use_ttk_buttons|Affects all buttons in window. True = use ttk buttons. False = do not use ttk buttons. None = use ttk buttons only if on a Mac :type use_ttk_buttons: (bool)|
+|metadata|User metadata that can be set to ANYTHING :type metadata: Any|
 
 ### AddRow
 
@@ -13385,7 +13893,7 @@ Generally speaking this is NOT how users should be building Window layouts.
 Users, create a single layout (a list of lists) and pass as a parameter to Window object, or call Window.Layout(layout)
 
 ```
-AddRow(args)
+AddRow(args=*<1 or N object>)
 ```
 
 Parameter Descriptions:
@@ -13446,7 +13954,7 @@ Get the current location of the window's top left corner
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[(int), (int)] The x and y location in tuple form (x,y) |
+| **return** | The x and y location in tuple form (x,y) <br>         :rtype: Tuple[(int), (int)] |
 
 ### Disable
 
@@ -13503,10 +14011,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|silent_on_error|(bool) If True do not display popup nor print warning of key errors|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|silent_on_error|If True do not display popup nor print warning of key errors :type silent_on_error: (bool)|
 |||
-| **return** | Union[Element, Error Element, None] Return value can be: <br>   * the Element that matches the supplied key if found <br>   * an Error Element if silent_on_error is False <br>   * None if silent_on_error True |
+| **return** | Return value can be: the Element that matches the supplied key if found; an Error Element if silent_on_error is False; None if silent_on_error True; <br>         :rtype: Union[Element, Error Element, None] |
 
 ### Element
 
@@ -13537,10 +14045,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|silent_on_error|(bool) If True do not display popup nor print warning of key errors|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|silent_on_error|If True do not display popup nor print warning of key errors :type silent_on_error: (bool)|
 |||
-| **return** | Union[Element, Error Element, None] Return value can be: <br>   * the Element that matches the supplied key if found <br>   * an Error Element if silent_on_error is False <br>   * None if silent_on_error True |
+| **return** | Return value can be: the Element that matches the supplied key if found; an Error Element if silent_on_error is False; None if silent_on_error True; <br>         :rtype: Union[Element, Error Element, None] |
 
 ### Enable
 
@@ -13570,9 +14078,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values_dict|(Dict[Any:Any]) {Element key : value} pairs|
+|values_dict|{Element key : value} pairs :type values_dict: (Dict[Any:Any])|
 |||
-| **return** | (Window) returns self so can be chained with other methods |
+| **return** | returns self so can be chained with other methods <br>         :rtype: (Window) |
 
 ### Finalize
 
@@ -13584,7 +14092,7 @@ Lots of action!
 
 |Name|Meaning|
 |---|---|
-| **return** | (Window) Returns 'self' so that method "Chaining" can happen (read up about it as it's very cool!) |
+| **return** | Returns 'self' so that method "Chaining" can happen (read up about it as it's very cool!) <br>         :rtype: (Window) |
 
 ### Find
 
@@ -13615,10 +14123,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|silent_on_error|(bool) If True do not display popup nor print warning of key errors|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|silent_on_error|If True do not display popup nor print warning of key errors :type silent_on_error: (bool)|
 |||
-| **return** | Union[Element, Error Element, None] Return value can be: <br>   * the Element that matches the supplied key if found <br>   * an Error Element if silent_on_error is False <br>   * None if silent_on_error True |
+| **return** | Return value can be: the Element that matches the supplied key if found; an Error Element if silent_on_error is False; None if silent_on_error True; <br>         :rtype: Union[Element, Error Element, None] |
 
 ### FindElement
 
@@ -13649,10 +14157,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|silent_on_error|(bool) If True do not display popup nor print warning of key errors|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|silent_on_error|If True do not display popup nor print warning of key errors :type silent_on_error: (bool)|
 |||
-| **return** | Union[Element, Error Element, None] Return value can be: <br>   * the Element that matches the supplied key if found <br>   * an Error Element if silent_on_error is False <br>   * None if silent_on_error True |
+| **return** | Return value can be: the Element that matches the supplied key if found; an Error Element if silent_on_error is False; None if silent_on_error True; <br>         :rtype: Union[Element, Error Element, None] |
 
 ### FindElementWithFocus
 
@@ -13662,7 +14170,7 @@ Returns the Element that currently has focus as reported by tkinter. If no eleme
 
 |Name|Meaning|
 |---|---|
-| **return** | Union[Element, None] An Element if one has been found with focus or None if no element found |
+| **return** | An Element if one has been found with focus or None if no element found <br>         :rtype: Union[Element, None] |
 
 ### GetScreenDimensions
 
@@ -13672,7 +14180,7 @@ Get the screen dimensions.  NOTE - you must have a window already open for this 
 
 |Name|Meaning|
 |---|---|
-| **return** | Union[Tuple[None, None], Tuple[width, height]] Tuple containing width and height of screen in pixels |
+| **return** | Tuple containing width and height of screen in pixels <br>         :rtype: Union[Tuple[None, None], Tuple[width, height]] |
 
 ### GrabAnyWhereOff
 
@@ -13715,9 +14223,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|rows|List[List[Elements]] Your entire layout|
+|rows|Your entire layout :type rows: List[List[Elements]]|
 |||
-| **return** | (Window} self so that you can chain method calls |
+| **return** | self so that you can chain method calls <br>         :rtype: (Window) |
 
 ### LoadFromDisk
 
@@ -13731,7 +14239,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|filename|(str) Pickle Filename to load|
+|filename|Pickle Filename to load :type filename: (str)|
 
 ### Maximize
 
@@ -13763,8 +14271,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|x|(int) x coordinate in pixels|
-|y|(int) y coordinate in pixels|
+|x|x coordinate in pixels :type x: (int)|
+|y|y coordinate in pixels :type y: (int)|
 
 ### Normal
 
@@ -13781,17 +14289,20 @@ Pass in a timeout (in milliseconds) to wait for a maximum of timeout millisecond
 if no other GUI events happen first.
 
 ```
-Read(timeout=None, timeout_key="__TIMEOUT__")
+Read(timeout=None,
+    timeout_key="__TIMEOUT__",
+    close=False)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|timeout|(int) Milliseconds to wait until the Read will return IF no other GUI events happen first|
-|timeout_key|(Any) The value that will be returned from the call if the timer expired|
+|timeout|Milliseconds to wait until the Read will return IF no other GUI events happen first :type timeout: (int)|
+|timeout_key|The value that will be returned from the call if the timer expired :type timeout_key: (Any)|
+|close|if True the window will be closed prior to returning :type close: (bool)|
 |||
-| **return** | Tuple[(Any), Union[Dict[Any:Any]], List[Any], None] (event, values) <br>  (event or timeout_key or None, Dictionary of values or List of values from all elements in the Window) |
+| **return** | (event, values) <br>         :rtype: Tuple[(Any), Union[Dict[Any:Any]], List[Any], None] |
 
 ### Reappear
 
@@ -13811,7 +14322,7 @@ Without this call your changes to a Window will not be visible to the user until
 
 |Name|Meaning|
 |---|---|
-| **return** | (Window) `self` so that method calls can be easily "chained" |
+| **return** | `self` so that method calls can be easily "chained" <br>         :rtype: (Window) |
 
 ### SaveToDisk
 
@@ -13826,7 +14337,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|filename|(str) Filename to save the values to in pickled form|
+|filename|Filename to save the values to in pickled form :type filename: (str)|
 
 ### SendToBack
 
@@ -13848,14 +14359,16 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|alpha|(float) 0 to 1. 0 is completely transparent. 1 is completely visible and solid (can't see through)|
+|alpha|0 to 1. 0 is completely transparent. 1 is completely visible and solid (can't see through) :type alpha: (float)|
 
 ### SetIcon
 
-Sets the icon that is shown on the title bar and on the task bar.  Can pass in:
-* a filename which must be a .ICO icon file for windows
-* a bytes object
-* a BASE64 encoded file held in a variable
+Changes the icon that is shown on the title bar and on the task bar.
+NOTE - The file type is IMPORTANT and depends on the OS!
+Can pass in:
+* filename which must be a .ICO icon file for windows, PNG file for Linux
+* bytes object
+* BASE64 encoded file held in a variable
 
 ```
 SetIcon(icon=None, pngbase64=None)
@@ -13865,8 +14378,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|icon|(str) Filename or bytes object|
-|pngbase64|(str) Base64 encoded GIF or PNG file|
+|icon|Filename or bytes object :type icon: (str)|
+|pngbase64|Base64 encoded image :type pngbase64: (str)|
 
 ### SetTransparentColor
 
@@ -13880,7 +14393,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|color|(str) Color string that defines the transparent color|
+|color|Color string that defines the transparent color :type color: (str)|
 
 ### Size
 
@@ -13890,7 +14403,7 @@ Return the current size of the window in pixels
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[(int), (int)] the (width, height) of the window |
+| **return** | (width, height) of the window <br>         :rtype: Tuple[(int), (int)] |
 
 ### UnHide
 
@@ -13918,7 +14431,7 @@ Generally speaking this is NOT how users should be building Window layouts.
 Users, create a single layout (a list of lists) and pass as a parameter to Window object, or call Window.Layout(layout)
 
 ```
-add_row(args)
+add_row(args=*<1 or N object>)
 ```
 
 Parameter Descriptions:
@@ -13966,8 +14479,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|bind_string|The string tkinter expected in its bind function|
-|key|The event that will be generated when the tkinter event occurs|
+|bind_string|The string tkinter expected in its bind function :type bind_string: (str)|
+|key|The event that will be generated when the tkinter event occurs :type key: Any|
 
 ### bring_to_front
 
@@ -13995,7 +14508,7 @@ Get the current location of the window's top left corner
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[(int), (int)] The x and y location in tuple form (x,y) |
+| **return** | The x and y location in tuple form (x,y) <br>         :rtype: Tuple[(int), (int)] |
 
 ### disable
 
@@ -14052,10 +14565,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|silent_on_error|(bool) If True do not display popup nor print warning of key errors|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|silent_on_error|If True do not display popup nor print warning of key errors :type silent_on_error: (bool)|
 |||
-| **return** | Union[Element, Error Element, None] Return value can be: <br>   * the Element that matches the supplied key if found <br>   * an Error Element if silent_on_error is False <br>   * None if silent_on_error True |
+| **return** | Return value can be: the Element that matches the supplied key if found; an Error Element if silent_on_error is False; None if silent_on_error True; <br>         :rtype: Union[Element, Error Element, None] |
 
 ### element
 
@@ -14086,10 +14599,20 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|silent_on_error|(bool) If True do not display popup nor print warning of key errors|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|silent_on_error|If True do not display popup nor print warning of key errors :type silent_on_error: (bool)|
 |||
-| **return** | Union[Element, Error Element, None] Return value can be: <br>   * the Element that matches the supplied key if found <br>   * an Error Element if silent_on_error is False <br>   * None if silent_on_error True |
+| **return** | Return value can be: the Element that matches the supplied key if found; an Error Element if silent_on_error is False; None if silent_on_error True; <br>         :rtype: Union[Element, Error Element, None] |
+
+### element_list
+
+Returns a list of all elements in the window
+
+`element_list()`
+
+|Name|Meaning|
+|---|---|
+| **return** | List of all elements in the window and container elements in the window <br>         :rtype: List[Element] |
 
 ### enable
 
@@ -14107,6 +14630,23 @@ Enables the internal debugger. By default, the debugger IS enabled
 enable_debugger()
 ```
 
+### extend_layout
+
+Adds new rows to an existing container element inside of this window
+
+```
+extend_layout(container, rows)
+```
+
+Parameter Descriptions:
+
+|Name|Meaning|
+|---|---|
+|container|(Union[Frame, Column, Tab]) - The container Element the layout will be placed inside of :type container: (Union[Frame, Column, Tab])|
+|rows|(List[List[Element]]) - The layout to be added :type rows: (List[List[Element]])|
+|||
+| **return** | (Window) self so could be chained <br>         :rtype: (Window) |
+
 ### fill
 
 Fill in elements that are input fields with data based on a 'values dictionary'
@@ -14119,9 +14659,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|values_dict|(Dict[Any:Any]) {Element key : value} pairs|
+|values_dict|{Element key : value} pairs :type values_dict: (Dict[Any:Any])|
 |||
-| **return** | (Window) returns self so can be chained with other methods |
+| **return** | returns self so can be chained with other methods <br>         :rtype: (Window) |
 
 ### finalize
 
@@ -14133,7 +14673,7 @@ Lots of action!
 
 |Name|Meaning|
 |---|---|
-| **return** | (Window) Returns 'self' so that method "Chaining" can happen (read up about it as it's very cool!) |
+| **return** | Returns 'self' so that method "Chaining" can happen (read up about it as it's very cool!) <br>         :rtype: (Window) |
 
 ### find
 
@@ -14164,10 +14704,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|silent_on_error|(bool) If True do not display popup nor print warning of key errors|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|silent_on_error|If True do not display popup nor print warning of key errors :type silent_on_error: (bool)|
 |||
-| **return** | Union[Element, Error Element, None] Return value can be: <br>   * the Element that matches the supplied key if found <br>   * an Error Element if silent_on_error is False <br>   * None if silent_on_error True |
+| **return** | Return value can be: the Element that matches the supplied key if found; an Error Element if silent_on_error is False; None if silent_on_error True; <br>         :rtype: Union[Element, Error Element, None] |
 
 ### find_element
 
@@ -14198,10 +14738,10 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|(Any) Used with window.FindElement and with return values to uniquely identify this element|
-|silent_on_error|(bool) If True do not display popup nor print warning of key errors|
+|key|Used with window.FindElement and with return values to uniquely identify this element :type key: (Any)|
+|silent_on_error|If True do not display popup nor print warning of key errors :type silent_on_error: (bool)|
 |||
-| **return** | Union[Element, Error Element, None] Return value can be: <br>   * the Element that matches the supplied key if found <br>   * an Error Element if silent_on_error is False <br>   * None if silent_on_error True |
+| **return** | Return value can be: the Element that matches the supplied key if found; an Error Element if silent_on_error is False; None if silent_on_error True; <br>         :rtype: Union[Element, Error Element, None] |
 
 ### find_element_with_focus
 
@@ -14211,7 +14751,7 @@ Returns the Element that currently has focus as reported by tkinter. If no eleme
 
 |Name|Meaning|
 |---|---|
-| **return** | Union[Element, None] An Element if one has been found with focus or None if no element found |
+| **return** | An Element if one has been found with focus or None if no element found <br>         :rtype: Union[Element, None] |
 
 ### get_screen_dimensions
 
@@ -14221,7 +14761,7 @@ Get the screen dimensions.  NOTE - you must have a window already open for this 
 
 |Name|Meaning|
 |---|---|
-| **return** | Union[Tuple[None, None], Tuple[width, height]] Tuple containing width and height of screen in pixels |
+| **return** | Tuple containing width and height of screen in pixels <br>         :rtype: Union[Tuple[None, None], Tuple[width, height]] |
 
 ### get_screen_size
 
@@ -14272,9 +14812,9 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|rows|List[List[Elements]] Your entire layout|
+|rows|Your entire layout :type rows: List[List[Elements]]|
 |||
-| **return** | (Window} self so that you can chain method calls |
+| **return** | self so that you can chain method calls <br>         :rtype: (Window) |
 
 ### load_from_disk
 
@@ -14288,7 +14828,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|filename|(str) Pickle Filename to load|
+|filename|Pickle Filename to load :type filename: (str)|
 
 ### maximize
 
@@ -14320,8 +14860,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|x|(int) x coordinate in pixels|
-|y|(int) y coordinate in pixels|
+|x|x coordinate in pixels :type x: (int)|
+|y|y coordinate in pixels :type y: (int)|
 
 ### normal
 
@@ -14338,17 +14878,20 @@ Pass in a timeout (in milliseconds) to wait for a maximum of timeout millisecond
 if no other GUI events happen first.
 
 ```
-read(timeout=None, timeout_key="__TIMEOUT__")
+read(timeout=None,
+    timeout_key="__TIMEOUT__",
+    close=False)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|timeout|(int) Milliseconds to wait until the Read will return IF no other GUI events happen first|
-|timeout_key|(Any) The value that will be returned from the call if the timer expired|
+|timeout|Milliseconds to wait until the Read will return IF no other GUI events happen first :type timeout: (int)|
+|timeout_key|The value that will be returned from the call if the timer expired :type timeout_key: (Any)|
+|close|if True the window will be closed prior to returning :type close: (bool)|
 |||
-| **return** | Tuple[(Any), Union[Dict[Any:Any]], List[Any], None] (event, values) <br>  (event or timeout_key or None, Dictionary of values or List of values from all elements in the Window) |
+| **return** | (event, values) <br>         :rtype: Tuple[(Any), Union[Dict[Any:Any]], List[Any], None] |
 
 ### reappear
 
@@ -14368,7 +14911,7 @@ Without this call your changes to a Window will not be visible to the user until
 
 |Name|Meaning|
 |---|---|
-| **return** | (Window) `self` so that method calls can be easily "chained" |
+| **return** | `self` so that method calls can be easily "chained" <br>         :rtype: (Window) |
 
 ### save_to_disk
 
@@ -14383,7 +14926,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|filename|(str) Filename to save the values to in pickled form|
+|filename|Filename to save the values to in pickled form :type filename: (str)|
 
 ### send_to_back
 
@@ -14405,14 +14948,16 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|alpha|(float) 0 to 1. 0 is completely transparent. 1 is completely visible and solid (can't see through)|
+|alpha|0 to 1. 0 is completely transparent. 1 is completely visible and solid (can't see through) :type alpha: (float)|
 
 ### set_icon
 
-Sets the icon that is shown on the title bar and on the task bar.  Can pass in:
-* a filename which must be a .ICO icon file for windows
-* a bytes object
-* a BASE64 encoded file held in a variable
+Changes the icon that is shown on the title bar and on the task bar.
+NOTE - The file type is IMPORTANT and depends on the OS!
+Can pass in:
+* filename which must be a .ICO icon file for windows, PNG file for Linux
+* bytes object
+* BASE64 encoded file held in a variable
 
 ```
 set_icon(icon=None, pngbase64=None)
@@ -14422,8 +14967,8 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|icon|(str) Filename or bytes object|
-|pngbase64|(str) Base64 encoded GIF or PNG file|
+|icon|Filename or bytes object :type icon: (str)|
+|pngbase64|Base64 encoded image :type pngbase64: (str)|
 
 ### set_transparent_color
 
@@ -14437,7 +14982,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|color|(str) Color string that defines the transparent color|
+|color|Color string that defines the transparent color :type color: (str)|
 
 ### size
 
@@ -14447,7 +14992,7 @@ Return the current size of the window in pixels
 
 |Name|Meaning|
 |---|---|
-| **return** | Tuple[(int), (int)] the (width, height) of the window |
+| **return** | (width, height) of the window <br>         :rtype: Tuple[(int), (int)] |
 
 ### un_hide
 
@@ -15382,7 +15927,7 @@ Show a scrolled Popup window containing the user's text that was supplied.  Use 
 want, just like a print statement.
 
 ```
-ScrolledTextBox(args,
+ScrolledTextBox(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -15575,7 +16120,7 @@ Parameter Descriptions:
 ## Debug Window Output
 
 ```
-easy_print(args,
+easy_print(args=*<1 or N object>,
     size=(None, None),
     end=None,
     sep=None,
@@ -15610,7 +16155,7 @@ easy_print_close()
 ```
 
 ```
-eprint(args,
+eprint(args=*<1 or N object>,
     size=(None, None),
     end=None,
     sep=None,
@@ -15641,7 +16186,7 @@ Parameter Descriptions:
 |do_not_reroute_stdout|(Default = True)|
 
 ```
-sgprint(args,
+sgprint(args=*<1 or N object>,
     size=(None, None),
     end=None,
     sep=None,
@@ -15676,7 +16221,7 @@ sgprint_close()
 ```
 
 ```
-EasyPrint(args,
+EasyPrint(args=*<1 or N object>,
     size=(None, None),
     end=None,
     sep=None,
@@ -15711,7 +16256,7 @@ EasyPrintClose()
 ```
 
 ```
-Print(args,
+Print(args=*<1 or N object>,
     size=(None, None),
     end=None,
     sep=None,
@@ -15752,7 +16297,7 @@ OneLineProgressMeter(title,
     current_value,
     max_value,
     key,
-    args,
+    args=*<1 or N object>,
     orientation="v",
     bar_color=(None, None),
     button_color=None,
@@ -15776,6 +16321,10 @@ Parameter Descriptions:
 |size|Tuple[int, int] (w,h) w=characters-wide, h=rows-high (Default value = DEFAULT_PROGRESS_BAR_SIZE)|
 |border_width|width of border around element|
 |grab_anywhere|If True can grab anywhere to move the window (Default = False)|
+|||
+| **return** | (bool) True if updated successfully. False if user closed the meter with the X or Cancel button |
+
+Cancels and closes a previously created One Line Progress Meter window
 
 ```
 OneLineProgressMeterCancel(key)
@@ -15785,14 +16334,14 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|Used with window.FindElement and with return values to uniquely identify this element|
+|key|Key used when meter was created|
 
 ```
 one_line_progress_meter(title,
     current_value,
     max_value,
     key,
-    args,
+    args=*<1 or N object>,
     orientation="v",
     bar_color=(None, None),
     button_color=None,
@@ -15816,6 +16365,10 @@ Parameter Descriptions:
 |size|Tuple[int, int] (w,h) w=characters-wide, h=rows-high (Default value = DEFAULT_PROGRESS_BAR_SIZE)|
 |border_width|width of border around element|
 |grab_anywhere|If True can grab anywhere to move the window (Default = False)|
+|||
+| **return** | (bool) True if updated successfully. False if user closed the meter with the X or Cancel button |
+
+Cancels and closes a previously created One Line Progress Meter window
 
 ```
 one_line_progress_meter_cancel(key)
@@ -15825,7 +16378,7 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|key|Used with window.FindElement and with return values to uniquely identify this element|
+|key|Key used when meter was created|
 
 ## Popup Functions
 
@@ -15833,7 +16386,7 @@ Popup - Display a popup Window with as many parms as you wish to include.  This 
 "print" statement.  It's also great for "pausing" your program's flow until the user can read some error messages.
 
 ```
-Popup(args,
+Popup(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -15856,24 +16409,24 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|*args|(Any) Variable number of your arguments. Load up the call with stuff to see!|
-|title|(str) Optional title for the window. If none provided, the first arg will be used instead.|
-|button_color|Tuple[str, str] Color of the buttons shown (text color, button color)|
-|background_color|(str) Window's background color|
-|text_color|(str) text color|
-|button_type|(enum) NOT USER SET! Determines which pre-defined buttons will be shown (Default value = POPUP_BUTTONS_OK). There are many Popup functions and they call Popup, changing this parameter to get the desired effect.|
-|auto_close|(bool) If True the window will automatically close|
-|auto_close_duration|(int) time in seconds to keep window open before closing it automatically|
-|custom_text|Union[Tuple[str, str], str] A string or pair of strings that contain the text to display on the buttons|
-|non_blocking|(bool) If True then will immediately return from the function without waiting for the user's input.|
-|icon|Union[str, bytes] icon to display on the window. Same format as a Window call|
-|line_width|(int) Width of lines in characters. Defaults to MESSAGE_BOX_LINE_WIDTH|
-|font|Union[str, tuple(font name, size, modifiers) specifies the font family, size, etc|
-|no_titlebar|(bool) If True will not show the frame around the window and the titlebar across the top|
-|grab_anywhere|(bool) If True can grab anywhere to move the window. If no_titlebar is True, grab_anywhere should likely be enabled too|
-|location|Tuple[int, int] Location on screen to display the top left corner of window. Defaults to window centered on screen|
+|*args|Variable number of your arguments. Load up the call with stuff to see! :type *args: (Any)|
+|title|Optional title for the window. If none provided, the first arg will be used instead. :type title: (str)|
+|button_color|Color of the buttons shown (text color, button color) :type button_color: Tuple[str, str]|
+|background_color|Window's background color :type background_color: (str)|
+|text_color|text color :type text_color: (str)|
+|button_type|NOT USER SET! Determines which pre-defined buttons will be shown (Default value = POPUP_BUTTONS_OK). There are many Popup functions and they call Popup, changing this parameter to get the desired effect. :type button_type: (enum)|
+|auto_close|If True the window will automatically close :type auto_close: (bool)|
+|auto_close_duration|time in seconds to keep window open before closing it automatically :type auto_close_duration: (int)|
+|custom_text|A string or pair of strings that contain the text to display on the buttons :type custom_text: Union[Tuple[str, str], str]|
+|non_blocking|If True then will immediately return from the function without waiting for the user's input. :type non_blocking: (bool)|
+|icon|icon to display on the window. Same format as a Window call :type icon: Union[str, bytes]|
+|line_width|Width of lines in characters. Defaults to MESSAGE_BOX_LINE_WIDTH :type line_width: (int)|
+|font|specifies the font family, size, etc :type font: Union[str, tuple(font name, size, modifiers]|
+|no_titlebar|If True will not show the frame around the window and the titlebar across the top :type no_titlebar: (bool)|
+|grab_anywhere|If True can grab anywhere to move the window. If no_titlebar is True, grab_anywhere should likely be enabled too :type grab_anywhere: (bool)|
+|location|Location on screen to display the top left corner of window. Defaults to window centered on screen :type location: Tuple[int, int]|
 |||
-| **return** | Union[str, None] Returns text of the button that was pressed.  None will be returned if user closed window with X |
+| **return** | Returns text of the button that was pressed.  None will be returned if user closed window with X <br>     :rtype: Union[str, None] |
 
 Show animation one frame at a time.  This function has its own internal clocking meaning you can call it at any frequency
  and the rate the frames of video is shown remains constant.  Maybe your frames update every 30 ms but your
@@ -15915,7 +16468,7 @@ Parameter Descriptions:
 Display a Popup without a titlebar.   Enables grab anywhere so you can move it
 
 ```
-PopupAnnoying(args,
+PopupAnnoying(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -15954,7 +16507,7 @@ Parameter Descriptions:
 Popup that closes itself after some time period
 
 ```
-PopupAutoClose(args,
+PopupAutoClose(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -15995,7 +16548,7 @@ Parameter Descriptions:
 Display Popup with "cancelled" button text
 
 ```
-PopupCancel(args,
+PopupCancel(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -16034,7 +16587,7 @@ Parameter Descriptions:
 Popup with colored button and 'Error' as button text
 
 ```
-PopupError(args,
+PopupError(args=*<1 or N object>,
     title=None,
     button_color=(None, None),
     background_color=None,
@@ -16185,27 +16738,27 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|message|(str) message displayed to user|
-|title|(str) Window title|
-|default_text|(str) default value to put into input area|
-|password_char|(str) character to be shown instead of actually typed characters|
-|size|Tuple[int, int] (width, height) of the InputText Element|
-|button_color|Tuple[str, str] Color of the button (text, background)|
-|background_color|(str) background color of the entire window|
-|text_color|(str) color of the message text|
-|icon|Union[bytes, str] filename or base64 string to be used for the window's icon|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|no_titlebar|(bool) If True no titlebar will be shown|
-|grab_anywhere|(bool) If True can click and drag anywhere in the window to move the window|
-|keep_on_top|(bool) If True the window will remain above all current windows|
-|location|Tuyple[int, int] (x,y) Location on screen to display the upper left corner of window|
+|message|(str) message displayed to user :type message: (str)|
+|title|(str) Window title :type title: (str)|
+|default_text|(str) default value to put into input area :type default_text: (str)|
+|password_char|(str) character to be shown instead of actually typed characters :type password_char: (str)|
+|size|(width, height) of the InputText Element :type size: Tuple[int, int]|
+|button_color|Color of the button (text, background) :type button_color: Tuple[str, str]|
+|background_color|(str) background color of the entire window :type background_color: (str)|
+|text_color|(str) color of the message text :type text_color: (str)|
+|icon|filename or base64 string to be used for the window's icon :type icon: Union[bytes, str]|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|no_titlebar|(bool) If True no titlebar will be shown :type no_titlebar: (bool)|
+|grab_anywhere|(bool) If True can click and drag anywhere in the window to move the window :type grab_anywhere: (bool)|
+|keep_on_top|(bool) If True the window will remain above all current windows :type keep_on_top: (bool)|
+|location|(x,y) Location on screen to display the upper left corner of window :type location: Tuple[int, int]|
 |||
-| **return** | Union[str, None] Text entered or None if window was closed or cancel button clicked |
+| **return** | Text entered or None if window was closed or cancel button clicked <br>     :rtype: Union[str, None] |
 
 Display a Popup without a titlebar.   Enables grab anywhere so you can move it
 
 ```
-PopupNoBorder(args,
+PopupNoBorder(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -16244,7 +16797,7 @@ Parameter Descriptions:
 Show a Popup but without any buttons
 
 ```
-PopupNoButtons(args,
+PopupNoButtons(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -16283,7 +16836,7 @@ Parameter Descriptions:
 Display a Popup without a titlebar.   Enables grab anywhere so you can move it
 
 ```
-PopupNoFrame(args,
+PopupNoFrame(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -16322,7 +16875,7 @@ Parameter Descriptions:
 Display a Popup without a titlebar.   Enables grab anywhere so you can move it
 
 ```
-PopupNoTitlebar(args,
+PopupNoTitlebar(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -16361,7 +16914,7 @@ Parameter Descriptions:
 Show Popup window and immediately return (does not block)
 
 ```
-PopupNoWait(args,
+PopupNoWait(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -16402,7 +16955,7 @@ Parameter Descriptions:
 Show Popup window and immediately return (does not block)
 
 ```
-PopupNonBlocking(args,
+PopupNonBlocking(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -16443,7 +16996,7 @@ Parameter Descriptions:
 Display Popup with OK button only
 
 ```
-PopupOK(args,
+PopupOK(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -16482,7 +17035,7 @@ Parameter Descriptions:
 Display popup with OK and Cancel buttons
 
 ```
-PopupOKCancel(args,
+PopupOKCancel(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -16523,7 +17076,7 @@ Parameter Descriptions:
 Show Popup box that doesn't block and closes itself
 
 ```
-PopupQuick(args,
+PopupQuick(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -16564,7 +17117,7 @@ Parameter Descriptions:
 Show Popup window with no titlebar, doesn't block, and auto closes itself.
 
 ```
-PopupQuickMessage(args,
+PopupQuickMessage(args=*<1 or N object>,
     title=None,
     button_type=5,
     button_color=None,
@@ -16606,7 +17159,7 @@ Show a scrolled Popup window containing the user's text that was supplied.  Use 
 want, just like a print statement.
 
 ```
-PopupScrolled(args,
+PopupScrolled(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -16642,7 +17195,7 @@ Parameter Descriptions:
 Popup that closes itself after some time period
 
 ```
-PopupTimed(args,
+PopupTimed(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -16683,7 +17236,7 @@ Parameter Descriptions:
 Display Popup with Yes and No buttons
 
 ```
-PopupYesNo(args,
+PopupYesNo(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -16727,7 +17280,7 @@ Popup - Display a popup Window with as many parms as you wish to include.  This 
 "print" statement.  It's also great for "pausing" your program's flow until the user can read some error messages.
 
 ```
-popup(args,
+popup(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -16750,24 +17303,24 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|*args|(Any) Variable number of your arguments. Load up the call with stuff to see!|
-|title|(str) Optional title for the window. If none provided, the first arg will be used instead.|
-|button_color|Tuple[str, str] Color of the buttons shown (text color, button color)|
-|background_color|(str) Window's background color|
-|text_color|(str) text color|
-|button_type|(enum) NOT USER SET! Determines which pre-defined buttons will be shown (Default value = POPUP_BUTTONS_OK). There are many Popup functions and they call Popup, changing this parameter to get the desired effect.|
-|auto_close|(bool) If True the window will automatically close|
-|auto_close_duration|(int) time in seconds to keep window open before closing it automatically|
-|custom_text|Union[Tuple[str, str], str] A string or pair of strings that contain the text to display on the buttons|
-|non_blocking|(bool) If True then will immediately return from the function without waiting for the user's input.|
-|icon|Union[str, bytes] icon to display on the window. Same format as a Window call|
-|line_width|(int) Width of lines in characters. Defaults to MESSAGE_BOX_LINE_WIDTH|
-|font|Union[str, tuple(font name, size, modifiers) specifies the font family, size, etc|
-|no_titlebar|(bool) If True will not show the frame around the window and the titlebar across the top|
-|grab_anywhere|(bool) If True can grab anywhere to move the window. If no_titlebar is True, grab_anywhere should likely be enabled too|
-|location|Tuple[int, int] Location on screen to display the top left corner of window. Defaults to window centered on screen|
+|*args|Variable number of your arguments. Load up the call with stuff to see! :type *args: (Any)|
+|title|Optional title for the window. If none provided, the first arg will be used instead. :type title: (str)|
+|button_color|Color of the buttons shown (text color, button color) :type button_color: Tuple[str, str]|
+|background_color|Window's background color :type background_color: (str)|
+|text_color|text color :type text_color: (str)|
+|button_type|NOT USER SET! Determines which pre-defined buttons will be shown (Default value = POPUP_BUTTONS_OK). There are many Popup functions and they call Popup, changing this parameter to get the desired effect. :type button_type: (enum)|
+|auto_close|If True the window will automatically close :type auto_close: (bool)|
+|auto_close_duration|time in seconds to keep window open before closing it automatically :type auto_close_duration: (int)|
+|custom_text|A string or pair of strings that contain the text to display on the buttons :type custom_text: Union[Tuple[str, str], str]|
+|non_blocking|If True then will immediately return from the function without waiting for the user's input. :type non_blocking: (bool)|
+|icon|icon to display on the window. Same format as a Window call :type icon: Union[str, bytes]|
+|line_width|Width of lines in characters. Defaults to MESSAGE_BOX_LINE_WIDTH :type line_width: (int)|
+|font|specifies the font family, size, etc :type font: Union[str, tuple(font name, size, modifiers]|
+|no_titlebar|If True will not show the frame around the window and the titlebar across the top :type no_titlebar: (bool)|
+|grab_anywhere|If True can grab anywhere to move the window. If no_titlebar is True, grab_anywhere should likely be enabled too :type grab_anywhere: (bool)|
+|location|Location on screen to display the top left corner of window. Defaults to window centered on screen :type location: Tuple[int, int]|
 |||
-| **return** | Union[str, None] Returns text of the button that was pressed.  None will be returned if user closed window with X |
+| **return** | Returns text of the button that was pressed.  None will be returned if user closed window with X <br>     :rtype: Union[str, None] |
 
 Show animation one frame at a time.  This function has its own internal clocking meaning you can call it at any frequency
  and the rate the frames of video is shown remains constant.  Maybe your frames update every 30 ms but your
@@ -16809,7 +17362,7 @@ Parameter Descriptions:
 Display a Popup without a titlebar.   Enables grab anywhere so you can move it
 
 ```
-popup_annoying(args,
+popup_annoying(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -16848,7 +17401,7 @@ Parameter Descriptions:
 Popup that closes itself after some time period
 
 ```
-popup_auto_close(args,
+popup_auto_close(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -16889,7 +17442,7 @@ Parameter Descriptions:
 Display Popup with "cancelled" button text
 
 ```
-popup_cancel(args,
+popup_cancel(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -16928,7 +17481,7 @@ Parameter Descriptions:
 Popup with colored button and 'Error' as button text
 
 ```
-popup_error(args,
+popup_error(args=*<1 or N object>,
     title=None,
     button_color=(None, None),
     background_color=None,
@@ -17079,27 +17632,27 @@ Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|message|(str) message displayed to user|
-|title|(str) Window title|
-|default_text|(str) default value to put into input area|
-|password_char|(str) character to be shown instead of actually typed characters|
-|size|Tuple[int, int] (width, height) of the InputText Element|
-|button_color|Tuple[str, str] Color of the button (text, background)|
-|background_color|(str) background color of the entire window|
-|text_color|(str) color of the message text|
-|icon|Union[bytes, str] filename or base64 string to be used for the window's icon|
-|font|Union[str, Tuple[str, int]] specifies the font family, size, etc|
-|no_titlebar|(bool) If True no titlebar will be shown|
-|grab_anywhere|(bool) If True can click and drag anywhere in the window to move the window|
-|keep_on_top|(bool) If True the window will remain above all current windows|
-|location|Tuyple[int, int] (x,y) Location on screen to display the upper left corner of window|
+|message|(str) message displayed to user :type message: (str)|
+|title|(str) Window title :type title: (str)|
+|default_text|(str) default value to put into input area :type default_text: (str)|
+|password_char|(str) character to be shown instead of actually typed characters :type password_char: (str)|
+|size|(width, height) of the InputText Element :type size: Tuple[int, int]|
+|button_color|Color of the button (text, background) :type button_color: Tuple[str, str]|
+|background_color|(str) background color of the entire window :type background_color: (str)|
+|text_color|(str) color of the message text :type text_color: (str)|
+|icon|filename or base64 string to be used for the window's icon :type icon: Union[bytes, str]|
+|font|specifies the font family, size, etc :type font: Union[str, Tuple[str, int]]|
+|no_titlebar|(bool) If True no titlebar will be shown :type no_titlebar: (bool)|
+|grab_anywhere|(bool) If True can click and drag anywhere in the window to move the window :type grab_anywhere: (bool)|
+|keep_on_top|(bool) If True the window will remain above all current windows :type keep_on_top: (bool)|
+|location|(x,y) Location on screen to display the upper left corner of window :type location: Tuple[int, int]|
 |||
-| **return** | Union[str, None] Text entered or None if window was closed or cancel button clicked |
+| **return** | Text entered or None if window was closed or cancel button clicked <br>     :rtype: Union[str, None] |
 
 Display a Popup without a titlebar.   Enables grab anywhere so you can move it
 
 ```
-popup_no_border(args,
+popup_no_border(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -17138,7 +17691,7 @@ Parameter Descriptions:
 Show a Popup but without any buttons
 
 ```
-popup_no_buttons(args,
+popup_no_buttons(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -17177,7 +17730,7 @@ Parameter Descriptions:
 Display a Popup without a titlebar.   Enables grab anywhere so you can move it
 
 ```
-popup_no_frame(args,
+popup_no_frame(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -17216,7 +17769,7 @@ Parameter Descriptions:
 Display a Popup without a titlebar.   Enables grab anywhere so you can move it
 
 ```
-popup_no_titlebar(args,
+popup_no_titlebar(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -17255,7 +17808,7 @@ Parameter Descriptions:
 Show Popup window and immediately return (does not block)
 
 ```
-popup_no_wait(args,
+popup_no_wait(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -17296,7 +17849,7 @@ Parameter Descriptions:
 Show Popup window and immediately return (does not block)
 
 ```
-popup_non_blocking(args,
+popup_non_blocking(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -17337,7 +17890,7 @@ Parameter Descriptions:
 Display Popup with OK button only
 
 ```
-popup_ok(args,
+popup_ok(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -17376,7 +17929,7 @@ Parameter Descriptions:
 Display popup with OK and Cancel buttons
 
 ```
-popup_ok_cancel(args,
+popup_ok_cancel(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -17417,7 +17970,7 @@ Parameter Descriptions:
 Show Popup box that doesn't block and closes itself
 
 ```
-popup_quick(args,
+popup_quick(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -17458,7 +18011,7 @@ Parameter Descriptions:
 Show Popup window with no titlebar, doesn't block, and auto closes itself.
 
 ```
-popup_quick_message(args,
+popup_quick_message(args=*<1 or N object>,
     title=None,
     button_type=5,
     button_color=None,
@@ -17500,7 +18053,7 @@ Show a scrolled Popup window containing the user's text that was supplied.  Use 
 want, just like a print statement.
 
 ```
-popup_scrolled(args,
+popup_scrolled(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -17536,7 +18089,7 @@ Parameter Descriptions:
 Popup that closes itself after some time period
 
 ```
-popup_timed(args,
+popup_timed(args=*<1 or N object>,
     title=None,
     button_type=0,
     button_color=None,
@@ -17577,7 +18130,7 @@ Parameter Descriptions:
 Display Popup with Yes and No buttons
 
 ```
-popup_yes_no(args,
+popup_yes_no(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -17756,34 +18309,32 @@ Parameter Descriptions:
 Shows the smaller "popout" window.  Default location is the upper right corner of your screen
 
 ```
-show_debugger_popout_window(location=(None, None), args)
+show_debugger_popout_window(location=(None, None), args=*<1 or N object>)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|location|Tuple[int, int] Locations (x,y) on the screen to place upper left corner of the window|
-|*args|Not used|
+|location|Locations (x,y) on the screen to place upper left corner of the window :type location: Tuple[int, int]|
 
 Shows the large main debugger window
 
 ```
-show_debugger_window(location=(None, None), args)
+show_debugger_window(location=(None, None), args=*<1 or N object>)
 ```
 
 Parameter Descriptions:
 
 |Name|Meaning|
 |---|---|
-|location|Tuple[int, int] Locations (x,y) on the screen to place upper left corner of the window|
-|*args|Not used|
+|location|Locations (x,y) on the screen to place upper left corner of the window :ttype location: Tuple[int, int]|
 
 Show a scrolled Popup window containing the user's text that was supplied.  Use with as many items to print as you
 want, just like a print statement.
 
 ```
-sprint(args,
+sprint(args=*<1 or N object>,
     title=None,
     button_color=None,
     background_color=None,
@@ -17839,28 +18390,48 @@ Parameter Descriptions:
 |||
 | **return** | (str) the currently selected theme |
 
-Returns the background color specified by the current color theme
+Sets/Returns the background color currently in use
+Used for Windows and containers (Column, Frame, Tab) and tables
 
 ```
-theme_background_color() -> (str) - color string of the background color defined by current theme
+theme_background_color(color=None) -> (str) - color string of the background color currently in use
 ```
 
-Returns the button color specified by the current color theme
+Sets/Returns the border width currently in use
+Used by non ttk elements at the moment
 
 ```
-theme_button_color() -> Tuple[str, str] - TUPLE with color strings of the button color defined by current theme (button text color, button background color)
+theme_border_width(border_width=None) -> (int) - border width currently in use
 ```
 
-Returns the input element background color specified by the current color theme
+Sets/Returns the button color currently in use
 
 ```
-theme_input_background_color() -> (str) - color string of the input element background color defined by current theme
+theme_button_color(color=None) -> Tuple[str, str] - TUPLE with color strings of the button color currently in use (button text color, button background color)
 ```
 
-Returns the input element text color specified by the current color theme
+Sets/Returns the background color currently in use for all elements except containers
 
 ```
-theme_input_text_color() -> (str) - color string of the input element text color defined by current theme
+theme_element_background_color(color=None) -> (str) - color string of the element background color currently in use
+```
+
+Sets/Returns the text color used by elements that have text as part of their display (Tables, Trees and Sliders)
+
+```
+theme_element_text_color(color=None) -> (str) - color string currently in use
+```
+
+Sets/Returns the input element background color currently in use
+
+```
+theme_input_background_color(color=None) -> (str) - color string of the input element background color currently in use
+```
+
+Sets/Returns the input element entry color (not the text but the thing that's displaying the text)
+
+```
+theme_input_text_color(color=None) -> (str) - color string of the input element color currently in use
 ```
 
 Returns a sorted list of the currently available color themes
@@ -17881,10 +18452,40 @@ Parameter Descriptions:
 |---|---|
 |columns|(int) number of themes in a single row|
 
-Returns the text color specified by the current color theme
+Sets/Returns the progress meter border width currently in use
 
 ```
-theme_text_color() -> (str) - color string of the text color defined by current theme
+theme_progress_bar_border_width(border_width=None) -> (int) - border width currently in use
+```
+
+Sets/Returns the progress bar colors by the current color theme
+
+```
+theme_progress_bar_color(color=None) -> Tuple[str, str] - TUPLE with color strings of the ProgressBar color currently in use(button text color, button background color)
+```
+
+Sets/Returns the slider border width currently in use
+
+```
+theme_slider_border_width(border_width=None) -> (int) - border width currently in use
+```
+
+Sets/Returns the slider color (used for sliders)
+
+```
+theme_slider_color(color=None) -> (str) - color string of the slider color currently in use
+```
+
+Sets/Returns the text color currently in use
+
+```
+theme_text_color(color=None) -> (str) - color string of the text color currently in use
+```
+
+Sets/Returns the background color for text elements
+
+```
+theme_text_element_background_color(color=None) -> (str) - color string of the text background color currently in use
 ```
 
 ## Old Themes (Look and Feel) - Replaced by theme()
@@ -19247,6 +19848,87 @@ Table and Tree header colors, expanded Graph methods
 		* Uses similar algorithm as Tabs - Input Text background and text colors are used
 * Spin element - fixed bug that showed "None" if default value is "None"
 * Test Harness sets incorrect look and feel on purpose so a random one is chosen
+
+## 4.14.0 PySimpleGUI 23-Dec-2019
+
+THEMES!
+
+* theme is replacing change_look_and_feel. The old calls will still be usable however
+* LOTS of new theme functions.  Search for "theme_" to find them in this documentation.  There's a section discussing themes too
+* "Dark Blue 3" is the default theme now.  All windows will be colored using this theme unless the user sets another one
+* Removed the code that forced Macs to use gray
+* New element.set_cursor - can now set a cursor for any of the elements.  Pass in a cursor string and cursor will appear when mouse over widget
+* Combo - enable setting to any value, not just those in the list
+* Combo - changed how initial value is set
+* Can change the font on tabs by setting font parameter in TabGroup
+* Table heading font now defaults correctly
+* Tree heading font now defaults correctly
+* Renamed DebugWin to _DebugWin to discourage use
+
+## 4.15.0 PySimpleGUI 08-Jan-2020
+
+Dynamic Window Layouts!  Extend your layouts with `Window.extend_layout`
+Lots of fixes
+
+* Window.extend_layout
+* Graph.change_coordinates - realtime change of coordinate systems for the Graph element
+* theme_text_element_background_color - new function to expose this setting
+* Radio & Checkbox colors changed to be ligher/darker than background
+* Progress bar - allow updates of value > max value
+* Output element does deletes now so that cleanup works. Can use in multiple windows as a result
+* DrawArc (draw_arc) - New width / line width parameter
+* RGB does more error checking, converts types
+* More descriptive errors for find element	
+* popup_error used interally now sets keep on top
+* Element Re-use wording changed so that it's clear the element is the problem not the layout when re-use detected
+* Window.Close (Window.close) - fix for not immediately seeing the window disappear on Linux when clicking "X"
+* Window.BringToFront (bring_to_front) - on Windows needed to use topmost to bring window to front insteade of lift
+* Multiline Scrollbar - removed the scrollbar color. It doesn't work on Windows so keeping consistent
+* Changed how Debug Windows are created.  Uses finalize now instead of the read non-blocking
+* Fix for Debug Window being closed by X causing main window to also close
+* Changed all "black" and "white" in the Look and Feel table to #000000 and #FFFFFF
+* Added new color processing functions for internal use (hsl and hsv related)
+* popup - extended the automatic wrapping capabilities to messages containing \n
+* Test harness uses a nicer colors for event, value print outs.
+* _timeit decorator for timing functions
+
+## 4.15.1 PySimpleGUI 09-Jan-2020
+
+Quick patch to remove change to popup
+
+## 4.15.2 PySimpleGUI 15-Jan-2020
+
+Quick patch to remove f-string for 3.5 compat.
+
+## 4.16.0 PySimpleGUI 08-Jan-2020
+
+The "LONG time coming" release.  System Tray, Read with close + loads more changes
+Note - there is a known problem with the built-in debugger created when the new read with close was added
+
+* System Tray - Simulates the System Tray feature currently in PySimpleGUIWx and PySimpleGUIQt. All calls are the same. The icon is located just above the system tray (bottom right corner)
+* Window.read - NEW close parameter will close the window for you after the read completes. Can make a single line window using this
+* Window.element_list - Returns a list of all elements in the window
+* Element.unbind - can remove a previously created binding
+* Element.set_size - retries using "length" if "height" setting fails
+* Listbox.update - select_mode parameter added
+* Listbox.update - no longer selects the first entry when all values are changed
+* Listbox.get - new. use to get the current values.  Will be the same as the read return dictionary
+* Checkbox.update - added ability to change background and text colors.  Uses the same combuted checkbox background color (may remove)
+* Multiline.update - fix for when no value is specified
+* Multiline - Check for None when creating. Ignores None rather than converting to string
+* Text.update - added changing value to string. Assumed caller was passing in string previously.
+* Text Element - justification can be specified with a single character. l=left, r=right, c=center. Previously had to fully spell out
+* Input Element - justification can be specified with a single character. l=left, r=right, c=center. Previously had to fully spell out
+* StatusBar Element - justification can be specified with a single character. l=left, r=right, c=center. Previously had to fully spell out
+* Image Element - can specify no image when creating.  Previously gave a warning and required filename = '' to indicate nothing set
+* Table Element - justification can be specified as an "l" or "r" instead of full word left/right
+* Tree Element - justification can be specified as an "l" or "r" instead of full word left/right
+* Graph.draw_point - changed to using 1/2 the size rather than size. Set width = 0 so no outline will be drawn
+* Graph.draw_polygon - new drawing method!  Can now draw polygons that fill
+* Layout error checking and reporting added for - Frame, Tab, TabGroup, Column, Window
+* Menu - Ability to set the font for the menu items
+* Debug window - fix for problem closing using the "Quit" button
+* print_to_element - print-like call that can be used to output to a Multiline element as if it is an Output element
 
 ### Upcoming
 
