@@ -188,7 +188,7 @@ After adding the `text_color` parameter, this is our new resulting window:
 
 ![The simple window](/docs/images/for_readme/Example2-3.jpg "The simple window.")
 
-The parameters available for each element are documented in both the [call reference documentation](http://calls.PySimpleGUI.org) as well as the docstrings. PySimpleGUI has extensive documentation to help you understand all of the options available to you. If you lookup the `update` method for the `Text` element, you'll find this definition for the call:
+The parameters available for each element are documented in both the [call reference documentation](https://docs.pysimplegui.com/call_reference/) as well as the docstrings. PySimpleGUI has extensive documentation to help you understand all of the options available to you. If you lookup the `update` method for the `Text` element, you'll find this definition for the call:
 
 ![The simple window](/docs/images/for_readme/TextUpdate.jpg "The simple window.")
 
@@ -523,7 +523,7 @@ The theme changed colors of the background, text, input background, input text, 
 
 Want to share your PySimpleGUI program with friends and family that don't have Python installed on their computer? Try the GUI front-end for PyInstaller that you'll find in the [psgcompiler](https://github.com/PySimpleGUI/psgcompiler) project.
 
-![](https://raw.githubusercontent.com/PySimpleGUI/psgcompiler/main/screenshot_for_readme/psgcompiler_screenshot.jpg?token=ALAGMY3Z33WHFX3RTFXEZ73BTEUPO)
+![](images/for_docs/psgcompiler.jpg)
 
 <hr>
 
@@ -533,7 +533,7 @@ Your first stop should be the [documentation](http://www.PySimpleGUI.org) and [d
 
 Be sure and install the Demo Browser (instructions in the Cookbook) so that you can search and run the 100s of demo programs.
 
-![](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/Project_Browser_Main_Window_Explained.jpg)
+![](images/for_cookbook/Project_Browser_Main_Window_Explained.jpg)
 
 If you still have a question or need help... no problem... help is available to you, at no cost. Simply [file an Issue](http://Issues.PySimpleGUI.org) on the PySimpleGUI GitHub repo and you'll get help.
 
@@ -565,7 +565,7 @@ This version of the PySimpleGUI readme wouldn't have come together without the h
 
 The more than 4,000 GitHub repos that use PySimpleGUI are owed a "Thank You" as well, for it is _you_ that has been the inspiration that fuels this project's engine.
 
-The overseas users that post on Twitter overnight are the spark that starts the day's work on PySimpleGUI. They've been a source of positive energy that gets the development engine started and ready to run every day. As a token of appreciation, this readme file has been translated into [Japanese](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/readme.ja.md).
+The overseas users that post on Twitter overnight are the spark that starts the day's work on PySimpleGUI. They've been a source of positive energy that gets the development engine started and ready to run every day. As a token of appreciation, this readme file has been translated into Japanese.
 
 PySimpleGUI users have been the best user community an Open Source developer could hope for. I've never seen expressions of gratitude and joy like PySimpleGUI users show on a daily basis.
 

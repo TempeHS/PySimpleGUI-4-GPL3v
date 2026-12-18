@@ -328,7 +328,7 @@ window.Element('-OUTPUT-')
 
 ### Element Operations
 
-Once you lookup an element, the most often performed operation is `update`.  There are other element methods you can call such as `set_tooltip()`.  You'll find the list of operations available for each element in the [call summary](https://pysimplegui.readthedocs.io/en/latest/#element-and-function-call-reference) at the end of the main documentation.
+Once you lookup an element, the most often performed operation is `update`.  There are other element methods you can call such as `set_tooltip()`.  You'll find the list of operations available for each element in the [call summary](https://docs.pysimplegui.com/call_reference/) at the end of the main documentation.
 
 To call any of these other methods, you do the element lookup, then add on the call such as this call to `set_tooltip`.
 
@@ -493,7 +493,7 @@ Follow these instructions to download the repo and demos:
 
 * Go to http://www.PySimpleGUI.com (the PySimpleGUI GitHub)
 * Download the repo as a ZIP file
-![download](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/download_demos.jpg)
+![download](images/for_cookbook/download_demos.jpg)
 * Unzip the downloaded zip and place the folder `DemoPrograms` somewhere on your local disk drive that you have write access
 
 ## Setup the Demo Browser
@@ -504,7 +504,7 @@ Once you've got your Demo Programs folder set up on your local computer:
 
 When you first run the Demo Browser, it will probably look something like this:
 
-![download](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/Project%20Browser%20First%20Run.jpg)
+![download](images/for_cookbook/Project_Browser_Main_Window.jpg)
 
 
 To change the settings:
@@ -514,13 +514,13 @@ To change the settings:
 
 Click the "Settings" button. You'll see a window like this one:
 
-![download](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/Demo%20Browser%20Settings.jpg)
+![download](images/for_cookbook/Project_Browser_Settings_Window.jpg)
 
 I've changed the theme to be "DarkGrey13" and checked "Use Advanced Interface".  I know a number of users like "Dark Themes" so let's use a "dark grey 13" theme for this recipe and enable the advanced features.
 
 After clicking OK the window changes to:
 
-![download](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/Project%20Broser%20Advanced%20Mode.jpg)
+![download](images/for_cookbook/Project_Browser_In_Use.jpg)
 
 
 
@@ -551,7 +551,7 @@ NOTE - if you want to be able to use the Edit button to open to a specific line 
 
 These are some of the important part of the window that are not as obvious as other parts.
 
-![download](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/Project_Browser_Main_Window_Explained.jpg)
+![download](images/for_cookbook/Project_Browser_Main_Window_Explained.jpg)
 
 ## Verbose Mode
 
@@ -563,16 +563,16 @@ The best way to use the Verbose feature is to perform the search with it turned 
 
 In this example, I've searched for the demos that use the `Graph` element.  Searching for "sg.Image(" will return the demos that make this element.
 
-![download](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/Project%20Broswer%20Only%20First%20Match.jpg)
+![download](images/for_cookbook/Project_Browser_In_Use.jpg)
 
 If I then uncheck the "Show onlyu first match in file" then I can see when multiple matches are found in a file.
 
-![download](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/Project%20Broswer%20Multiple%20Matches.jpg)
+![download](images/for_cookbook/Project_Browser_In_Use.jpg)
 
 
 In verbose mode and all matches are shown, when a file is selected from the list and the "Edit" button is clicked, then another window will show you the list of lines that matched and allows you to click on the line to be taken to.  Selecting a line will open your editor to that line.
 
-![download](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/Project%20Broswer%20Multiple%20Matches%20-%20Choose%20which%20to%20edit.jpg)
+![download](images/for_cookbook/Project_Browser_Main_Window.jpg)
 
 NOTE - this feature is 99% complete!  The lines shwon in the "Open Editor" window don't yet show the code that is contained on each of those lines.  Comoing VERY SOON!
 
@@ -2264,7 +2264,7 @@ There is an entire set of API calls now available to you in PySimpleGUI to help 
 
 Please check out the demo programs as there are numerous demos that have calls to the settings APIs.
 
-There is also a [section in the main documentation](https://pysimplegui.readthedocs.io/en/latest/#user-settings-api) about these APIs.   They are detailed in the call reference as well.
+There is also a [section in the main documentation](https://docs.pysimplegui.com/documentation/module/user_settings/) about these APIs.   They are detailed in the call reference as well.
 
 The basics are that in your layout or before your layout, you'll read your settings.  If your program changes any settings, they will immediately be saved to your settings file.  You never have to worry about loading or saving the settings file.  It happens automatically.  Just start calling the get and set calls if using the "function interface".
 
@@ -3523,7 +3523,7 @@ This program also runs on PySimpleGUIWeb really well.  Change the import to PySi
 # Recipe - Button Graphics (Media Player)      
 Buttons can have PNG of GIF images on them.  This Media Player recipe requires 4 images in order to function correctly.  The background is set to the same color as the button background so that they blend together.      
       
-![media player](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/media_player.jpg)      
+![media player](images/for_cookbook/media_player.jpg)
       
 
 ```python
@@ -3589,7 +3589,7 @@ MediaPlayerGUI()
 
 This program will run commands and display the output in an Output Element.  There are numerous Demo Programs that show how to lauch subprocesses manually rather than using the newer Exec APIs.
       
-![script_launcher](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/script_launcher.jpg)     
+![script_launcher](images/for_cookbook/script_launcher.jpg)
 
 
 ```python   
@@ -3709,7 +3709,7 @@ A standard non-blocking GUI with lots of inputs.
 Perhaps you don't want all the statistics that the EasyProgressMeter provides and want to create your own progress bar. Use this recipe to do just that.      
       
       
-![script_launcher](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/prog_bar.jpg)     
+![script_launcher](images/for_cookbook/prog_bar.jpg)
  
       
       
@@ -3799,7 +3799,7 @@ This Recipe has a number of concepts.
 * Displaying results using a Text element - Note: be sure and set the size to a large enough value
       
       
-![math_game](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/math_game.jpg)   
+![math_game](images/for_cookbook/math_game.jpg)
       
 ```python     
 import PySimpleGUI as sg
@@ -3834,7 +3834,7 @@ while True:
 # Recipe - One Element Updating Another - Compound Elements
 
       
-![compound](https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_cookbook/compound_element.jpg)   
+![compound](images/for_cookbook/compound_element.jpg)
 
 You can easily build "compound elements" in a single like of code.  This recipe shows you how to add a numeric value onto a slider.
 

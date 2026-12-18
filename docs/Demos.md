@@ -151,7 +151,7 @@
 ## [Demo_Control_Panel_Button_Grid.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Control_Panel_Button_Grid.py)
 <img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Control_Panel_Button_Grid1.jpg" style="width:400px;">
 
-## [Demo_Conways_Game_of_Life.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Conways_Game_of_Life.py)
+## Demo_Conways_Game_of_Life.py
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Conways_Game_of_Life.mp4" width=400> </video>
 
 ## [Demo_Crossword_Puzzle.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Crossword_Puzzle.py)
@@ -223,7 +223,7 @@
 ## [Demo_Desktop_Widget_Days_Counter.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Desktop_Widget_Days_Counter.py)
 <img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Desktop_Widget_Days_Counter.jpg" style="width:400px;">
 
-## [Demo_Desktop_Widget_Days_Until_Date.pyw](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Desktop_Widget_Days_Until_Date.pyw)
+## Demo_Desktop_Widget_Days_Until_Date.pyw
 <img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Desktop_Widget_Days_Until_Date.jpg" style="width:400px;">
 
 ## [Demo_Desktop_Widget_Digital_Picture_Frame.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Desktop_Widget_Digital_Picture_Frame.py)
@@ -235,7 +235,7 @@
 ## [Demo_Desktop_Widget_Drive_Usage_Gauges.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Desktop_Widget_Drive_Usage_Gauges.py)
 <img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Desktop_Widget_Drive_Usage_Gauges.jpg" style="width:400px;">
 
-## [Demo_Desktop_Widget_FedEx_Package_Tracking.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Desktop_Widget_FedEx_Package_Tracking.py)
+## Demo_Desktop_Widget_FedEx_Package_Tracking.py
 <img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Desktop_Widget_FedEx_Package_Tracking.jpg" style="width:400px;">
 
 ## [Demo_Desktop_Widget_Launcher_Bar.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Desktop_Widget_Launcher_Bar.py)
@@ -481,10 +481,10 @@
 ## [Demo_Main_Control_Test_Panel.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Main_Control_Test_Panel.py)
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Main_Control_Test_Panel.mp4" width=400> </video>
 
-## [Demo_Make_Windows_Shortcut.pyw](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Make_Windows_Shortcut.pyw)
+## Demo_Make_Windows_Shortcut.pyw
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Make_Windows_Shortcut.mp4" width=400> </video>
 
-## [Demo_Matplotlib.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Matplotlib.py)
+## Demo_Matplotlib.py
 <img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Matplotlib.jpg" style="width:400px;">
 
 ## [Demo_Matplotlib_Animated.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Matplotlib_Animated.py)
@@ -526,7 +526,7 @@
 ## [Demo_Media_Player.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Media_Player.py)
 <img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Media_Player.jpg" style="width:400px;">
 
-## [Demo_Media_Player_VLC_Based.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Media_Player_VLC_Based.py)
+## [Demo_Media_Player_VLC_Based.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Media_Player.py)
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Media_Player_VLC_Based.mp4" width=400> </video>
 
 ## [Demo_Menubar_Custom.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Menubar_Custom.py)
@@ -565,7 +565,7 @@
 ## [Demo_Multithreaded_Different_Threads.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Different_Threads.py)
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Multithreaded_Different_Threads.mp4" width=400> </video>
 
-## [Demo_Multithreaded_Logging.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Logging.py)
+## Demo_Multithreaded_Logging.py
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Multithreaded_Logging.mp4" width=400> </video>
 
 ## [Demo_Multithreaded_Long_Shell_Operation_Animated.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Multithreaded_Long_Shell_Operation_Animated.py)
@@ -643,10 +643,10 @@
 ## [Demo_PIL_Color_Picker.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_PIL_Color_Picker.py)
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_PIL_Color_Picker.mp4" width=400> </video>
 
-## [Demo_PIL_Rounded_Rectangle_Buttons.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_PIL_Rounded_Rectangle_Buttons.py)
+## Demo_PIL_Rounded_Rectangle_Buttons.py
 <img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_PIL_Rounded_Rectangle_Buttons.jpg" style="width:400px;">
 
-## [Demo_PIL_Toggle_Button.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_PIL_Toggle_Button.py)
+## Demo_PIL_Toggle_Button.py
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_PIL_Toggle_Button.mp4" width=400> </video>
 
 ## [Demo_PIL_Use.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_PIL_Use.py)
@@ -658,7 +658,7 @@
 ## [Demo_PNG_Viewer.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_PNG_Viewer.py)
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_PNG_Viewer.mp4" width=400> </video>
 
-## [Demo_Pong.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Pong.py)
+## Demo_Pong.py
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Pong.mp4" width=400> </video>
 
 ## [Demo_Pong_Multiple_Platforms.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Pong_Multiple_Platforms.py)
@@ -691,7 +691,7 @@
 ## [Demo_PyCharm_Self_Edit.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_PyCharm_Self_Edit.py)
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_PyCharm_Self_Edit.mp4" width=400> </video>
 
-## [Demo_pyfiglet.pyw](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_pyfiglet.pyw)
+## Demo_pyfiglet.pyw
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_pyfiglet.mp4" width=400> </video>
 
 ## [Demo_PyGame_Integration.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_PyGame_Integration.py)
@@ -850,7 +850,7 @@
 ## [Demo_Unicode_Characters.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Unicode_Characters.py)
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Unicode_Characters.mp4" width=400> </video>
 
-## [Demo_Uno_Card_Game.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_Uno_Card_Game.py)
+## Demo_Uno_Card_Game.py
 <video autoplay loop muted playsinline src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI-Screenshots/main/DemoScreenshots/Demo_Uno_Card_Game.mp4" width=400> </video>
 
 ## [Demo_User_Settings.py](https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_User_Settings.py)
