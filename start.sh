@@ -10,6 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 bash .devcontainer/desktop.sh
 export DISPLAY=:99
+export PYTHONPATH="$PWD/lib${PYTHONPATH:+:$PYTHONPATH}"
 
 target="${1:-DemoPrograms/Browser_START_HERE_Demo_Programs_Browser.py}"
 [[ -f "$target" ]] || { echo "File not found: $target"; exit 1; }

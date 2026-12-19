@@ -208,7 +208,7 @@ bash start.sh
 
 Then open the **Ports** tab, find port **6080 (noVNC GUI Desktop)** and click the globe icon. The GUI desktop opens in a browser tab with the Demo Browser running. See [Getting the PySimpleGUI Demo Programs](cookbook.md#getting-the-pysimplegui-demo-programs) in the Cookbook for details, including running on your own computer.
 
-How the GUI desktop works in a Codespace is explained in [HOW_IT_WORKS.md](../HOW_IT_WORKS.md).
+How to use the GUI desktop to build and test your own programs in a Codespace is explained in [Codespaces GUI Desktop](codespaces.md).
 
 ![The simple window](images/for_readme/demo_loader.jpg "The simple window.")
 
