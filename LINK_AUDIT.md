@@ -3,7 +3,7 @@
 Audit date: 2026-12-19. This covers every link and embedded image in the five Markdown files:
 `docs/readme.md`, `docs/cookbook.md`, `docs/Demos.md`, `docs/call reference.md` and `DemoPrograms/readme.md`.
 
-**Result:** all 751 links that point inside the repo now resolve, anchors included, and none are broken.
+**Result:** all 815 links that point inside the repo now resolve, anchors included, and none are broken.
 All remote screenshots used by the docs are now stored in the repo, and the videos were converted to GIF.
 31 external URLs remain, and you've approved keeping them (see Section 3). None are images. Most are web links that need a content decision; 3 are code samples or placeholders. Each is listed in [Section 3](#3-work-still-required-needs-your-decision-or-new-content).
 
@@ -63,7 +63,7 @@ All remote screenshots used by the docs are now stored in the repo, and the vide
 - Logo is now local.
 
 ### How it was verified
-- A script resolved every relative link and image (URL-decoded, relative to the file it's in) and checked each `#anchor` against GitHub-style heading slugs. The result was **751 OK and 0 broken**. I also fed it known-bad links to confirm it catches missing files and anchors.
+- A script resolved every relative link and image (URL-decoded, relative to the file it's in) and checked each `#anchor` against GitHub-style heading slugs. The result was **751 OK and 0 broken**; after the gallery additions in 3.11 it is **815 OK and 0 broken**. I also fed it known-bad links to confirm it catches missing files and anchors.
 - Every downloaded file was checked to be a real image or video (5 GIF, 65 JPEG, 45 PNG, 61 MP4), not an error page. No existing file was overwritten.
 - Before the media was downloaded, the then-remaining 211 external URLs were tested. All currently respond, except `icons.iconarchive.com/…Letter-X-icon.png` (404).
 - No `.py` file, image or other non-Markdown file was changed. The edits were exact-string replacements that fail if anything doesn't match.
@@ -103,7 +103,11 @@ cookbook 1016 (savedelete.com), 1018 (Bing search), 1021 (iconarchive, **404**).
 All 71 are now in `docs/images/for_cookbook/`. The only remaining items are in the section "The GitHub Issue Technique" (lines 817, 828, 834), which teaches how to embed GitHub-hosted images: line 817 is a code sample and 834 is a placeholder (`YourLinkToYourImage.jpg`). Either leave this section as it is or delete it, since this fork doesn't use that technique.
 
 ### 3.7 Demos.md screenshots — ✅ DONE
-All local. The videos were converted to GIF (see section 2), and the 7 orphan entries were deleted.
+All local. The videos were converted to GIF (see section 2).
+
+The 7 "orphan" entries were deleted, but 4 of them were later **restored under the correct heading**. Their screenshots showed demos that are in the repo under slightly different names: `Demo_Emoji_Toolbar_PIL.py`, `Demo_Matplotlib_Image_Elem_Spetrogram_Animated.py` and `…_Threaded.py` (the filename is misspelled upstream), and `Demo_System_Tray_Icon_psgtray_No_Window.py`. Their media was downloaded again, and the 2 videos were converted to GIF. The other 3 (`Demo_Graph_Elem_Image_Viewer`, `…_No_PIL`, `Demo_OpenCV_Webcam_Simple`) have no demo in the repo and stay deleted.
+
+43 entries still used `style="width:400px;"`, which GitHub strips. They now use `width="400"` like the rest.
 
 ### 3.8 Instructions written for the original project — ✅ DONE
 - Cookbook: "Downloading the PySimpleGUI Demo Programs" (which said `pip install psgdemos` or download the upstream ZIP) is now "Getting the PySimpleGUI Demo Programs", with Codespace (`bash start.sh` + port 6080) and own-computer instructions. The intro now links to the recipe.
@@ -115,10 +119,18 @@ The sentence was removed. The credit to @okajun35 for helping with the Japanese 
 
 ### 3.10 Screenshots retaken — ✅ DONE
 These were retaken in the new Codespace desktop: `Demo_Desktop_Widget_CPU_Dashboard`, `…_CPU_Grid_Of_Gauges`, `…_CPU_Top_Processes`, `…_psutil_Dashboard`, `…_Weather` (now its setup window, because it needs an API key) and `Demo_Machine_Learning` (now the real front-end window). A pulsing CPU load was run during the captures so the graphs show activity.
-`Demo_Media_Player.png` was retaken too, but it still shows blank buttons. That's how the demo itself looks: its buttons have no images, and the text is the same colour as the background. Fixing it would mean changing `DemoPrograms/Demo_Media_Player.py`. In the same way, the Top Processes widget lists every process at 0.00% on Linux; that's the demo's own behaviour.
+Two demos were also **fixed in code** and then retaken:
+- `DemoPrograms/Demo_Media_Player.py`: the buttons had no images, and their text was the same colour as the background, so they were invisible. They now use the PNGs in `docs/images/ButtonGraphics/`, found relative to the script, and the text is readable on the light background.
+- `DemoPrograms/Demo_Desktop_Widget_CPU_Top_Processes.py`: every process showed 0.00%. Same-name processes overwrote each other; the busiest process was always deleted (it assumed Windows' idle process was first); values were divided by 10; and a lazy iterator was passed between threads. It now measures in the background thread, adds up same-name processes, skips the idle process by name, and shows each process as a % of the whole machine, matching the total.
 
-### 3.11 Optional
-43 screenshots in `docs/images/for_demo_screenshots/` aren't referenced anywhere, e.g. `Demo_All_Widgets`, `Demo_HowDoI`, `Demo_Timer`, `Demo_LED_Clock_Weather`. They could be given entries in `Demos.md`.
+### 3.11 Unused screenshots — ✅ DONE
+55 files in `docs/images/for_demo_screenshots/` weren't referenced anywhere. Each one was viewed and compared with the demo code (window titles and layout):
+- **Added to `Demos.md` (27 files, 31 new entries; the gallery now has 322 entries):** `Demo_Chatterbot` and `Demo_Chatterbot_With_TTS` (both use the With_TTS image, since they share the same windows), `Demo_Cursors` (from `Demo_Cursor_Changed_To_Hand.gif`, renamed), `Demo_Debugger_ImWatchingYou`, `Demo_Design_Pattern_Multiple_Windows_OLD METHOD`, `Demo_Design_Patterns`, `Demo_Desktop_Widget_Timer_Using_Window_Timers` (from `Demo_Timer.png`, renamed), `Demo_Email_Send`, `Demo_GitHub_File_Copier`, `Demo_GoodColors_2`, `Demo_Graph_Ball_Game`, `Demo_Graph_pymunk_2D_Graphics` (cropped from 1918 px wide to the window), `Demo_HowDoI`, `Demo_IP_Address_Entry`, `Demo_Image_Viewer_Thumbnails`, `Demo_Keyboard_ENTER_Presses_Button`, `Demo_Layout_Generation`, `Demo_Machine_Learning`, `Demo_Matplotlib_Grid_of_Graphs_Using_PIL`, `Demo_OpenCV_Webcam_Minimal`, `Demo_Pi_LEDs`, `Demo_Reddit_Search`, `Demo_Save_Window_As_Image`, `Demo_Script_Parameters`, `Demo_Stdout`, `Demo_User_Settings_Remember_Input_and_Combo` and `Demo_Youtube-dl_Frontend`. The animated `Demo_Button_Toggle.gif` was added to the existing Button_Toggle entry, plus the 4 restored entries from 3.7.
+- **Deleted (28 files):**
+  - No matching demo in the repo: `Demo_All_Widgets`, `Demo_Change_Submits_InputText`, `Demo_Color`, `Demo_Desktop_Widget_RAM_Used` and `ping.png` (`ping.py` is a helper module).
+  - Duplicates, where the demo already has a better gallery image: `Demo_Pi_Robotics` (= Buttons_Realtime), `Demo_Cursor_Changed_To_Hand.png` (a still frame of the GIF), `Demo_Chatterbot.png`, `Demo_Conways_Game_of_Life.png`, the old `.gif` captures of `Desktop_Widget_CPU_Dashboard/Gauge/Grid_Of_Gauges/Square/Top_Processes/Timer/psutil_Dashboard`, `Demo_Event_Binding.png`, `Demo_Graph_Noise.png`, `Demo_Multithreaded_Different_Threads.png`, `Demo_Pong.png` and `Demo_PyGame_Snake_Game.png`.
+  - Blank or not useful: `Demo_Desktop_Widget_Email_Notification` ("Reading…" on an empty window), `Demo_Graph_Elem_Image_Album` (only the folder prompt), `Demo_Graph_Element` (an empty black canvas), `Demo_Graph_pymunk_Desktop_Balls` (the button bar only, without the balls), `Demo_LED_Clock_Weather` (no data and cluttered with desktop icons; its DarkSky API is shut down), `Demo_PyCharm_Launcher` (a solid black square) and `Demo_Ping_Line_Graph` (an empty graph).
+- Afterwards, no file in `docs/images/for_demo_screenshots/` is unreferenced.
 
 ---
 
@@ -132,5 +144,6 @@ These were retaken in the new Codespace desktop: `Demo_Desktop_Widget_CPU_Dashbo
 | 4 | Replace the icon-search paragraph | Content | Small |
 | 5 | ~~Store 71 cookbook screenshots locally~~ | ✅ Done | — |
 | 6 | ~~Store 106 demo screenshots locally, delete 7 orphan entries, convert the videos to GIF~~ | ✅ Done | — |
+| 6a | ~~Unused screenshots: add 31 gallery entries, delete 28 files~~ | ✅ Done | — |
 | 7 | ~~Rewrite the "download demos" instructions for this fork~~ | ✅ Done | — |
 | 8 | ~~Retake the poor screenshots~~ | ✅ Done | — |
