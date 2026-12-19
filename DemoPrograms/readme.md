@@ -19,27 +19,15 @@ The best way to work with these demos is to use the Demo Program Browser.   This
 
 It will enable you to run the programs or launch your editor / IDE to edit them.
 
-### Installing from GitHub
+### Running the Demo Browser
 
-You'll find installation instructions in the Cookbook.  It is the first Recipe in the Cookbook.  The instructions are detailed with many screenshots.
+The Demo Programs and the Demo Browser are already in this folder, and PySimpleGUI is in [`../lib`](../lib/). There's nothing to download or install.
 
-### Installation Using Pip
+In a GitHub Codespace, run `bash start.sh` from the top folder of the repo, then open port **6080 (noVNC GUI Desktop)** from the **Ports** tab to see the desktop.
 
-There are a few ways to get these programs on your system.  One of the simplest is to use `pip`:
+On your own computer, run `python Browser_START_HERE_Demo_Programs_Browser.py` from inside this folder. Always run demos from inside this folder, because they load PySimpleGUI from `../lib`.
 
-`pip install psgdemos`
-
-Or if on Linux / Mac (that uses `pip3`
-
-
-`pip3 install psgdemos`
-
-This will install `psgdemos` from PyPI which includes the Demo Browser and all of these Demo Program source files.
-
-To invoke the demo browser after installing using pip, type:
-`psgdemos` 
-
-from the command line and you'll be shown the Demo Browser
+The [Cookbook](../docs/cookbook.md#getting-the-pysimplegui-demo-programs) has more details and screenshots.
 
 
 ## Coding Conventions
@@ -74,9 +62,7 @@ from matplotlib import use
 import PySimpleGUIQt as sg; use('qt5agg')
 ```
 
-This indicates that the code can be run on either the tkinter or the Qt port.  To switch ports, uncomment the one you want to run on and comment out the others.
-
-There are Demo Programs folders under each of the ports folders in the GitHub.
+This indicates that the code can be run on either the tkinter or the Qt port.  To switch ports, uncomment the one you want to run on and comment out the others. This repo only includes the tkinter port, in [`../lib`](../lib/).
 
 
 ## Running Demos Online
