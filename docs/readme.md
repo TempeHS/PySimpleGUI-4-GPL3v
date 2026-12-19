@@ -2,7 +2,7 @@
 > THIS IS THE LAST GPL VERSION OF PySimpleGUI
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Logo%20with%20text%20for%20GitHub%20Top.png" alt="User Interfaces for Humans">
+  <img src="images/for_readme/Logo%20with%20text%20for%20GitHub%20Top.png" alt="User Interfaces for Humans">
   <h2 align="center">User Interfaces for Humans<sup>TM</sup></h2>
 </p>
 
@@ -103,7 +103,7 @@ window.close()                                  # Part 5 - Close the Window
 
 The code produces this window
 
-![The simple window](/docs/images/for_readme/ex1-tkinter.jpg "The simple window.")
+![The simple window](images/for_readme/ex1-tkinter.jpg "The simple window.")
 
 <hr>
 
@@ -138,11 +138,11 @@ window.close()
 
 This is the window that Example 2 produces.
 
-![The simple window](/docs/images/for_readme/Example2-1.jpg "The simple window.")
+![The simple window](images/for_readme/Example2-1.jpg "The simple window.")
 
 And here's what it looks like after you enter a value into the Input field and click the Ok button.
 
-![The simple window](/docs/images/for_readme/Example2-2.jpg "The simple window.")
+![The simple window](images/for_readme/Example2-2.jpg "The simple window.")
 
 Let's take a quick look at some of the differences between this example and the one-shot window.
 
@@ -186,28 +186,31 @@ If we wanted the text to be yellow, then that can be accomplished by adding a `t
 
 After adding the `text_color` parameter, this is our new resulting window:
 
-![The simple window](/docs/images/for_readme/Example2-3.jpg "The simple window.")
+![The simple window](images/for_readme/Example2-3.jpg "The simple window.")
 
-The parameters available for each element are documented in both the [call reference documentation](https://docs.pysimplegui.com/call_reference/) as well as the docstrings. PySimpleGUI has extensive documentation to help you understand all of the options available to you. If you lookup the `update` method for the `Text` element, you'll find this definition for the call:
+The parameters available for each element are documented in both the [call reference documentation](call%20reference.md) as well as the docstrings. PySimpleGUI has extensive documentation to help you understand all of the options available to you. If you lookup the `update` method for the `Text` element, you'll find this definition for the call:
 
-![The simple window](/docs/images/for_readme/TextUpdate.jpg "The simple window.")
+![The simple window](images/for_readme/TextUpdate.jpg "The simple window.")
 
 As you can see several things can be changed for a `Text` element. The call reference documentation is a valuable resource that will make programming in PySimpleGUI, uhm, simple.
 
 <hr>
 
-## Jump Start! Get the Demo Programs & Demo Browser 🔎
+## Jump Start! Run the Demo Programs & Demo Browser 🔎
 
 The over 300 Demo Programs will give you a jump-start and provide many design patterns for you to learn how to use PySimpleGUI and how to integrate PySimpleGUI with other packages. By far the best way to experience these demos is using the Demo Browser. This tool enables you to search, edit and run the Demo Programs.
 
+The Demo Programs are already in this repo's [`DemoPrograms`](../DemoPrograms/) folder. In a GitHub Codespace, run:
+
 ```bash
-  pip install -r requirements_demo.txt
-  bash script.sh
+bash start.sh
 ```
 
-`psgdemos`
+Then open the **Ports** tab, find port **6080 (noVNC GUI Desktop)** and click the globe icon. The GUI desktop opens in a browser tab with the Demo Browser running. See [Getting the PySimpleGUI Demo Programs](cookbook.md#getting-the-pysimplegui-demo-programs) in the Cookbook for details, including running on your own computer.
 
-![The simple window](/docs/images/for_readme/demo_loader.jpg "The simple window.")
+How the GUI desktop works in a Codespace is explained in [HOW_IT_WORKS.md](../HOW_IT_WORKS.md).
+
+![The simple window](images/for_readme/demo_loader.jpg "The simple window.")
 
 ---
 
@@ -225,7 +228,7 @@ layout = [  [sg.Text('Row 1'), sg.Text("What's your name?")],
 
 Each row of this layout is a list of elements that will be displayed on that row in your window.
 
-![The simple window](/docs/images/for_readme/layout-with-rows.jpg "The simple window.")
+![The simple window](images/for_readme/layout-with-rows.jpg "The simple window.")
 
 Using lists to define your GUI has some huge advantages over how GUI programming is done using other frameworks. For example, you can use Python's list comprehension to create a grid of buttons in a single line of code.
 
@@ -241,7 +244,7 @@ event, values = sg.Window('List Comprehensions', layout).read(close=True)
 
 produces this window which has a 4 x 4 grid of buttons:
 
-![The simple window](/docs/images/for_readme/4x4grid.jpg "The simple window.")
+![The simple window](images/for_readme/4x4grid.jpg "The simple window.")
 
 Recall how "fun" is one of the goals of the project. It's fun to directly apply Python's powerful basic capabilities to GUI problems. Instead of pages of code to create a GUI, it's a few (or often 1) lines of code.
 
@@ -253,7 +256,7 @@ It's possible to condense a window's code down to a single line of code. The lay
 event, values = sg.Window('Window Title', [[sg.Text("What's your name?")],[sg.Input()],[sg.Button('Ok')]]).read(close=True)
 ```
 
-![The simple window](/docs/images/for_readme/ex1-tkinter.jpg "The simple window.")
+![The simple window](images/for_readme/ex1-tkinter.jpg "The simple window.")
 
 The same window is shown and returns the same values as the example showing the sections of a PySimpleGUI program. Being able to do so much with so little enables you to quickly and easily add GUIs to your Python code. If you want to display some data and get a choice from your user, it can be done in a line of code instead of a page of code.
 
@@ -318,13 +321,13 @@ sg.popup('You entered', filename)
 This code will display 2 popup windows. One to get the filename, which can be browsed to or pasted into the input box.
 
 <p align="center">
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/First_GUI1.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/First_GUI1.jpg"  alt="img" width="400px"></a>
+<a href="images/for_readme/First_GUI1.jpg"><img src="images/for_readme/First_GUI1.jpg"  alt="img" width="400px"></a>
 </p>
 
 The other window will output what is collected.
 
 <p align="center">
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/First_GUI2.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/First_GUI2.jpg"  alt="img" width="175px"></a>
+<a href="images/for_readme/First_GUI2.jpg"><img src="images/for_readme/First_GUI2.jpg"  alt="img" width="175px"></a>
 
 </p>
 
@@ -332,14 +335,14 @@ The other window will output what is collected.
 
 ## Rainmeter-Style Windows
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/RainmeterStyleWidgets.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/RainmeterStyleWidgets.jpg"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/RainmeterStyleWidgets.jpg"><img src="images/for_readme/RainmeterStyleWidgets.jpg"  alt="img" align="right" width="500px"></a>
 The default settings for GUI frameworks don't tend to produce the nicest looking windows. However, with some attention to detail, you can do several things to make windows look attractive. PySimpleGUI makes it easier to manipulate colors and features like removing the title bar. The result is windows that don't look like your typical tkinter windows.
 
 Here is an example of how you can create windows that don't look like your typical tkinter in windows. In this example, the windows have their titlebars removed. The result is windows that look much like those found when using Rainmeter, a desktop widget program.
 
 <br><br>
 You can easily set the transparency of a window as well. Here are more examples of desktop widgets in the same Rainmeter style. Some are dim appearing because they are semi-transparent.
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/semi-transparent.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/semi-transparent.jpg"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/semi-transparent.jpg"><img src="images/for_readme/semi-transparent.jpg"  alt="img" align="right" width="500px"></a>
 
 Both of these effects; removing the titlebar and making a window semi-transparent, are achieved by setting 2 parameters when creating the window. This is an example of how PySimpleGUI enables easy access to features. And because PySimpleGUI code is portable across the GUI frameworks, these same parameters work for the other ports such as Qt.
 
@@ -353,20 +356,20 @@ window = sg.Window('My window', layout, no_titlebar=True, alpha_channel=0.5)
 
 While not specifically written as a game development SDK, PySimpleGUI makes the development of some games quite easy.
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Chess.png"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Chess.png"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/Chess.png"><img src="images/for_readme/Chess.png"  alt="img" align="right" width="500px"></a>
 This Chess program not only plays chess, but it integrates with the Stockfish chess-playing AI.
 
 <br><br><br><br><br><br><br><br><br>
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Minesweeper.gif"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Minesweeper.gif"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/Minesweeper.gif"><img src="images/for_readme/Minesweeper.gif"  alt="img" align="right" width="500px"></a>
 Several variants of Minesweeper have been released by users.
 
 <br><br><br><br>
 <br><br><br><br><br>
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/minesweeper_israel_dryer.png"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/minesweeper_israel_dryer.png"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/minesweeper_israel_dryer.png"><img src="images/for_readme/minesweeper_israel_dryer.png"  alt="img" align="right" width="500px"></a>
 <br><br><br><br><br><br><br><br><br><br>
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Solitaire.gif"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Solitaire.gif"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/Solitaire.gif"><img src="images/for_readme/Solitaire.gif"  alt="img" align="right" width="500px"></a>
 <br><br>
 Card games work well with PySimpleGUI as manipulating images is simple when using the PySimpleGUI `Graph` element.
 
@@ -377,7 +380,7 @@ While not specifically written as a game development SDK, PySimpleGUI makes deve
 
 ## Media Capture and Playback
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/OpenCV.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/OpenCV.jpg"  alt="img" align="right" width="400px"></a>
+<a href="images/for_readme/OpenCV.jpg"><img src="images/for_readme/OpenCV.jpg"  alt="img" align="right" width="400px"></a>
 
 Capturing and displaying video from your webcam in a GUI is 4 lines of PySimpleGUI code. Even more impressive is that these 4 lines of code work with the tkinter, Qt, and Web ports. You can display your webcam, in realtime, in a browser using the same code that displays the image using tkinter.
 
@@ -388,7 +391,7 @@ Media playback, audio and video, can also be achieved using the VLC player. A de
 
 ## Artificial Intelligence
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/YOLO_GIF.gif"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/YOLO_GIF.gif"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/YOLO_GIF.gif"><img src="images/for_readme/YOLO_GIF.gif"  alt="img" align="right" width="500px"></a>
 
 AI and Python have long been a recognized superpower when the two are paired together. What's often missing however is a way for users to interact with these AI algorithms familiarly, using a GUI.
 
@@ -397,13 +400,13 @@ These YOLO demos are a great example of how a GUI can make a tremendous differen
 If you were tuning your YOLO demo using only the command line, you would need to set the parameters, once, when you launch the application, see how they perform, stop the application, change the parameters, and finally restart the application with the new parameters.
 <br><br><br><br>
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/YOLO%20Object%20Detection.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/YOLO%20Object%20Detection.jpg"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/YOLO%20Object%20Detection.jpg"><img src="images/for_readme/YOLO%20Object%20Detection.jpg"  alt="img" align="right" width="500px"></a>
 
 Contrast those steps against what can be done using a GUI. A GUI enables you to modify these parameters in real-time. You can immediately get feedback on how they are affecting the algorithm.
 
 <br><br><br><br><br>
 <br><br>
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Colorizer.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Colorizer.jpg"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/Colorizer.jpg"><img src="images/for_readme/Colorizer.jpg"  alt="img" align="right" width="500px"></a>
 
 There are SO many AI programs that have been published that are command-line driven. This in itself isn't a huge hurdle, but it's enough of a "pain in the ass" to type/paste the filename you want to colorize on the command line, run the program, then open the resulting output file in a file viewer.
 
@@ -415,7 +418,7 @@ The program/algorithm to do the colorization was freely available, ready to use.
 
 ## Graphing
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/CPU%20Cores%20Dashboard%202.gif"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/CPU%20Cores%20Dashboard%202.gif"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/CPU%20Cores%20Dashboard%202.gif"><img src="images/for_readme/CPU%20Cores%20Dashboard%202.gif"  alt="img" align="right" width="500px"></a>
 
 Displaying and interacting with data in a GUI is simple with PySimpleGUI. You have several options.
 
@@ -424,7 +427,7 @@ You can use the built-in drawing/graphing capabilities to produce custom graphs.
 <br><br>
 <br><br>
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Matplotlib.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Matplotlib.jpg"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/Matplotlib.jpg"><img src="images/for_readme/Matplotlib.jpg"  alt="img" align="right" width="500px"></a>
 
 Matplotlib is a popular choice with Python users. PySimpleGUI can enable you to embed Matplotlib graphs directly into your GUI window. You can even embed the interactive controls into your window if you want to retain the Matplotlib interactive features.
 
@@ -433,7 +436,7 @@ Matplotlib is a popular choice with Python users. PySimpleGUI can enable you to 
 <br><br>
 <br><br>
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Matplotlib2.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Matplotlib2.jpg"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/Matplotlib2.jpg"><img src="images/for_readme/Matplotlib2.jpg"  alt="img" align="right" width="500px"></a>
 Using PySimpleGUI's color themes, you can produce graphs that are a notch above default graphs that most people create in Matplotlib.
 
 <br><br>
@@ -448,7 +451,7 @@ Using PySimpleGUI's color themes, you can produce graphs that are a notch above 
 
 ## Front-ends
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/JumpCutter.png"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/JumpCutter.png"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/JumpCutter.png"><img src="images/for_readme/JumpCutter.png"  alt="img" align="right" width="500px"></a>
 
 The "GUI Gap" mentioned earlier can be easily solved using PySimpleGUI. You don't even need to have the source code to the program you wish to add a GUI onto. A "front-end" GUI is one that collects information that is then passed to a command-line application.
 
@@ -461,7 +464,7 @@ This example is a front-end for a program called "Jump Cutter". The parameters a
 
 ## Raspberry Pi
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Raspberry%20Pi.jpg"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Raspberry%20Pi.jpg"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/Raspberry%20Pi.jpg"><img src="images/for_readme/Raspberry%20Pi.jpg"  alt="img" align="right" width="500px"></a>
 
 Because PySimpleGUI is compatible back to Python 3.4, it is capable of creating a GUI for your Raspberry Pi projects. It works particularly well when paired with a touchscreen. You can also use PySimpleGUIWeb to control your Pi if it doesn't have a monitor attached.
 
@@ -474,14 +477,14 @@ Because PySimpleGUI is compatible back to Python 3.4, it is capable of creating 
 
 ## Easy Access to Advanced Features
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Customized%20Titlebar.gif"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Customized%20Titlebar.gif"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/Customized%20Titlebar.gif"><img src="images/for_readme/Customized%20Titlebar.gif"  alt="img" align="right" width="500px"></a>
 
 Because it's very easy to access many of the underlying GUI frameworks' features, it's possible to piece together capabilities to create applications that look nothing like those produced using the GUI framework directly.
 
 For example, it's not possible to change the color/look-and-feel of a titlebar using tkinter or the other GUI packages, but with PySimpleGUI it's easy to create windows that appear as if they have a custom titlebar.
 <br><br><br>
 
-<a href="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Desktop%20Bouncing%20Balls.gif"><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/Desktop%20Bouncing%20Balls.gif"  alt="img" align="right" width="500px"></a>
+<a href="images/for_readme/Desktop%20Bouncing%20Balls.gif"><img src="images/for_readme/Desktop%20Bouncing%20Balls.gif"  alt="img" align="right" width="500px"></a>
 
 Unbelievably, this window is using tkinter to achieve what appears to be something like a screensaver.
 
@@ -496,7 +499,7 @@ You can interact with everything on your desktop, clicking through a full-screen
 Tired of the default grey GUIs? PySimpleGUI makes it trivial for your window to look nice by making a single call to the `theme` function. There are over 150 different color themes available for you to choose:
 
 <p align="center">
-<a href=""><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/ThemePreview.jpg"  alt="img" width="900px"></a>
+<a href="images/for_readme/ThemePreview.jpg"><img src="images/for_readme/ThemePreview.jpg"  alt="img" width="900px"></a>
 </p>
 
 With most GUI frameworks, you must specify the color for every widget you create. PySimpleGUI takes this chore from you and will automatically color the Elements to match your chosen theme.
@@ -512,7 +515,7 @@ sg.theme('dark grey 9')
 This single line of code changes the window's appearance entirely:
 
 <p align="center">
-<a href=""><img src="https://raw.githubusercontent.com/PySimpleGUI/PySimpleGUI/master/images/for_readme/DarkGrey.jpg"  alt="img" width="400px"></a>
+<a href="images/for_readme/DarkGrey.jpg"><img src="images/for_readme/DarkGrey.jpg"  alt="img" width="400px"></a>
 </p>
 
 The theme changed colors of the background, text, input background, input text, and button colors. In other GUI packages, to change color schemes like this, you would need to specify the colors of each widget individually, requiring numerous changes to your code.
@@ -529,7 +532,7 @@ Want to share your PySimpleGUI program with friends and family that don't have P
 
 # Support 💪
 
-Your first stop should be the [documentation](http://www.PySimpleGUI.org) and [demo programs](http://Demos.PySimpleGUI.org).
+Your first stop should be the [documentation](http://www.PySimpleGUI.org) and [demo programs](../DemoPrograms/).
 
 Be sure and install the Demo Browser (instructions in the Cookbook) so that you can search and run the 100s of demo programs.
 
@@ -565,7 +568,7 @@ This version of the PySimpleGUI readme wouldn't have come together without the h
 
 The more than 4,000 GitHub repos that use PySimpleGUI are owed a "Thank You" as well, for it is _you_ that has been the inspiration that fuels this project's engine.
 
-The overseas users that post on Twitter overnight are the spark that starts the day's work on PySimpleGUI. They've been a source of positive energy that gets the development engine started and ready to run every day. As a token of appreciation, this readme file has been translated into Japanese.
+The overseas users that post on Twitter overnight are the spark that starts the day's work on PySimpleGUI. They've been a source of positive energy that gets the development engine started and ready to run every day.
 
 PySimpleGUI users have been the best user community an Open Source developer could hope for. I've never seen expressions of gratitude and joy like PySimpleGUI users show on a daily basis.
 
