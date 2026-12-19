@@ -20,12 +20,31 @@ import operator
 # global used to communicate with thread.
 g_interval = 1      # how often to poll for CPU usage
 
-def CPU_thread(window:sg.Window):
+# Names of "processes" that are really idle time (Windows reports this as a process)
+IDLE_PROCESS_NAMES = {'System Idle Process', 'Idle'}
 
+def CPU_thread(window:sg.Window):
+    """
+    Measures the total CPU and the CPU used by each process, then sends the results to the window.
+    psutil.process_iter() reuses the same Process objects between calls, so each proc.cpu_percent()
+    is the usage since the previous loop. (The very first reading of a process is always 0.0.)
+    """
+    num_cpus = psutil.cpu_count() or 1
     while True:
         cpu_percent = psutil.cpu_percent(interval=g_interval)
-        procs = psutil.process_iter()
-        window.write_event_value('-CPU UPDATE FROM THREAD-', (cpu_percent, procs))
+        top = {}
+        for proc in psutil.process_iter(['name']):
+            try:
+                name = proc.info['name'] or f'pid {proc.pid}'
+                if name in IDLE_PROCESS_NAMES:
+                    continue
+                # Per-process CPU can reach 100% per core, so divide by the number of cores
+                # to get a share of the whole machine (the same scale as the total shown above).
+                # Processes with the same name (e.g. several "python") are added together.
+                top[name] = top.get(name, 0.0) + proc.cpu_percent() / num_cpus
+            except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+                pass    # processes come and go... one may have gone, or we may not be allowed to read it
+        window.write_event_value('-CPU UPDATE FROM THREAD-', (cpu_percent, top))
 
 
 def main():
@@ -62,22 +81,10 @@ def main():
             elif event == 'Version':
                 sg.popup_scrolled(__file__, sg.get_versions(), keep_on_top=True, location=window.current_location())
             elif event == '-CPU UPDATE FROM THREAD-':                   # indicates data from the thread has arrived
-                cpu_percent, procs = values[event]                      # the thread sends a tuple
-                if procs:
-                    # --------- Create dictionary of top % CPU processes.  Format is name:cpu_percent --------
-                    top = {}
-                    for proc in procs:
-                        try:
-                            top[proc.name()] = proc.cpu_percent()
-                        except Exception as e:
-                            pass    # it's OK to get an exception here because processes come and go... one may have gone...
-                            # sg.Print('*** GOT Exception looping through procs ***', c='white on red', font='_ 18')
-                            # sg.Print('Exception = ', e, 'procs=', procs, 'proc', proc)
-
+                cpu_percent, top = values[event]                        # the thread sends a tuple: (total CPU %, {name: CPU %})
+                if top:
                     top_sorted = sorted(top.items(), key=operator.itemgetter(1), reverse=True)  # reverse sort to get highest CPU usage on top
-                    if top_sorted:
-                        top_sorted.pop(0)           # remove the idle process
-                    display_string =  '\n'.join([f'{cpu/10:2.2f} {proc:23}' for proc, cpu in top_sorted])
+                    display_string =  '\n'.join([f'{cpu:5.1f}% {proc:23}' for proc, cpu in top_sorted])
                     # --------- Display timer and proceses in window --------
                     window['-CPU PERCENT-'].update(f'CPU {cpu_percent}')
                     window['-PROCESSES-'].update(display_string)

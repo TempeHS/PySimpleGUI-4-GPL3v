@@ -35,7 +35,7 @@
 <img src="images/for_demo_screenshots/Demo_Buttons_Base64_Simple.png" width="400">
 
 ## [Demo_Buttons_Base64_Simple.py](../DemoPrograms/Demo_Buttons_Base64_Simple.py)
-<img src="images/for_demo_screenshots/Demo_Buttons_Base64_Simple1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Buttons_Base64_Simple1.jpg" width="400">
 
 ## [Demo_Buttons_Base64_User_Settings.py](../DemoPrograms/Demo_Buttons_Base64_User_Settings.py)
 <img src="images/for_demo_screenshots/Demo_Buttons_Base64_User_Settings.png" width="400">
@@ -65,28 +65,29 @@
 <img src="images/for_demo_screenshots/Demo_Button_Toggle.png" width="400">
 
 ## [Demo_Button_Toggle.py](../DemoPrograms/Demo_Button_Toggle.py)
-<img src="images/for_demo_screenshots/Demo_Button_Toggle1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Button_Toggle1.jpg" width="400">
+<img src="images/for_demo_screenshots/Demo_Button_Toggle.gif" width="400">
 
 ## [Demo_Button_Toggle2.py](../DemoPrograms/Demo_Button_Toggle2.py)
 <img src="images/for_demo_screenshots/Demo_Button_Toggle2.gif" width="400">
 
 ## [Demo_Button_Toggle_Simple_Graphic.py](../DemoPrograms/Demo_Button_Toggle_Simple_Graphic.py)
-<img src="images/for_demo_screenshots/Demo_Button_Toggle_Simple_Graphic.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Button_Toggle_Simple_Graphic.jpg" width="400">
 
 ## [Demo_Button_Toggle_Simple_Graphic.py](../DemoPrograms/Demo_Button_Toggle_Simple_Graphic.py)
-<img src="images/for_demo_screenshots/Demo_Button_Toggle_Simple_Graphic1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Button_Toggle_Simple_Graphic1.jpg" width="400">
 
 ## [Demo_Calendar.py](../DemoPrograms/Demo_Calendar.py)
 <img src="images/for_demo_screenshots/Demo_Calendar.png" width="400">
 
 ## [Demo_Calendar.py](../DemoPrograms/Demo_Calendar.py)
-<img src="images/for_demo_screenshots/Demo_Calendar1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Calendar1.jpg" width="400">
 
 ## [Demo_Canvas.py](../DemoPrograms/Demo_Canvas.py)
 <img src="images/for_demo_screenshots/Demo_Canvas.png" width="400">
 
 ## [Demo_Canvas.py](../DemoPrograms/Demo_Canvas.py)
-<img src="images/for_demo_screenshots/Demo_Canvas1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Canvas1.jpg" width="400">
 
 ## [Demo_Chat.py](../DemoPrograms/Demo_Chat.py)
 <img src="images/for_demo_screenshots/Demo_Chat.png" width="400">
@@ -94,17 +95,23 @@
 ## [Demo_Chat_With_History.py](../DemoPrograms/Demo_Chat_With_History.py)
 <img src="images/for_demo_screenshots/Demo_Chat_With_History.png" width="400">
 
+## [Demo_Chatterbot.py](../DemoPrograms/Demo_Chatterbot.py)
+<img src="images/for_demo_screenshots/Demo_Chatterbot_With_TTS.png" width="400">
+
+## [Demo_Chatterbot_With_TTS.py](../DemoPrograms/Demo_Chatterbot_With_TTS.py)
+<img src="images/for_demo_screenshots/Demo_Chatterbot_With_TTS.png" width="400">
+
 ## [Demo_Checkboxes_Custom.py](../DemoPrograms/Demo_Checkboxes_Custom.py)
-<img src="images/for_demo_screenshots/Demo_Checkboxes_Custom.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Checkboxes_Custom.jpg" width="400">
 
 ## [Demo_Class_Wrapper.py](../DemoPrograms/Demo_Class_Wrapper.py)
-<img src="images/for_demo_screenshots/Demo_Class_Wrapper.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Class_Wrapper.jpg" width="400">
 
 ## [Demo_Close_Attempted_Event.py](../DemoPrograms/Demo_Close_Attempted_Event.py)
-<img src="images/for_demo_screenshots/Demo_Close_Attempted_Event.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Close_Attempted_Event.jpg" width="400">
 
 ## [Demo_Close_Attempted_Event.py](../DemoPrograms/Demo_Close_Attempted_Event.py)
-<img src="images/for_demo_screenshots/Demo_Close_Attempted_Event1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Close_Attempted_Event1.jpg" width="400">
 
 ## [Demo_Color_Chooser_Custom.py](../DemoPrograms/Demo_Color_Chooser_Custom.py)
 <img src="images/for_demo_screenshots/Demo_Color_Chooser_Custom.png" width="400">
@@ -131,10 +138,10 @@
 <img src="images/for_demo_screenshots/Demo_Column_Elem_Swap_Entire_Window.png" width="400">
 
 ## [Demo_Column_Fixed_Size_Justified_Elements.py](../DemoPrograms/Demo_Column_Fixed_Size_Justified_Elements.py)
-<img src="images/for_demo_screenshots/Demo_Column_Fixed_Size_Justified_Elements.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Column_Fixed_Size_Justified_Elements.jpg" width="400">
 
 ## [Demo_Column_Fixed_Size_Justified_Elements.py](../DemoPrograms/Demo_Column_Fixed_Size_Justified_Elements.py)
-<img src="images/for_demo_screenshots/Demo_Column_Fixed_Size_Justified_Elements1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Column_Fixed_Size_Justified_Elements1.jpg" width="400">
 
 ## [Demo_Combo_Filechooser_With_History_And_Clear.py](../DemoPrograms/Demo_Combo_Filechooser_With_History_And_Clear.py)
 <img src="images/for_demo_screenshots/Demo_Combo_Filechooser_With_History_And_Clear.gif" width="400">
@@ -149,13 +156,16 @@
 <img src="images/for_demo_screenshots/Demo_Control_Panel_Button_Grid.png" width="400">
 
 ## [Demo_Control_Panel_Button_Grid.py](../DemoPrograms/Demo_Control_Panel_Button_Grid.py)
-<img src="images/for_demo_screenshots/Demo_Control_Panel_Button_Grid1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Control_Panel_Button_Grid1.jpg" width="400">
 
 ## [Demo_Conways_Game_of_Life.py](../DemoPrograms/Demo_Conways_Game_of_Life.py)
 <img src="images/for_demo_screenshots/Demo_Conways_Game_of_Life.gif" width="400">
 
 ## [Demo_Crossword_Puzzle.py](../DemoPrograms/Demo_Crossword_Puzzle.py)
 <img src="images/for_demo_screenshots/Demo_Crossword_Puzzle.png" width="400">
+
+## [Demo_Cursors.py](../DemoPrograms/Demo_Cursors.py)
+<img src="images/for_demo_screenshots/Demo_Cursors.gif" width="400">
 
 ## [Demo_Dashboard.py](../DemoPrograms/Demo_Dashboard.py)
 <img src="images/for_demo_screenshots/Demo_Dashboard.png" width="400">
@@ -165,6 +175,9 @@
 
 ## [Demo_Debugger_Built_Into_PSG.py](../DemoPrograms/Demo_Debugger_Built_Into_PSG.py)
 <img src="images/for_demo_screenshots/Demo_Debugger_Built_Into_PSG.png" width="400">
+
+## [Demo_Debugger_ImWatchingYou.py](../DemoPrograms/Demo_Debugger_ImWatchingYou.py)
+<img src="images/for_demo_screenshots/Demo_Debugger_ImWatchingYou.png" width="400">
 
 ## [Demo_Demo_Programs_Browser.py](../DemoPrograms/Demo_Demo_Programs_Browser.py)
 <img src="images/for_demo_screenshots/Demo_Demo_Programs_Browser.gif" width="400">
@@ -184,17 +197,23 @@
 ## [Demo_Design_Pattern_Multiple_Windows_Both_Visible.py](../DemoPrograms/Demo_Design_Pattern_Multiple_Windows_Both_Visible.py)
 <img src="images/for_demo_screenshots/Demo_Design_Pattern_Multiple_Windows_Both_Visible.png" width="400">
 
+## [Demo_Design_Pattern_Multiple_Windows_OLD METHOD.py](../DemoPrograms/Demo_Design_Pattern_Multiple_Windows_OLD%20METHOD.py)
+<img src="images/for_demo_screenshots/Demo_Design_Pattern_Multiple_Windows_OLD%20METHOD.png" width="400">
+
 ## [Demo_Design_Pattern_Persistent_Window.py](../DemoPrograms/Demo_Design_Pattern_Persistent_Window.py)
 <img src="images/for_demo_screenshots/Demo_Design_Pattern_Persistent_Window.png" width="400">
 
 ## [Demo_Design_Pattern_Save_Theme.py](../DemoPrograms/Demo_Design_Pattern_Save_Theme.py)
 <img src="images/for_demo_screenshots/Demo_Design_Pattern_Save_Theme.png" width="400">
 
+## [Demo_Design_Patterns.py](../DemoPrograms/Demo_Design_Patterns.py)
+<img src="images/for_demo_screenshots/Demo_Design_Patterns.png" width="400">
+
 ## [Demo_Desktop_Floating_Toolbar.py](../DemoPrograms/Demo_Desktop_Floating_Toolbar.py)
 <img src="images/for_demo_screenshots/Demo_Desktop_Floating_Toolbar.png" width="400">
 
 ## [Demo_Desktop_Widget_Count_To_A_Goal.py](../DemoPrograms/Demo_Desktop_Widget_Count_To_A_Goal.py)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Count_To_A_Goal.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Count_To_A_Goal.jpg" width="400">
 
 ## [Demo_Desktop_Widget_CPU_Dashboard.py](../DemoPrograms/Demo_Desktop_Widget_CPU_Dashboard.py)
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_CPU_Dashboard.png" width="400">
@@ -218,13 +237,13 @@
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_CPU_Utilization_Simple.png" width="400">
 
 ## [Demo_Desktop_Widget_Date.py](../DemoPrograms/Demo_Desktop_Widget_Date.py)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Date.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Date.jpg" width="400">
 
 ## [Demo_Desktop_Widget_Days_Counter.py](../DemoPrograms/Demo_Desktop_Widget_Days_Counter.py)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Days_Counter.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Days_Counter.jpg" width="400">
 
 ## [Demo_Desktop_Widget_Days_Until_Date.pyw](../DemoPrograms/Demo_Desktop_Widget_Days_Until_Date.pyw)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Days_Until_Date.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Days_Until_Date.jpg" width="400">
 
 ## [Demo_Desktop_Widget_Digital_Picture_Frame.py](../DemoPrograms/Demo_Desktop_Widget_Digital_Picture_Frame.py)
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_Digital_Picture_Frame.gif" width="400">
@@ -233,10 +252,10 @@
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_Drive_Usage.png" width="400">
 
 ## [Demo_Desktop_Widget_Drive_Usage_Gauges.py](../DemoPrograms/Demo_Desktop_Widget_Drive_Usage_Gauges.py)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Drive_Usage_Gauges.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Drive_Usage_Gauges.jpg" width="400">
 
 ## [Demo_Desktop_Widget_FedEx_Package_Tracking.py](../DemoPrograms/Demo_Desktop_Widget_FedEx_Package_Tracking.py)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_FedEx_Package_Tracking.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_FedEx_Package_Tracking.jpg" width="400">
 
 ## [Demo_Desktop_Widget_Launcher_Bar.py](../DemoPrograms/Demo_Desktop_Widget_Launcher_Bar.py)
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_Launcher_Bar.gif" width="400">
@@ -245,10 +264,10 @@
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_Manual_Counter.gif" width="400">
 
 ## [Demo_Desktop_Widget_Postit.py](../DemoPrograms/Demo_Desktop_Widget_Postit.py)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Postit.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Postit.jpg" width="400">
 
 ## [Demo_Desktop_Widget_Postit_3_Lines.py](../DemoPrograms/Demo_Desktop_Widget_Postit_3_Lines.py)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Postit_3_Lines.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Postit_3_Lines.jpg" width="400">
 
 ## [Demo_Desktop_Widget_psutil_Dashboard.py](../DemoPrograms/Demo_Desktop_Widget_psutil_Dashboard.py)
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_psutil_Dashboard.png" width="400">
@@ -260,13 +279,16 @@
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_RAM_Square.png" width="400">
 
 ## [Demo_Desktop_Widget_Template.py](../DemoPrograms/Demo_Desktop_Widget_Template.py)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Template.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Template.jpg" width="400">
 
 ## [Demo_Desktop_Widget_Timer.py](../DemoPrograms/Demo_Desktop_Widget_Timer.py)
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_Timer.png" width="400">
 
 ## [Demo_Desktop_Widget_Time_Handwritten.py](../DemoPrograms/Demo_Desktop_Widget_Time_Handwritten.py)
-<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Time_Handwritten.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Time_Handwritten.jpg" width="400">
+
+## [Demo_Desktop_Widget_Timer_Using_Window_Timers.py](../DemoPrograms/Demo_Desktop_Widget_Timer_Using_Window_Timers.py)
+<img src="images/for_demo_screenshots/Demo_Desktop_Widget_Timer_Using_Window_Timers.png" width="400">
 
 ## [Demo_Desktop_Widget_Weather.py](../DemoPrograms/Demo_Desktop_Widget_Weather.py)
 <img src="images/for_demo_screenshots/Demo_Desktop_Widget_Weather.png" width="400">
@@ -283,8 +305,14 @@
 ## [Demo_Edit_Me_Option.py](../DemoPrograms/Demo_Edit_Me_Option.py)
 <img src="images/for_demo_screenshots/Demo_Edit_Me_Option.gif" width="400">
 
+## [Demo_Email_Send.py](../DemoPrograms/Demo_Email_Send.py)
+<img src="images/for_demo_screenshots/Demo_Email_Send.png" width="400">
+
+## [Demo_Emoji_Toolbar_PIL.py](../DemoPrograms/Demo_Emoji_Toolbar_PIL.py)
+<img src="images/for_demo_screenshots/Demo_Emojis_Toolbar_PIL.jpg" width="400">
+
 ## [Demo_Emojis.py](../DemoPrograms/Demo_Emojis.py)
-<img src="images/for_demo_screenshots/Demo_Emojis.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Emojis.jpg" width="400">
 
 ## [Demo_Event_Binding.py](../DemoPrograms/Demo_Event_Binding.py)
 <img src="images/for_demo_screenshots/Demo_Event_Binding.gif" width="400">
@@ -293,7 +321,7 @@
 <img src="images/for_demo_screenshots/Demo_Event_Callback_Simulation.png" width="400">
 
 ## [Demo_Execute_Py.py](../DemoPrograms/Demo_Execute_Py.py)
-<img src="images/for_demo_screenshots/Demo_Execute_Py.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Execute_Py.jpg" width="400">
 
 ## [Demo_EXE_Maker.py](../DemoPrograms/Demo_EXE_Maker.py)
 <img src="images/for_demo_screenshots/Demo_EXE_Maker.png" width="400">
@@ -308,7 +336,7 @@
 <img src="images/for_demo_screenshots/Demo_Focus_Navigation_Using_Arrow_Keys.gif" width="400">
 
 ## [Demo_Fonts_Using_pyglet.py](../DemoPrograms/Demo_Fonts_Using_pyglet.py)
-<img src="images/for_demo_screenshots/Demo_Fonts_using_pyglet.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Fonts_using_pyglet.jpg" width="400">
 
 ## [Demo_Font_Previewer.py](../DemoPrograms/Demo_Font_Previewer.py)
 <img src="images/for_demo_screenshots/Demo_Font_Previewer.png" width="400">
@@ -320,10 +348,10 @@
 <img src="images/for_demo_screenshots/Demo_Font_String.png" width="400">
 
 ## [Demo_Frame_Based_Dashboard.py](../DemoPrograms/Demo_Frame_Based_Dashboard.py)
-<img src="images/for_demo_screenshots/Demo_Frame_Based_Dashboard.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Frame_Based_Dashboard.jpg" width="400">
 
 ## [Demo_Frame_For_Screen_Captures.py](../DemoPrograms/Demo_Frame_For_Screen_Captures.py)
-<img src="images/for_demo_screenshots/Demo_Frame_For_Screen_Captures.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Frame_For_Screen_Captures.jpg" width="400">
 
 ## [Demo_Game_Frontend_Battleship.py](../DemoPrograms/Demo_Game_Frontend_Battleship.py)
 <img src="images/for_demo_screenshots/Demo_Game_Frontend_Battleship.png" width="400">
@@ -335,16 +363,25 @@
 <img src="images/for_demo_screenshots/Demo_Game_Frontend_Battleship_Single_List_Comprehension.png" width="400">
 
 ## [Demo_Game_Wordle.py](../DemoPrograms/Demo_Game_Wordle.py)
-<img src="images/for_demo_screenshots/Demo_Game_Wordle.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Game_Wordle.jpg" width="400">
 
 ## [Demo_Game_Wordle.py](../DemoPrograms/Demo_Game_Wordle.py)
-<img src="images/for_demo_screenshots/Demo_Game_Wordle1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Game_Wordle1.jpg" width="400">
+
+## [Demo_GitHub_File_Copier.py](../DemoPrograms/Demo_GitHub_File_Copier.py)
+<img src="images/for_demo_screenshots/Demo_GitHub_File_Copier.png" width="400">
 
 ## [Demo_GoodColors.py](../DemoPrograms/Demo_GoodColors.py)
 <img src="images/for_demo_screenshots/Demo_GoodColors.png" width="400">
 
+## [Demo_GoodColors_2.py](../DemoPrograms/Demo_GoodColors_2.py)
+<img src="images/for_demo_screenshots/Demo_GoodColors_2.png" width="400">
+
 ## [Demo_Google_TTS.py](../DemoPrograms/Demo_Google_TTS.py)
 <img src="images/for_demo_screenshots/Demo_Google_TTS.png" width="400">
+
+## [Demo_Graph_Ball_Game.py](../DemoPrograms/Demo_Graph_Ball_Game.py)
+<img src="images/for_demo_screenshots/Demo_Graph_Ball_Game.png" width="400">
 
 ## [Demo_Graph_FourierTransform.py](../DemoPrograms/Demo_Graph_FourierTransform.py)
 <img src="images/for_demo_screenshots/Demo_Graph_FourierTransform.png" width="400">
@@ -373,11 +410,17 @@
 ## [Demo_Graph_Noise.py](../DemoPrograms/Demo_Graph_Noise.py)
 <img src="images/for_demo_screenshots/Demo_Graph_Noise.gif" width="400">
 
+## [Demo_Graph_pymunk_2D_Graphics.py](../DemoPrograms/Demo_Graph_pymunk_2D_Graphics.py)
+<img src="images/for_demo_screenshots/Demo_Graph_pymunk_2D_Graphics.png" width="400">
+
 ## [Demo_Hello_World.py](../DemoPrograms/Demo_Hello_World.py)
 <img src="images/for_demo_screenshots/Demo_Hello_World.png" width="400">
 
 ## [Demo_Hotkey.py](../DemoPrograms/Demo_Hotkey.py)
-<img src="images/for_demo_screenshots/Demo_Hotkey.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Hotkey.jpg" width="400">
+
+## [Demo_HowDoI.py](../DemoPrograms/Demo_HowDoI.py)
+<img src="images/for_demo_screenshots/Demo_HowDoI.png" width="400">
 
 ## [Demo_Image_Elem_Image_Viewer_PIL_Based.py](../DemoPrograms/Demo_Image_Elem_Image_Viewer_PIL_Based.py)
 <img src="images/for_demo_screenshots/Demo_Image_Elem_Image_Viewer_PIL_Based.png" width="400">
@@ -387,6 +430,9 @@
 
 ## [Demo_Image_Resize_and_Base64_Encode.pyw](../DemoPrograms/Demo_Image_Resize_and_Base64_Encode.pyw)
 <img src="images/for_demo_screenshots/Demo_Image_Resize_And_Base64_Encode.gif" width="400">
+
+## [Demo_Image_Viewer_Thumbnails.py](../DemoPrograms/Demo_Image_Viewer_Thumbnails.py)
+<img src="images/for_demo_screenshots/Demo_Image_Viewer_Thumbnails.png" width="400">
 
 ## [Demo_Img_Viewer.py](../DemoPrograms/Demo_Img_Viewer.py)
 <img src="images/for_demo_screenshots/Demo_Img_Viewer.png" width="400">
@@ -406,14 +452,20 @@
 ## [Demo_Invisible_Elements_Pinning.py](../DemoPrograms/Demo_Invisible_Elements_Pinning.py)
 <img src="images/for_demo_screenshots/Demo_Invisible_Elements_Pinning.png" width="400">
 
+## [Demo_IP_Address_Entry.py](../DemoPrograms/Demo_IP_Address_Entry.py)
+<img src="images/for_demo_screenshots/Demo_IP_Address_Entry.png" width="400">
+
 ## [Demo_Justification_Columns.py](../DemoPrograms/Demo_Justification_Columns.py)
-<img src="images/for_demo_screenshots/Demo_Justification_Columns.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Justification_Columns.jpg" width="400">
 
 ## [Demo_Justification_Using_Stretch_Elements.py](../DemoPrograms/Demo_Justification_Using_Stretch_Elements.py)
-<img src="images/for_demo_screenshots/Demo_Justification_Using_Stretch_Elements.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Justification_Using_Stretch_Elements.jpg" width="400">
 
 ## [Demo_Keyboard.py](../DemoPrograms/Demo_Keyboard.py)
 <img src="images/for_demo_screenshots/Demo_Keyboard.png" width="400">
+
+## [Demo_Keyboard_ENTER_Presses_Button.py](../DemoPrograms/Demo_Keyboard_ENTER_Presses_Button.py)
+<img src="images/for_demo_screenshots/Demo_Keyboard_ENTER_Presses_Button.png" width="400">
 
 ## [Demo_Keyboard_Realtime.py](../DemoPrograms/Demo_Keyboard_Realtime.py)
 <img src="images/for_demo_screenshots/Demo_Keyboard_Realtime.png" width="400">
@@ -427,6 +479,9 @@
 ## [Demo_Layout_Extend.py](../DemoPrograms/Demo_Layout_Extend.py)
 <img src="images/for_demo_screenshots/Demo_Layout_Extend.png" width="400">
 
+## [Demo_Layout_Generation.py](../DemoPrograms/Demo_Layout_Generation.py)
+<img src="images/for_demo_screenshots/Demo_Layout_Generation.png" width="400">
+
 ## [Demo_Layout_Reuse_Effect.py](../DemoPrograms/Demo_Layout_Reuse_Effect.py)
 <img src="images/for_demo_screenshots/Demo_Layout_Reuse_Effect.gif" width="400">
 
@@ -437,13 +492,13 @@
 <img src="images/for_demo_screenshots/Demo_Layout_Vertical_Centered.png" width="400">
 
 ## [Demo_Layout_Vertical_Centered_Using_Sizer_Element.py](../DemoPrograms/Demo_Layout_Vertical_Centered_Using_Sizer_Element.py)
-<img src="images/for_demo_screenshots/Demo_Layout_Vertical_Centered_Using_Sizer_Element.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Layout_Vertical_Centered_Using_Sizer_Element.jpg" width="400">
 
 ## [Demo_Layout_Vertical_Centered_Using_VPush_Element.py](../DemoPrograms/Demo_Layout_Vertical_Centered_Using_VPush_Element.py)
-<img src="images/for_demo_screenshots/Demo_Layout_Vertical_Centered_Using_VPush_Element.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Layout_Vertical_Centered_Using_VPush_Element.jpg" width="400">
 
 ## [Demo_Layout_Vertical_Centered_Using_VPush_Element.py](../DemoPrograms/Demo_Layout_Vertical_Centered_Using_VPush_Element.py)
-<img src="images/for_demo_screenshots/Demo_Layout_Vertical_Centered_Using_VPush_Element1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Layout_Vertical_Centered_Using_VPush_Element1.jpg" width="400">
 
 ## [Demo_LED_Indicators.py](../DemoPrograms/Demo_LED_Indicators.py)
 <img src="images/for_demo_screenshots/Demo_LED_Indicators.png" width="400">
@@ -455,19 +510,22 @@
 <img src="images/for_demo_screenshots/Demo_Listbox_Search_Filter.png" width="400">
 
 ## [Demo_Listbox_Search_Filter.py](../DemoPrograms/Demo_Listbox_Search_Filter.py)
-<img src="images/for_demo_screenshots/Demo_Listbox_Search_Filter1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Listbox_Search_Filter1.jpg" width="400">
 
 ## [Demo_Long_Operations.py](../DemoPrograms/Demo_Long_Operations.py)
-<img src="images/for_demo_screenshots/Demo_Long_Operations.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Long_Operations.jpg" width="400">
 
 ## [Demo_Long_Operations.py](../DemoPrograms/Demo_Long_Operations.py)
-<img src="images/for_demo_screenshots/Demo_Long_Operations1.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Long_Operations1.jpg" width="400">
 
 ## [Demo_Look_And_Feel_Theme_Browser.py](../DemoPrograms/Demo_Look_And_Feel_Theme_Browser.py)
 <img src="images/for_demo_screenshots/Demo_Look_And_Feel_Theme_Browser.png" width="400">
 
 ## [Demo_Look_And_Feel_Theme_Dump.py](../DemoPrograms/Demo_Look_And_Feel_Theme_Dump.py)
 <img src="images/for_demo_screenshots/Demo_Look_And_Feel_Theme_Dump.png" width="400">
+
+## [Demo_Machine_Learning.py](../DemoPrograms/Demo_Machine_Learning.py)
+<img src="images/for_demo_screenshots/Demo_Machine_Learning.png" width="400">
 
 ## [Demo_Main_Control_Test_Panel.py](../DemoPrograms/Demo_Main_Control_Test_Panel.py)
 <img src="images/for_demo_screenshots/Demo_Main_Control_Test_Panel.png" width="400">
@@ -496,8 +554,17 @@
 ## [Demo_Matplotlib_Embedded_Toolbar.py](../DemoPrograms/Demo_Matplotlib_Embedded_Toolbar.py)
 <img src="images/for_demo_screenshots/Demo_Matplotlib_Embedded_Toolbar.png" width="400">
 
+## [Demo_Matplotlib_Grid_of_Graphs_Using_PIL.py](../DemoPrograms/Demo_Matplotlib_Grid_of_Graphs_Using_PIL.py)
+<img src="images/for_demo_screenshots/Demo_Matplotlib_Grid_of_Graphs_Using_PIL.png" width="400">
+
 ## [Demo_Matplotlib_Image_Elem.py](../DemoPrograms/Demo_Matplotlib_Image_Elem.py)
-<img src="images/for_demo_screenshots/Demo_Matplotlib_Image_Elem.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Matplotlib_Image_Elem.jpg" width="400">
+
+## [Demo_Matplotlib_Image_Elem_Spetrogram_Animated.py](../DemoPrograms/Demo_Matplotlib_Image_Elem_Spetrogram_Animated.py)
+<img src="images/for_demo_screenshots/Demo_Matplotlib_Image_Elem_Spectrogram_Animated.jpg" width="400">
+
+## [Demo_Matplotlib_Image_Elem_Spetrogram_Animated_Threaded.py](../DemoPrograms/Demo_Matplotlib_Image_Elem_Spetrogram_Animated_Threaded.py)
+<img src="images/for_demo_screenshots/Demo_Matplotlib_Image_Elem_Spectrogram_Animated_Threaded.gif" width="400">
 
 ## [Demo_Matplotlib_PyLab.py](../DemoPrograms/Demo_Matplotlib_PyLab.py)
 <img src="images/for_demo_screenshots/Demo_Matplotlib_PyLab.png" width="400">
@@ -616,17 +683,23 @@
 ## [Demo_OpenCV_Webcam_ASCII.py](../DemoPrograms/Demo_OpenCV_Webcam_ASCII.py)
 <img src="images/for_demo_screenshots/Demo_OpenCV_Webcam_ASCII.png" width="400">
 
+## [Demo_OpenCV_Webcam_Minimal.py](../DemoPrograms/Demo_OpenCV_Webcam_Minimal.py)
+<img src="images/for_demo_screenshots/Demo_OpenCV_Webcam_Minimal.png" width="400">
+
 ## [Demo_Paned_Window.py](../DemoPrograms/Demo_Paned_Window.py)
 <img src="images/for_demo_screenshots/Demo_Paned_Window.png" width="400">
 
 ## [Demo_Password_Login.py](../DemoPrograms/Demo_Password_Login.py)
 <img src="images/for_demo_screenshots/Demo_Password_Login.png" width="400">
 
+## [Demo_Pi_LEDs.py](../DemoPrograms/Demo_Pi_LEDs.py)
+<img src="images/for_demo_screenshots/Demo_Pi_LEDs.png" width="400">
+
 ## [Demo_PIL_Color_Picker.py](../DemoPrograms/Demo_PIL_Color_Picker.py)
 <img src="images/for_demo_screenshots/Demo_PIL_Color_Picker.gif" width="400">
 
 ## [Demo_PIL_Rounded_Rectangle_Buttons.py](../DemoPrograms/Demo_PIL_Rounded_Rectangle_Buttons.py)
-<img src="images/for_demo_screenshots/Demo_PIL_Rounded_Rectangle_Buttons.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_PIL_Rounded_Rectangle_Buttons.jpg" width="400">
 
 ## [Demo_PIL_Toggle_Button.py](../DemoPrograms/Demo_PIL_Toggle_Button.py)
 <img src="images/for_demo_screenshots/Demo_PIL_Toggle_Button.gif" width="400">
@@ -691,8 +764,14 @@
 ## [Demo_Radio_Buttons_Simulated.py](../DemoPrograms/Demo_Radio_Buttons_Simulated.py)
 <img src="images/for_demo_screenshots/Demo_Radio_Buttons_Simulated.png" width="400">
 
+## [Demo_Reddit_Search.py](../DemoPrograms/Demo_Reddit_Search.py)
+<img src="images/for_demo_screenshots/Demo_Reddit_Search.png" width="400">
+
 ## [Demo_Save_Any_Window_As_Image.py](../DemoPrograms/Demo_Save_Any_Window_As_Image.py)
 <img src="images/for_demo_screenshots/Demo_Save_Any_Window_As_Image.png" width="400">
+
+## [Demo_Save_Window_As_Image.py](../DemoPrograms/Demo_Save_Window_As_Image.py)
+<img src="images/for_demo_screenshots/Demo_Save_Window_As_Image.png" width="400">
 
 ## [Demo_Save_Windows_As_Images.py](../DemoPrograms/Demo_Save_Windows_As_Images.py)
 <img src="images/for_demo_screenshots/Demo_Save_Windows_As_Images.gif" width="400">
@@ -705,6 +784,9 @@
 
 ## [Demo_Script_Launcher_Realtime_Output.py](../DemoPrograms/Demo_Script_Launcher_Realtime_Output.py)
 <img src="images/for_demo_screenshots/Demo_Script_Launcher_Realtime_Output.png" width="400">
+
+## [Demo_Script_Parameters.py](../DemoPrograms/Demo_Script_Parameters.py)
+<img src="images/for_demo_screenshots/Demo_Script_Parameters.png" width="400">
 
 ## [Demo_SDK_Help_Func_Parms.py](../DemoPrograms/Demo_SDK_Help_Func_Parms.py)
 <img src="images/for_demo_screenshots/Demo_SDK_Help_Func_Parms.gif" width="400">
@@ -733,11 +815,14 @@
 ## [Demo_Status_Bar.py](../DemoPrograms/Demo_Status_Bar.py)
 <img src="images/for_demo_screenshots/Demo_Status_Bar.png" width="400">
 
+## [Demo_Stdout.py](../DemoPrograms/Demo_Stdout.py)
+<img src="images/for_demo_screenshots/Demo_Stdout.png" width="400">
+
 ## [Demo_Sudoku.py](../DemoPrograms/Demo_Sudoku.py)
 <img src="images/for_demo_screenshots/Demo_Sudoku.png" width="400">
 
 ## [Demo_Sudoku_1_Line.py](../DemoPrograms/Demo_Sudoku_1_Line.py)
-<img src="images/for_demo_screenshots/Demo_Sudoku_1_Line.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Sudoku_1_Line.jpg" width="400">
 
 ## [Demo_Super_Simple_Form.py](../DemoPrograms/Demo_Super_Simple_Form.py)
 <img src="images/for_demo_screenshots/Demo_Super_Simple_Form.png" width="400">
@@ -747,6 +832,9 @@
 
 ## [Demo_System_Tray_Icon.py](../DemoPrograms/Demo_System_Tray_Icon.py)
 <img src="images/for_demo_screenshots/Demo_System_Tray_Icon.png" width="400">
+
+## [Demo_System_Tray_Icon_psgtray_No_Window.py](../DemoPrograms/Demo_System_Tray_Icon_psgtray_No_Window.py)
+<img src="images/for_demo_screenshots/Demo_System_Tray_Icon_Using_psgtray_No_Window.gif" width="400">
 
 ## [Demo_System_Tray_Icon_Using_psgtray.py](../DemoPrograms/Demo_System_Tray_Icon_Using_psgtray.py)
 <img src="images/for_demo_screenshots/Demo_System_Tray_Icon_Using_psgtray.gif" width="400">
@@ -785,7 +873,7 @@
 <img src="images/for_demo_screenshots/Demo_Text_Element_Autosize.gif" width="400">
 
 ## [Demo_Theme_Add_Your_Own.py](../DemoPrograms/Demo_Theme_Add_Your_Own.py)
-<img src="images/for_demo_screenshots/Demo_Theme_Add_Your_Own.jpg" style="width:400px;">
+<img src="images/for_demo_screenshots/Demo_Theme_Add_Your_Own.jpg" width="400">
 
 ## [Demo_Theme_Browser.py](../DemoPrograms/Demo_Theme_Browser.py)
 <img src="images/for_demo_screenshots/Demo_Theme_Browser.png" width="400">
@@ -850,6 +938,9 @@
 ## [Demo_User_Setting_Save_Window_Inputs.py](../DemoPrograms/Demo_User_Setting_Save_Window_Inputs.py)
 <img src="images/for_demo_screenshots/Demo_User_Setting_Save_Window_Inputs.gif" width="400">
 
+## [Demo_User_Settings_Remember_Input_and_Combo.py](../DemoPrograms/Demo_User_Settings_Remember_Input_and_Combo.py)
+<img src="images/for_demo_screenshots/Demo_User_Settings_Remember_Input_and_Combo.png" width="400">
+
 ## [Demo_Window_Background_Image.py](../DemoPrograms/Demo_Window_Background_Image.py)
 <img src="images/for_demo_screenshots/Demo_Window_Background_Image.png" width="400">
 
@@ -867,6 +958,9 @@
 
 ## [Demo_Window_Relative_Location.py](../DemoPrograms/Demo_Window_Relative_Location.py)
 <img src="images/for_demo_screenshots/Demo_Window_Relative_Location.gif" width="400">
+
+## [Demo_Youtube-dl_Frontend.py](../DemoPrograms/Demo_Youtube-dl_Frontend.py)
+<img src="images/for_demo_screenshots/Demo_Youtube-dl_Frontend.png" width="400">
 
 ## [Demo_YouTube_Intro.py](../DemoPrograms/Demo_YouTube_Intro.py)
 <img src="images/for_demo_screenshots/Demo_YouTube_Intro.png" width="400">
